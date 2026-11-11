@@ -19,9 +19,14 @@ export const navigation = [
   { href: "/boissons", label: "Nos boissons" },
   { href: "/coffrets", label: "Nos coffrets" },
   { href: "/xwe-fa", label: "XWÉ FÀ" },
-  { href: "/prestations", label: "Prestations" },
-  { href: "/location", label: "Location" },
-  { href: "/a-propos", label: "À propos & contact" },
+  {
+    label: "Services",
+    children: [
+      { href: "/prestations", label: "Prestations" },
+      { href: "/location", label: "Location" },
+    ],
+  },
+  { href: "/a-propos", label: "À propos" },
 ] as const;
 
 export const socialLinks = [

@@ -94,13 +94,28 @@ export function SiteFooter() {
           <div>
             <h3 className="field-label">Navigation</h3>
             <ul className="mt-5 space-y-3 text-sm">
-              {navigation.map((item) => (
-                <li key={item.href}>
-                  <Link className="footer-link inline-flex items-center gap-1.5" href={item.href}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+              {navigation.map((item) =>
+                "children" in item ? (
+                  <li key={item.label}>
+                    <span className="text-cream/70">{item.label}</span>
+                    <ul className="mt-2 space-y-3 pl-3">
+                      {item.children.map((child) => (
+                        <li key={child.href}>
+                          <Link className="footer-link inline-flex items-center gap-1.5" href={child.href}>
+                            {child.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ) : (
+                  <li key={item.href}>
+                    <Link className="footer-link inline-flex items-center gap-1.5" href={item.href}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ),
+              )}
             </ul>
           </div>
 
