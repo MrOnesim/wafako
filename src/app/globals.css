@@ -536,31 +536,6 @@ textarea {
   100% { transform: translateX(-50%); }
 }
 
-/* ---------- Scroll hint ---------- */
-.scroll-hint {
-  width: 28px;
-  height: 48px;
-  border: 1.5px solid rgba(243, 220, 184, 0.4);
-  border-radius: 999px;
-  display: flex;
-  justify-content: center;
-  padding-top: 10px;
-}
-
-.scroll-hint span {
-  width: 3px;
-  height: 10px;
-  border-radius: 999px;
-  background: var(--color-gold);
-  animation: scroll-dot 2s ease-in-out infinite;
-}
-
-@keyframes scroll-dot {
-  0% { transform: translateY(0); opacity: 1; }
-  70% { transform: translateY(16px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 0; }
-}
-
 /* ---------- Watermark ---------- */
 .watermark {
   font-family: var(--font-display);

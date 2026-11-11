@@ -182,10 +182,6 @@ export default function HomePage() {
           </Reveal>
         </div>
 
-        <div className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex">
-          <div className="scroll-hint"><span /></div>
-          <p className="text-[0.62rem] font-bold uppercase tracking-[0.25em] text-cream/45">Défiler</p>
-        </div>
       </section>
 
       <MarqueeBand items={marqueeItems} />
@@ -195,7 +191,6 @@ export default function HomePage() {
         <div className="shell">
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <Reveal className="max-w-2xl">
-              <span className="eyebrow eyebrow-dark">01 — Le catalogue</span>
               <h2 className="display-title mt-6 text-[clamp(2.4rem,5.5vw,4.4rem)] text-[#26160c] text-balance">
                 Trois expressions de la{" "}
                 <span className="display-italic text-[#a3611f]">tradition</span>
@@ -245,7 +240,6 @@ export default function HomePage() {
           </Reveal>
 
           <Reveal className="order-1 lg:order-2">
-            <span className="eyebrow eyebrow-dark">02 — Notre maison</span>
             <h2 className="display-title mt-6 text-[clamp(2.6rem,5.5vw,4.6rem)] text-[#26160c] text-balance">
               Un patrimoine vivant,{" "}
               <span className="display-italic text-[#a3611f]">à transmettre</span>
@@ -323,7 +317,6 @@ export default function HomePage() {
         <div className="pattern-diamonds pattern-fade absolute inset-0 opacity-30" />
         <div className="shell relative py-24 lg:py-32">
           <SectionHeading
-            eyebrow="03 — La sélection signature"
             title={<>Nos coffrets <span className="gold-text display-italic">à offrir</span></>}
             description="Des compositions soigneusement imaginées pour offrir, recevoir et faire découvrir l’univers WA FÀ-KÒ."
             action={

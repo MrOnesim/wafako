@@ -144,136 +144,136 @@ export function SiteHeader() {
               aria-expanded={open}
               aria-controls="menu-mobile"
               aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-              className="inline-grid h-11 w-11 place-items-center rounded-full border border-cream/20 text-cream transition-colors hover:border-gold hover:text-gold lg:hidden"
+              className="inline-grid h-11 w-11 shrink-0 place-items-center rounded-full border border-cream/20 text-cream transition-colors hover:border-gold hover:text-gold lg:hidden"
             >
               {open ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
+      </header>
 
-        {/* Mobile menu - full screen overlay */}
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              id="menu-mobile"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-0 z-[60] bg-ink/98 backdrop-blur-xl lg:hidden"
-            >
-              <div className="flex h-full flex-col">
-                <div className="flex items-center justify-between px-6 py-4 border-b border-cream/10">
-                  <BrandLogo size={40} />
-                  <button
-                    type="button"
-                    onClick={() => setOpenPath(null)}
-                    aria-label="Fermer le menu"
-                    className="grid h-11 w-11 place-items-center rounded-full border border-cream/20 text-cream hover:border-gold hover:text-gold transition-colors"
+      {/* Mobile menu - full screen overlay */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="menu-mobile"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-[60] bg-ink/98 backdrop-blur-xl lg:hidden"
+          >
+            <div className="flex h-full flex-col">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-cream/10">
+                <BrandLogo size={40} />
+                <button
+                  type="button"
+                  onClick={() => setOpenPath(null)}
+                  aria-label="Fermer le menu"
+                  className="grid h-11 w-11 place-items-center rounded-full border border-cream/20 text-cream hover:border-gold hover:text-gold transition-colors"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+              <nav aria-label="Navigation mobile" className="flex-1 overflow-y-auto px-6 py-6">
+                {navigation.map((item, index) => (
+                  <motion.div
+                    key={"children" in item ? item.label : item.href}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.05 * index + 0.08 }}
                   >
-                    <X size={20} />
-                  </button>
-                </div>
-                <nav aria-label="Navigation mobile" className="flex-1 overflow-y-auto px-6 py-6">
-                  {navigation.map((item, index) => (
-                    <motion.div
-                      key={"children" in item ? item.label : item.href}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.05 * index + 0.08 }}
-                    >
-                      {"children" in item ? (
-                        <details className="border-b border-cream/10">
-                          <summary
-                            className={`flex cursor-pointer list-none items-center justify-between py-5 font-display text-2xl [&::-webkit-details-marker]:hidden ${
-                              item.children.some((child) => isActive(child.href)) ? "text-gold" : "text-cream"
-                            }`}
-                          >
-                            {item.label}
-                            <ChevronDown size={20} aria-hidden="true" />
-                          </summary>
-                          <div className="pb-3 pl-4">
-                            {item.children.map((child) => (
-                              <Link
-                                key={child.href}
-                                href={child.href}
-                                aria-current={isActive(child.href) ? "page" : undefined}
-                                className={`flex items-center justify-between py-3 text-lg ${
-                                  isActive(child.href) ? "text-gold" : "text-cream/75"
-                                }`}
-                                onClick={() => setOpenPath(null)}
-                              >
-                                {child.label}
-                                <ArrowUpRight size={16} className="opacity-60" />
-                              </Link>
-                            ))}
-                          </div>
-                        </details>
-                      ) : (
-                        <Link
-                          href={item.href}
-                          aria-current={isActive(item.href) ? "page" : undefined}
-                          className={`flex items-center justify-between border-b border-cream/10 py-5 font-display text-2xl ${
-                            isActive(item.href) ? "text-gold" : "text-cream"
+                    {"children" in item ? (
+                      <details className="border-b border-cream/10">
+                        <summary
+                          className={`flex cursor-pointer list-none items-center justify-between py-5 font-display text-2xl [&::-webkit-details-marker]:hidden ${
+                            item.children.some((child) => isActive(child.href)) ? "text-gold" : "text-cream"
                           }`}
-                          onClick={() => setOpenPath(null)}
                         >
                           {item.label}
-                          <ArrowUpRight size={18} className="opacity-60" />
-                        </Link>
-                      )}
-                    </motion.div>
-                  ))}
-                  {session?.user ? (
-                    <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 }}>
+                          <ChevronDown size={20} aria-hidden="true" />
+                        </summary>
+                        <div className="pb-3 pl-4">
+                          {item.children.map((child) => (
+                            <Link
+                              key={child.href}
+                              href={child.href}
+                              aria-current={isActive(child.href) ? "page" : undefined}
+                              className={`flex items-center justify-between py-3 text-lg ${
+                                isActive(child.href) ? "text-gold" : "text-cream/75"
+                              }`}
+                              onClick={() => setOpenPath(null)}
+                            >
+                              {child.label}
+                              <ArrowUpRight size={16} className="opacity-60" />
+                            </Link>
+                          ))}
+                        </div>
+                      </details>
+                    ) : (
                       <Link
-                        href="/compte"
-                        className="flex items-center justify-between border-b border-cream/10 py-5 font-display text-2xl text-cream"
+                        href={item.href}
+                        aria-current={isActive(item.href) ? "page" : undefined}
+                        className={`flex items-center justify-between border-b border-cream/10 py-5 font-display text-2xl ${
+                          isActive(item.href) ? "text-gold" : "text-cream"
+                        }`}
                         onClick={() => setOpenPath(null)}
                       >
-                        <span className="flex items-center gap-3">
-                          <User size={20} /> Mon compte
-                        </span>
+                        {item.label}
                         <ArrowUpRight size={18} className="opacity-60" />
                       </Link>
-                      <Link
-                        href="/api/auth/signout?callbackUrl=/"
-                        className="flex items-center justify-between border-b border-cream/10 py-5 font-display text-2xl text-cream"
-                        onClick={() => setOpenPath(null)}
-                      >
-                        Déconnexion
-                        <ArrowUpRight size={18} className="opacity-60" />
-                      </Link>
-                    </motion.div>
-                  ) : (
-                    <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 }}>
-                      <Link
-                        href="/connexion"
-                        className="flex items-center justify-between border-b border-cream/10 py-5 font-display text-2xl text-cream"
-                        onClick={() => setOpenPath(null)}
-                      >
-                        <span className="flex items-center gap-3">
-                          <User size={20} /> Mon compte
-                        </span>
-                        <ArrowUpRight size={18} className="opacity-60" />
-                      </Link>
-                    </motion.div>
-                  )}
-                  <a
-                    href={whatsappUrl(buildGeneralMessage("vos offres"))}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-gold mt-8 w-full"
-                  >
-                    <WhatsAppIcon size={18} />
-                    Commander sur WhatsApp
-                  </a>
-                </nav>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </header>
+                    )}
+                  </motion.div>
+                ))}
+                {session?.user ? (
+                  <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 }}>
+                    <Link
+                      href="/compte"
+                      className="flex items-center justify-between border-b border-cream/10 py-5 font-display text-2xl text-cream"
+                      onClick={() => setOpenPath(null)}
+                    >
+                      <span className="flex items-center gap-3">
+                        <User size={20} /> Mon compte
+                      </span>
+                      <ArrowUpRight size={18} className="opacity-60" />
+                    </Link>
+                    <Link
+                      href="/api/auth/signout?callbackUrl=/"
+                      className="flex items-center justify-between border-b border-cream/10 py-5 font-display text-2xl text-cream"
+                      onClick={() => setOpenPath(null)}
+                    >
+                      Déconnexion
+                      <ArrowUpRight size={18} className="opacity-60" />
+                    </Link>
+                  </motion.div>
+                ) : (
+                  <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 }}>
+                    <Link
+                      href="/connexion"
+                      className="flex items-center justify-between border-b border-cream/10 py-5 font-display text-2xl text-cream"
+                      onClick={() => setOpenPath(null)}
+                    >
+                      <span className="flex items-center gap-3">
+                        <User size={20} /> Mon compte
+                      </span>
+                      <ArrowUpRight size={18} className="opacity-60" />
+                    </Link>
+                  </motion.div>
+                )}
+                <a
+                  href={whatsappUrl(buildGeneralMessage("vos offres"))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-gold mt-8 w-full"
+                >
+                  <WhatsAppIcon size={18} />
+                  Commander sur WhatsApp
+                </a>
+              </nav>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
