@@ -165,7 +165,7 @@ export function SiteHeader() {
           >
             <div className="flex h-full flex-col">
               <div className="flex items-center justify-between px-6 py-4 border-b border-cream/10">
-                <BrandLogo size={40} />
+                <BrandLogo size={40} showTextOnMobile={false} />
                 <button
                   type="button"
                   onClick={() => setOpenPath(null)}

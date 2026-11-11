@@ -87,6 +87,29 @@ textarea {
   }
 }
 
+@media (max-width: 767px) {
+  .shell {
+    width: min(100% - 1.25rem, 80rem);
+  }
+
+  .section-space {
+    padding-block: 4.25rem;
+  }
+
+  .section-space-sm {
+    padding-block: 3rem;
+  }
+
+  .display-title {
+    letter-spacing: -0.02em;
+  }
+
+  .btn {
+    min-height: 2.9rem;
+    padding-inline: 1.2rem;
+  }
+}
+
 .section-space {
   padding-block: clamp(5rem, 9vw, 9.5rem);
 }

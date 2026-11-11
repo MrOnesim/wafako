@@ -121,7 +121,7 @@ export default function HomePage() {
 
             <Reveal delay={0.16}>
               <p className="lede mt-7 max-w-xl leading-relaxed">
-                Boissons traditionnelles béninoises, coffrets signatures et prestations événementielles —
+                Boissons traditionnelles béninoises, coffrets signatures et prestations événementielles,
                 une invitation au partage, à Cotonou et partout ailleurs.
               </p>
             </Reveal>
@@ -292,7 +292,7 @@ export default function HomePage() {
               <div className="max-w-2xl">
                 <span className="eyebrow">Nouvelle collection</span>
                 <h2 className="display-title mt-5 text-[clamp(2.4rem,5vw,4rem)] text-cream text-balance leading-[1.05]">
-                  XWÉ FÀ — Bien plus qu’un coffret, <span className="gold-text display-italic">une expérience à vivre</span>
+                  XWÉ FÀ, bien plus qu’un coffret, <span className="gold-text display-italic">une expérience à vivre</span>
                 </h2>
                 <p className="lede mt-6 max-w-xl leading-relaxed">
                   Des coffrets pensés pour les moments en solo, en couple, entre amis ou en groupe.
@@ -527,7 +527,7 @@ export default function HomePage() {
                   </a>
                   <div className="tribal-rule my-6" />
                   <p className="text-sm leading-7 text-cream/70">
-                    {brand.city} — livraison et retrait organisés avec l’équipe, selon vos besoins.
+                    {brand.city}, livraison et retrait organisés avec l’équipe, selon vos besoins.
                   </p>
                   <Link href="/location" className="link-line mt-6">
                     Louer des accessoires <ArrowRight size={15} />

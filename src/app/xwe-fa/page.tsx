@@ -60,7 +60,7 @@ export default function XweFaPage() {
         <div className="shell relative">
           <Reveal>
             <div className="max-w-3xl">
-              <span className="eyebrow">XWÉ FÀ — Manifeste</span>
+              <span className="eyebrow">XWÉ FÀ, manifeste</span>
               <h2 className="display-title mt-6 text-[clamp(2.4rem,5vw,4rem)] text-cream text-balance leading-[1.05]">
                 Des traditions à <span className="gold-text display-italic">ouvrir, goûter et partager</span>.
               </h2>
@@ -218,15 +218,15 @@ export default function XweFaPage() {
                   <ul className="space-y-4 text-sm leading-7 text-cream/75">
                     <li className="flex items-start gap-3">
                       <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-gold" />
-                      <span><strong className="text-cream">Coffret Solo</strong> — Votre instant à vous</span>
+                      <span><strong className="text-cream">Coffret Solo</strong>, votre instant à vous</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-gold" />
-                      <span><strong className="text-cream">Coffret Groupe</strong> — Le plaisir de partager</span>
+                      <span><strong className="text-cream">Coffret Groupe</strong>, le plaisir de partager</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-gold" />
-                      <span><strong className="text-cream">Coffret Groupe Prestige</strong> — Recevoir avec distinction</span>
+                      <span><strong className="text-cream">Coffret Groupe Prestige</strong>, recevoir avec distinction</span>
                     </li>
                   </ul>
                 </div>
