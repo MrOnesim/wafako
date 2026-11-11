@@ -45,7 +45,7 @@ export function SiteHeader() {
           className="absolute inset-x-0 top-0 h-[2px] origin-left bg-gradient-to-r from-ochre via-gold to-goldlight"
         />
         <div className="shell flex h-[4.75rem] items-center justify-between gap-4">
-          <BrandLogo priority size={52} />
+          <BrandLogo priority size={52} showTextOnMobile={false} />
 
           <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
             {navigation.map((item) => {

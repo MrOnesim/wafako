@@ -5,6 +5,7 @@ import { brand } from "@/data/catalog";
 type BrandLogoProps = {
   size?: number;
   showText?: boolean;
+  showTextOnMobile?: boolean;
   priority?: boolean;
   className?: string;
 };
@@ -12,6 +13,7 @@ type BrandLogoProps = {
 export function BrandLogo({
   size = 56,
   showText = true,
+  showTextOnMobile = true,
   priority = false,
   className = "",
 }: BrandLogoProps) {
@@ -28,7 +30,7 @@ export function BrandLogo({
         />
       </span>
       {showText && (
-        <span className="flex flex-col">
+        <span className={showTextOnMobile ? "flex flex-col" : "hidden sm:flex sm:flex-col"}>
           <span className="font-display text-lg font-semibold leading-none tracking-tight text-cream lg:text-xl">
             {brand.name}
           </span>

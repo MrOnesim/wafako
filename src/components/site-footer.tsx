@@ -147,7 +147,7 @@ export function SiteFooter() {
             © {new Date().getFullYear()} {brand.name}. Tous droits réservés.
           </p>
           <p className="inline-flex items-center gap-1.5">
-            Conçu à Cotonou <span className="text-gold">•</span> {brand.signature}
+            Conçu à Cotonou {brand.signature}
           </p>
         </div>
       </div>
