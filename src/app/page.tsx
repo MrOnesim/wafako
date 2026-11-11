@@ -186,6 +186,34 @@ export default function HomePage() {
 
       <MarqueeBand items={marqueeItems} />
 
+      <section className="relative overflow-hidden border-b border-cream/10 bg-[#120d09]">
+        <div className="shell relative py-8 lg:py-10">
+          <div className="feature-strip">
+            <div className="feature-card">
+              <span className="feature-icon"><Leaf size={18} /></span>
+              <div>
+                <p className="feature-label">Tradition</p>
+                <h3>Des recettes ancestrales</h3>
+              </div>
+            </div>
+            <div className="feature-card">
+              <span className="feature-icon"><Gift size={18} /></span>
+              <div>
+                <p className="feature-label">Coffrets</p>
+                <h3>Des moments à offrir</h3>
+              </div>
+            </div>
+            <div className="feature-card">
+              <span className="feature-icon"><CalendarDays size={18} /></span>
+              <div>
+                <p className="feature-label">Événements</p>
+                <h3>Une expérience sur mesure</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ═══════════ 01 · BOISSONS ═══════════ */}
       <section className="section-light relative overflow-hidden pt-20 pb-28 lg:pt-24">
         <div className="shell">

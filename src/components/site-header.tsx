@@ -36,8 +36,8 @@ export function SiteHeader() {
       <header
         className={`sticky top-0 z-50 border-b transition-all duration-300 ${
           scrolled
-            ? "border-gold/20 bg-ink/92 shadow-[0_18px_50px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
-            : "border-cream/10 bg-ink/85 backdrop-blur-xl"
+            ? "border-gold/20 bg-[rgba(14,10,7,0.88)] shadow-[0_18px_50px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
+            : "border-cream/10 bg-[rgba(14,10,7,0.78)] backdrop-blur-xl"
         }`}
       >
         <motion.div
@@ -56,8 +56,8 @@ export function SiteHeader() {
                   <details key={item.label} className="group relative">
                     <summary
                       aria-current={active ? "page" : undefined}
-                      className={`relative flex cursor-pointer list-none items-center gap-1 rounded-full px-4 py-2 text-[0.78rem] font-bold transition-colors [&::-webkit-details-marker]:hidden ${
-                        active ? "text-gold" : "text-cream/65 hover:text-cream"
+                      className={`nav-item relative flex cursor-pointer list-none items-center gap-1 rounded-full px-4 py-2 text-[0.78rem] font-bold transition-all [&::-webkit-details-marker]:hidden ${
+                        active ? "nav-item-active text-gold" : "text-cream/65 hover:text-cream"
                       }`}
                     >
                       {item.label}
@@ -96,8 +96,8 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`relative rounded-full px-4 py-2 text-[0.78rem] font-bold transition-colors ${
-                    isActive(item.href) ? "text-gold" : "text-cream/65 hover:text-cream"
+                  className={`nav-item relative rounded-full px-4 py-2 text-[0.78rem] font-bold transition-all ${
+                    isActive(item.href) ? "nav-item-active text-gold" : "text-cream/65 hover:text-cream"
                   }`}
                 >
                   {item.label}
@@ -186,7 +186,7 @@ export function SiteHeader() {
                     {"children" in item ? (
                       <details className="border-b border-cream/10">
                         <summary
-                          className={`flex cursor-pointer list-none items-center justify-between py-5 font-display text-2xl [&::-webkit-details-marker]:hidden ${
+                          className={`mobile-nav-link flex cursor-pointer list-none items-center justify-between py-5 font-display text-2xl [&::-webkit-details-marker]:hidden ${
                             item.children.some((child) => isActive(child.href)) ? "text-gold" : "text-cream"
                           }`}
                         >
@@ -214,7 +214,7 @@ export function SiteHeader() {
                       <Link
                         href={item.href}
                         aria-current={isActive(item.href) ? "page" : undefined}
-                        className={`flex items-center justify-between border-b border-cream/10 py-5 font-display text-2xl ${
+                        className={`mobile-nav-link flex items-center justify-between border-b border-cream/10 py-5 font-display text-2xl ${
                           isActive(item.href) ? "text-gold" : "text-cream"
                         }`}
                         onClick={() => setOpenPath(null)}
@@ -229,7 +229,7 @@ export function SiteHeader() {
                   <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 }}>
                     <Link
                       href="/compte"
-                      className="flex items-center justify-between border-b border-cream/10 py-5 font-display text-2xl text-cream"
+                      className="mobile-nav-link flex items-center justify-between border-b border-cream/10 py-5 font-display text-2xl text-cream"
                       onClick={() => setOpenPath(null)}
                     >
                       <span className="flex items-center gap-3">
@@ -239,7 +239,7 @@ export function SiteHeader() {
                     </Link>
                     <Link
                       href="/api/auth/signout?callbackUrl=/"
-                      className="flex items-center justify-between border-b border-cream/10 py-5 font-display text-2xl text-cream"
+                      className="mobile-nav-link flex items-center justify-between border-b border-cream/10 py-5 font-display text-2xl text-cream"
                       onClick={() => setOpenPath(null)}
                     >
                       Déconnexion
@@ -250,7 +250,7 @@ export function SiteHeader() {
                   <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 }}>
                     <Link
                       href="/connexion"
-                      className="flex items-center justify-between border-b border-cream/10 py-5 font-display text-2xl text-cream"
+                      className="mobile-nav-link flex items-center justify-between border-b border-cream/10 py-5 font-display text-2xl text-cream"
                       onClick={() => setOpenPath(null)}
                     >
                       <span className="flex items-center gap-3">
