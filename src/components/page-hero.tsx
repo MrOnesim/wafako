@@ -29,7 +29,7 @@ export function PageHero({
   stats,
 }: PageHeroProps) {
   return (
-    <section className="hero-vignette kenburns relative isolate overflow-hidden border-b border-cream/10">
+    <section className="hero-vignette relative isolate overflow-hidden border-b border-cream/10">
       <Image
         src={image}
         alt={imageAlt}
@@ -41,9 +41,6 @@ export function PageHero({
       <div className="hero-overlay absolute inset-0" />
       <div className="grain absolute inset-0" />
       <div className="pattern-diamonds pattern-fade absolute inset-0 opacity-55" />
-      <div className="pointer-events-none absolute -left-24 top-1/4 h-80 w-80 rounded-full bg-ochre/15 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-gold/10 blur-[120px]" />
-
       <div className="shell relative z-10 py-20 lg:py-28">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <Reveal>

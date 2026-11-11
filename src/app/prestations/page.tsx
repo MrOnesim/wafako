@@ -3,12 +3,11 @@ import {
   ArrowRight,
   Cake,
   CalendarDays,
+  Church,
   Gift,
   GlassWater,
   HeartHandshake,
-  MessageCircle,
   Phone,
-  Sparkles,
   Truck,
   Users,
   UtensilsCrossed,
@@ -40,7 +39,7 @@ export const metadata: Metadata = {
 const serviceIcons = {
   cake: Cake,
   heart: HeartHandshake,
-  sparkles: Sparkles,
+  church: Church,
   glass: GlassWater,
   users: Users,
   calendar: CalendarDays,
@@ -121,7 +120,7 @@ export default function PrestationsPage() {
         stats={[
           { value: "06", label: "Univers d’événements" },
           { value: "Sur devis", label: "Tarifs" },
-          { value: "BJ", label: "Cotonou" },
+          { value: "Cotonou", label: "Bénin" },
         ]}
         actions={
           <>

@@ -1,6 +1,7 @@
 "use client";
 
-import { CheckCircle2, MessageCircle, Minus, Plus, Store, Truck } from "lucide-react";
+import { CheckCircle2, Minus, Plus, Store, Truck } from "lucide-react";
+import { WhatsAppIcon } from "@/components/brand-icon";
 import { useState, type FormEvent } from "react";
 import {
   buildOrderMessage,
@@ -205,7 +206,7 @@ export function OrderForm({
         </div>
 
         <button type="submit" className="btn btn-gold w-full text-sm">
-          <MessageCircle size={18} />
+          <WhatsAppIcon size={18} />
           Commander sur WhatsApp
         </button>
         <p className="text-center text-xs leading-5 text-cream/45">

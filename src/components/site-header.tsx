@@ -1,27 +1,25 @@
 "use client";
 
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
-import { ArrowUpRight, ChevronDown, Menu, MessageCircle, User, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, User, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
+import { WhatsAppIcon } from "@/components/brand-icon";
 import { BrandLogo } from "@/components/brand-logo";
 import { navigation } from "@/data/catalog";
 import { buildGeneralMessage, whatsappUrl } from "@/lib/whatsapp";
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const open = openPath === pathname;
   const [scrolled, setScrolled] = useState(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.4 });
   const sessionResult = useSession();
   const session = sessionResult?.data;
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -121,7 +119,7 @@ export function SiteHeader() {
               rel="noopener noreferrer"
               className="btn btn-gold hidden px-5 xl:inline-flex"
             >
-              <MessageCircle size={16} />
+              <WhatsAppIcon size={16} />
               Nous écrire
             </a>
             {/* Bouton WhatsApp mobile retiré - le menu mobile contient déjà un bouton WhatsApp */}
@@ -142,7 +140,7 @@ export function SiteHeader() {
             )}
             <button
               type="button"
-              onClick={() => setOpen((value) => !value)}
+              onClick={() => setOpenPath((current) => (current === pathname ? null : pathname))}
               aria-expanded={open}
               aria-controls="menu-mobile"
               aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
@@ -169,7 +167,7 @@ export function SiteHeader() {
                   <BrandLogo size={40} />
                   <button
                     type="button"
-                    onClick={() => setOpen(false)}
+                    onClick={() => setOpenPath(null)}
                     aria-label="Fermer le menu"
                     className="grid h-11 w-11 place-items-center rounded-full border border-cream/20 text-cream hover:border-gold hover:text-gold transition-colors"
                   >
@@ -203,7 +201,7 @@ export function SiteHeader() {
                                 className={`flex items-center justify-between py-3 text-lg ${
                                   isActive(child.href) ? "text-gold" : "text-cream/75"
                                 }`}
-                                onClick={() => setOpen(false)}
+                                onClick={() => setOpenPath(null)}
                               >
                                 {child.label}
                                 <ArrowUpRight size={16} className="opacity-60" />
@@ -218,7 +216,7 @@ export function SiteHeader() {
                           className={`flex items-center justify-between border-b border-cream/10 py-5 font-display text-2xl ${
                             isActive(item.href) ? "text-gold" : "text-cream"
                           }`}
-                          onClick={() => setOpen(false)}
+                          onClick={() => setOpenPath(null)}
                         >
                           {item.label}
                           <ArrowUpRight size={18} className="opacity-60" />
@@ -231,27 +229,28 @@ export function SiteHeader() {
                       <Link
                         href="/compte"
                         className="flex items-center justify-between border-b border-cream/10 py-5 font-display text-2xl text-cream"
-                        onClick={() => setOpen(false)}
+                        onClick={() => setOpenPath(null)}
                       >
                         <span className="flex items-center gap-3">
                           <User size={20} /> Mon compte
                         </span>
                         <ArrowUpRight size={18} className="opacity-60" />
                       </Link>
-                      <a
+                      <Link
                         href="/api/auth/signout?callbackUrl=/"
                         className="flex items-center justify-between border-b border-cream/10 py-5 font-display text-2xl text-cream"
+                        onClick={() => setOpenPath(null)}
                       >
                         Déconnexion
                         <ArrowUpRight size={18} className="opacity-60" />
-                      </a>
+                      </Link>
                     </motion.div>
                   ) : (
                     <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 }}>
                       <Link
                         href="/connexion"
                         className="flex items-center justify-between border-b border-cream/10 py-5 font-display text-2xl text-cream"
-                        onClick={() => setOpen(false)}
+                        onClick={() => setOpenPath(null)}
                       >
                         <span className="flex items-center gap-3">
                           <User size={20} /> Mon compte
@@ -266,7 +265,7 @@ export function SiteHeader() {
                     rel="noopener noreferrer"
                     className="btn btn-gold mt-8 w-full"
                   >
-                    <MessageCircle size={18} />
+                    <WhatsAppIcon size={18} />
                     Commander sur WhatsApp
                   </a>
                 </nav>

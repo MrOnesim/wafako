@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { ArrowLeft, ChevronRight, Info, MessageCircle } from "lucide-react";
+import { ArrowLeft, ChevronRight, Info } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { WhatsAppIcon } from "@/components/brand-icon";
 import { DrinkCard } from "@/components/drink-card";
 import { Gallery } from "@/components/gallery";
 import { OrderSectionDrink } from "@/components/order-section";
@@ -110,7 +111,7 @@ export default async function DrinkDetailPage({ params }: PageProps) {
             </div>
 
             <a href="#commande" className="btn btn-gold mt-9">
-              <MessageCircle size={17} /> Commander sur WhatsApp
+              <WhatsAppIcon size={17} /> Commander sur WhatsApp
             </a>
           </Reveal>
         </div>
@@ -125,38 +126,19 @@ export default async function DrinkDetailPage({ params }: PageProps) {
           </Reveal>
           <Reveal delay={0.1} className="panel p-7 lg:p-9">
             <span className="eyebrow">Composition</span>
-            <h2 className="font-display mt-5 text-3xl font-semibold text-cream">Informations validées</h2>
+            <h2 className="font-display mt-5 text-3xl font-semibold text-cream">Composition & informations produit</h2>
             <p className="mt-4 text-sm leading-8 text-cream/68">{drink.composition}</p>
             <div className="notice mt-6 flex items-start gap-3">
               <Info size={18} className="mt-0.5 shrink-0 text-gold" />
-              <span>{drink.validationNote}</span>
+              <span>{drink.orderingNote}</span>
             </div>
           </Reveal>
         </div>
       </section>
 
       <section id="commande" className="section-space scroll-mt-24">
-        <div className="shell grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+        <div className="shell">
           <Reveal>
-            <span className="eyebrow">Votre demande</span>
-            <h2 className="display-title mt-5 text-[clamp(2.4rem,5vw,4rem)] text-cream text-balance">
-              Une commande <span className="text-gold">simple et confirmée</span>
-            </h2>
-            <p className="lede mt-5">
-              Indiquez la quantité, choisissez la livraison ou le retrait, puis transmettez votre demande structurée
-              à WA FÀ-KÒ. Aucun paiement en ligne n’est nécessaire pour cette première version.
-            </p>
-            <div className="panel mt-8 p-6">
-              <h3 className="font-display text-xl text-cream">Ce que confirme l’équipe</h3>
-              <ul className="mt-4 space-y-3 text-sm leading-6 text-cream/65">
-                <li>• Le prix et les formats définitifs</li>
-                <li>• Les disponibilités de la boisson sélectionnée</li>
-                <li>• Le montant de la livraison selon votre quartier</li>
-                <li>• Le lieu et l’horaire en cas de retrait</li>
-              </ul>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
             <OrderSectionDrink drink={drink} />
           </Reveal>
         </div>

@@ -433,17 +433,6 @@ textarea {
     linear-gradient(0deg, rgba(14, 10, 7, 0.92) 0%, transparent 45%);
 }
 
-/* ---------- Kenburns ---------- */
-.kenburns img {
-  animation: kenburns 26s ease-in-out infinite alternate;
-  transform-origin: center;
-}
-
-@keyframes kenburns {
-  0% { transform: scale(1) translate(0, 0); }
-  100% { transform: scale(1.14) translate(-1.5%, 1.5%); }
-}
-
 /* ---------- Hero frame ---------- */
 .hero-frame {
   position: relative;
@@ -545,41 +534,6 @@ textarea {
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
-}
-
-/* ---------- Animations ---------- */
-@keyframes float-soft {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-
-.float-slow {
-  animation: float-soft 8s ease-in-out infinite;
-}
-
-.float-slower {
-  animation: float-soft 10s ease-in-out infinite;
-  animation-delay: -3s;
-}
-
-@keyframes pulse-ring {
-  0% { transform: scale(1); opacity: 0.55; }
-  100% { transform: scale(2); opacity: 0; }
-}
-
-.pulse-ring::before,
-.pulse-ring::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  border: 1.5px solid rgba(223, 160, 75, 0.7);
-  animation: pulse-ring 2.5s ease-out infinite;
-  pointer-events: none;
-}
-
-.pulse-ring::after {
-  animation-delay: 1.25s;
 }
 
 /* ---------- Scroll hint ---------- */

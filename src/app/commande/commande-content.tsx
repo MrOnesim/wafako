@@ -147,8 +147,8 @@ export function CommandeContent() {
                 <span className="eyebrow">Commande groupée</span>
                 <h1 className="font-display text-3xl font-semibold text-cream">Finaliser votre réservation</h1>
                 <p className="mt-3 text-cream/65">
-                  Votre demande sera transmise à WA FÀ-KÒ qui vous confirmera disponibilités et tarifs.
-                  Aucun paiement en ligne pour cette première version.
+                  Votre demande sera transmise à WA FÀ-KÒ, qui vous confirmera la disponibilité, le tarif et les
+                  modalités avant validation.
                 </p>
               </div>
 

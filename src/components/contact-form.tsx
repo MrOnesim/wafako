@@ -1,6 +1,7 @@
 "use client";
 
-import { CheckCircle2, MessageCircle, Send } from "lucide-react";
+import { CheckCircle2, Send } from "lucide-react";
+import { WhatsAppIcon } from "@/components/brand-icon";
 import { useState, type FormEvent } from "react";
 import { buildContactMessage, whatsappUrl } from "@/lib/whatsapp";
 
@@ -63,7 +64,7 @@ export function ContactForm() {
         </p>
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
           <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="btn btn-gold">
-            <MessageCircle size={17} /> Continuer sur WhatsApp
+            <WhatsAppIcon size={17} /> Continuer sur WhatsApp
           </a>
           <button
             type="button"

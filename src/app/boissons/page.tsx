@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, Info, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowRight, Gift, Info, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { DrinkCard } from "@/components/drink-card";
 import { MarqueeBand } from "@/components/marquee-band";
@@ -33,14 +33,14 @@ export default function BoissonsPage() {
             Nos boissons, <span className="gold-text display-italic">mémoire et plaisir</span>
           </>
         }
-        description="Trois boissons emblématiques, trois personnalités. Chaque fiche présente l’histoire disponible, les caractéristiques, les formats et les informations en cours de validation par la marque."
+        description="Découvrez les profils des trois boissons WA FÀ-KÒ et demandez à l’équipe les informations nécessaires avant votre commande."
         image="/images/Tchakpalo.jpeg"
         imageAlt="Boisson traditionnelle Tchakpalo vivi dans un récipient en terre cuite"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "Nos boissons" }]}
         stats={[
           { value: "03", label: "Boissons" },
           { value: "100%", label: "Tradition" },
-          { value: "BJ", label: "Cotonou" },
+          { value: "Cotonou", label: "Bénin" },
         ]}
         actions={
           <>
@@ -83,9 +83,8 @@ export default function BoissonsPage() {
                 <div>
                   <h2 className="font-display text-2xl font-semibold text-[#26160c]">Des informations fiables avant tout</h2>
                   <p className="mt-4 text-sm leading-7 text-[#3a2416]/70">
-                    Les prix, volumes, compositions, caractère alcoolisé ou non et informations de traçabilité
-                    sont en cours de collecte auprès de WA FÀ-KÒ. Le site affiche donc « tarif sur demande »
-                    plutôt que des valeurs non validées ; l’entreprise confirme chaque détail avant la commande.
+                    Les tarifs sont communiqués sur demande. Pour toute information produit qui n’apparaît pas sur
+                    une fiche, contactez WA FÀ-KÒ ; l’équipe confirme les détails et la disponibilité avant la commande.
                   </p>
                 </div>
               </div>
@@ -117,7 +116,7 @@ export default function BoissonsPage() {
               <p className="lede mt-4 max-w-xl">Nos coffrets réunissent plusieurs boissons et accessoires dans une composition soignée.</p>
             </div>
             <Link href="/coffrets" className="btn btn-gold">
-              <MessageCircle size={18} /> Voir les coffrets
+              <Gift size={18} /> Voir les coffrets
             </Link>
           </Reveal>
         </div>

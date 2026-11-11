@@ -9,8 +9,8 @@ export const brand = {
   whatsappNumber: "2290144689723",
   email: "wafako2025@gmail.com",
   emailHref: "mailto:wafako2025@gmail.com",
-  address: "Cotonou, Bénin — adresse précise à confirmer",
-  deliveryArea: "Livraison à Cotonou et dans les environs, sous réserve de confirmation.",
+  address: "Cotonou, Bénin",
+  deliveryArea: "Livraison à Cotonou et dans les environs, selon votre quartier.",
   mapsUrl: "https://maps.app.goo.gl/LK7VeY8YJuHFQpK37",
 } as const;
 
@@ -50,7 +50,7 @@ export type Drink = {
   imageAlt: string;
   gallery: string[];
   accent: string;
-  validationNote: string;
+  orderingNote: string;
 };
 
 export const drinks: Drink[] = [
@@ -62,23 +62,23 @@ export const drinks: Drink[] = [
     description:
       "Atan tchéké séduit par sa texture douce et son équilibre. Une découverte idéale pour s’initier à l’univers des boissons traditionnelles béninoises, à déguster frais, en famille ou au cours d’un événement.",
     story:
-      "Atan tchéké appartient aux saveurs de la tradition béninoise, transmises et partagées lors des moments de rencontre. L’histoire détaillée de sa recette sera enrichie avec les éléments validés par WA FÀ-KÒ.",
+      "Atan tchéké figure au catalogue de WA FÀ-KÒ parmi les boissons traditionnelles béninoises. Sa douceur se découvre fraîche, en famille ou lors d’un événement.",
     composition:
-      "Recette traditionnelle. Les ingrédients précis et les informations d’étiquetage sont communiqués par WA FÀ-KÒ lors de la confirmation de commande.",
+      "Pour connaître les ingrédients et les informations d’étiquetage, contactez WA FÀ-KÒ avant de confirmer votre commande.",
     characteristics: [
       "Profil : doux et céréalier",
       "Dégustation : de préférence frais",
       "Service : à l’unité ou en prestation événementielle",
-      "Conservation : modalités confirmées par l’entreprise",
+      "Conservation : demandez conseil à l’équipe avant la commande",
     ],
-    formats: ["À l’unité", "Format bouteille — volume à confirmer", "Service événementiel"],
+    formats: ["À l’unité", "Service événementiel"],
     priceLabel: "Tarif sur demande",
     image: "/images/Atan.jpeg",
     imageAlt: "Bol en terre cuite contenant la boisson traditionnelle Atan tchéké",
     accent: "Douceur",
     gallery: ["/images/Atan.jpeg", "/images/gallery-boisson-1.jpg", "/images/gallery-boisson-2.jpg"],
-    validationNote:
-      "Le caractère alcoolisé ou non, la composition détaillée, la traçabilité et les volumes sont en cours de validation par la marque.",
+    orderingNote:
+      "Avant de commander, demandez à WA FÀ-KÒ les informations sur le caractère alcoolisé, les ingrédients, le volume et la conservation.",
   },
   {
     slug: "tchakpalo-vivi",
@@ -88,23 +88,23 @@ export const drinks: Drink[] = [
     description:
       "Tchakpalo vivi offre une lecture plus vive du patrimoine des boissons de céréales. Sa personnalité rafraîchissante en fait un choix naturel pour les buffets, les retrouvailles et les célébrations.",
     story:
-      "Présente dans les pratiques de convivialité du Bénin, cette boisson témoigne d’un savoir-faire vivant. Les origines géographiques précises seront précisées après validation par la cliente.",
+      "Tchakpalo vivi fait partie des boissons traditionnelles proposées par WA FÀ-KÒ. Son profil rafraîchissant accompagne les buffets, les retrouvailles et les célébrations.",
     composition:
-      "Recette traditionnelle. Les ingrédients précis et les informations d’étiquetage sont communiqués par WA FÀ-KÒ lors de la confirmation de commande.",
+      "Pour connaître les ingrédients et les informations d’étiquetage, contactez WA FÀ-KÒ avant de confirmer votre commande.",
     characteristics: [
       "Profil : vif et rafraîchissant",
       "Dégustation : de préférence frais",
       "Service : à l’unité, en coffret ou en buffet",
-      "Conservation : modalités confirmées par l’entreprise",
+      "Conservation : demandez conseil à l’équipe avant la commande",
     ],
-    formats: ["À l’unité", "Format bouteille — volume à confirmer", "Service événementiel"],
+    formats: ["À l’unité", "Service événementiel"],
     priceLabel: "Tarif sur demande",
     image: "/images/Tchakpalo.jpeg",
     imageAlt: "Tasse en terre cuite de Tchakpalo vivi sur une table sombre",
     gallery: ["/images/Tchakpalo.jpeg", "/images/gallery-boisson-1.jpg", "/images/gallery-evenement-1.jpg"],
     accent: "Fraîcheur",
-    validationNote:
-      "Le caractère alcoolisé ou non, la composition détaillée, la traçabilité et les volumes sont en cours de validation par la marque.",
+    orderingNote:
+      "Avant de commander, demandez à WA FÀ-KÒ les informations sur le caractère alcoolisé, les ingrédients, le volume et la conservation.",
   },
   {
     slug: "tchoukoutou-boss",
@@ -114,23 +114,23 @@ export const drinks: Drink[] = [
     description:
       "Tchoukoutou boss incarne la dimension la plus intense du catalogue WA FÀ-KÒ. Sa robe ambrée et sa présence en bouche accompagnent les grandes tablées et les cérémonies où la tradition est à l’honneur.",
     story:
-      "Le Tchoukoutou est associé aux traditions de céréales fermentées d’Afrique de l’Ouest. Le récit historique propre à la recette de WA FÀ-KÒ sera documenté avec les informations officielles de la marque.",
+      "Tchoukoutou boss figure parmi les boissons traditionnelles béninoises proposées par WA FÀ-KÒ. Son caractère accompagne les grandes tablées et les cérémonies.",
     composition:
-      "Recette traditionnelle. Les ingrédients précis et les informations d’étiquetage sont communiqués par WA FÀ-KÒ lors de la confirmation de commande.",
+      "Pour connaître les ingrédients et les informations d’étiquetage, contactez WA FÀ-KÒ avant de confirmer votre commande.",
     characteristics: [
       "Profil : profond et céréalier",
       "Dégustation : selon les recommandations de la maison",
       "Service : à l’unité, en coffret ou en prestation",
-      "Conservation : modalités confirmées par l’entreprise",
+      "Conservation : demandez conseil à l’équipe avant la commande",
     ],
-    formats: ["À l’unité", "Format bouteille — volume à confirmer", "Service événementiel"],
+    formats: ["À l’unité", "Service événementiel"],
     priceLabel: "Tarif sur demande",
     image: "/images/Tchoukoutou.jpeg",
     imageAlt: "Pot en terre cuite et tasse de Tchoukoutou boss",
     gallery: ["/images/Tchoukoutou.jpeg", "/images/gallery-boisson-2.jpg", "/images/gallery-evenement-2.jpg"],
     accent: "Caractère",
-    validationNote:
-      "Le caractère alcoolisé ou non, la composition détaillée, la traçabilité et les volumes sont en cours de validation par la marque.",
+    orderingNote:
+      "Avant de commander, demandez à WA FÀ-KÒ les informations sur le caractère alcoolisé, les ingrédients, le volume et la conservation.",
   },
 ];
 
@@ -177,8 +177,8 @@ export const giftBoxes: GiftBox[] = [
     imageAlt: "Coffret Découverte WA FÀ-KÒ avec boissons et accessoire traditionnel",
     accent: "L’essentiel",
     contents: [
-      { name: "Atan tchéké", quantity: "1 bouteille", detail: "Boisson traditionnelle, format à confirmer." },
-      { name: "Tchakpalo vivi", quantity: "1 bouteille", detail: "Boisson traditionnelle, format à confirmer." },
+      { name: "Atan tchéké", quantity: "1 bouteille", detail: "Boisson traditionnelle béninoise." },
+      { name: "Tchakpalo vivi", quantity: "1 bouteille", detail: "Boisson traditionnelle béninoise." },
       { name: "Calebasse de dégustation", quantity: "1 pièce", detail: "Accessoire artisanal inclus dans la composition." },
       { name: "Présentation raffinée", quantity: "1 coffret", detail: "Calage en raffia et finitions aux couleurs de la marque." },
     ],
@@ -234,7 +234,7 @@ export const giftBoxes: GiftBox[] = [
     imageAlt: "Coffret Célébration avec boissons traditionnelles et calebasses",
     accent: "Pour recevoir",
     contents: [
-      { name: "Sélection de boissons traditionnelles", quantity: "4 bouteilles", detail: "Assortiment à confirmer selon les disponibilités." },
+      { name: "Sélection de boissons traditionnelles", quantity: "4 bouteilles", detail: "Sélection définie selon les boissons disponibles au moment de la commande." },
       { name: "Calebasses de service", quantity: "6 pièces", detail: "Pour une dégustation partagée." },
       { name: "Plateau de présentation", quantity: "1 pièce", detail: "Mise en scène traditionnelle et contemporaine." },
       { name: "Finitions en raffia et tissu ocre", quantity: "1 ensemble", detail: "Habillage soigné du coffret." },
@@ -299,7 +299,7 @@ export const accessories: Accessory[] = [
     conditions: [
       "Composition proposée sur mesure selon le type d’événement.",
       "Devis établi après indication de la date, du lieu et du nombre de convives.",
-      "Installation et reprise éventuelles à confirmer avec l’entreprise.",
+      "Précisez vos besoins d’installation et de reprise dans votre demande.",
     ],
   },
 ];
@@ -307,7 +307,7 @@ export const accessories: Accessory[] = [
 export type Service = {
   title: string;
   description: string;
-  icon: "sparkles" | "cake" | "users" | "glass" | "heart" | "calendar";
+  icon: "church" | "cake" | "users" | "glass" | "heart" | "calendar";
 };
 
 export const services: Service[] = [
@@ -324,7 +324,7 @@ export const services: Service[] = [
   {
     title: "Communions",
     description: "Des boissons et accessoires présentés avec soin pour une réception élégante.",
-    icon: "sparkles",
+    icon: "church",
   },
   {
     title: "Buffets",
@@ -418,7 +418,7 @@ export const xweFaCoffrets: XweFaCoffret[] = [
     imageAlt: "Coffret Groupe XWÉ FÀ — partage entre amis",
     accent: "Groupe",
     contents: [
-      { name: "Sélection de boissons traditionnelles", quantity: "3 bouteilles", detail: "Assortiment à confirmer selon les disponibilités." },
+      { name: "Sélection de boissons traditionnelles", quantity: "3 bouteilles", detail: "Sélection définie selon les boissons disponibles au moment de la commande." },
       { name: "Calebasses de service", quantity: "4 pièces", detail: "Pour une dégustation partagée." },
       { name: "Verres en terre cuite", quantity: "4 pièces", detail: "Accessoires artisanaux pour le service." },
       { name: "Présentation festive", quantity: "1 coffret", detail: "Calage en raffia et finitions aux couleurs de la marque." },
@@ -443,7 +443,7 @@ export const xweFaCoffrets: XweFaCoffret[] = [
     imageAlt: "Coffret Groupe Prestige XWÉ FÀ — réception élégante",
     accent: "Prestige",
     contents: [
-      { name: "Sélection de boissons traditionnelles", quantity: "5 bouteilles", detail: "Assortiment premium à confirmer selon les disponibilités." },
+      { name: "Sélection de boissons traditionnelles", quantity: "5 bouteilles", detail: "Sélection définie selon les boissons disponibles au moment de la commande." },
       { name: "Calebasses de service", quantity: "10 pièces", detail: "Pour une dégustation jusqu’à 10 personnes." },
       { name: "Verres en terre cuite", quantity: "10 pièces", detail: "Accessoires artisanaux pour le service." },
       { name: "Plateau de présentation", quantity: "2 pièces", detail: "Mise en scène traditionnelle et contemporaine." },

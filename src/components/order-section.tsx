@@ -16,7 +16,7 @@ export function OrderSectionDrink({ drink }: { drink: Drink }) {
         </h2>
         <p className="lede mt-5">
           Indiquez la quantité, choisissez la livraison ou le retrait, puis transmettez votre demande structurée
-          à WA FÀ-KÒ. Aucun paiement en ligne n’est nécessaire pour cette première version.
+          à WA FÀ-KÒ. L’équipe confirme le prix, la disponibilité et les modalités avant la commande.
         </p>
         <div className="panel mt-8 p-6">
           <h3 className="font-display text-xl text-cream">Ce que confirme l’équipe</h3>
@@ -63,7 +63,7 @@ export function OrderSectionBox({ giftBox }: { giftBox: GiftBox }) {
           s’ouvre avec tous les éléments nécessaires à WA FÀ-KÒ pour confirmer votre commande.
         </p>
         <div className="panel mt-8 p-6">
-          <h3 className="font-display text-xl text-cream">Exemple de parcours</h3>
+          <h3 className="font-display text-xl text-cream">Étapes de commande</h3>
           <ol className="mt-4 space-y-3 text-sm leading-6 text-cream/65">
             <li>1. Vous consultez la composition et le prix affiché.</li>
             <li>2. Vous choisissez livraison ou retrait.</li>

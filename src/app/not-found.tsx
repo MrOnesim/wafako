@@ -6,8 +6,6 @@ export default function NotFound() {
   return (
     <section className="relative min-h-[75vh] flex items-center justify-center overflow-hidden">
       <div className="pattern-diamonds pattern-fade absolute inset-0 opacity-30" />
-      <div className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full bg-gold/10 blur-[130px]" />
-      <div className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-ochre/10 blur-[130px]" />
 
       <div className="shell relative z-10 max-w-2xl text-center">
         <Reveal>

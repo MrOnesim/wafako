@@ -1,9 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, MessageCircle, X } from "lucide-react";
+import { CheckCircle2, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState, type FormEvent } from "react";
+import { WhatsAppIcon } from "@/components/brand-icon";
 import { Reveal } from "@/components/reveal";
 import type { Accessory } from "@/data/catalog";
 import { buildRentalMessage, whatsappUrl } from "@/lib/whatsapp";
@@ -258,7 +259,7 @@ export function RentalCatalog({ accessories }: { accessories: Accessory[] }) {
                   Tarif et disponibilité confirmés par WA FÀ-KÒ. Cette demande ne vaut pas réservation définitive.
                 </div>
                 <button type="submit" className="btn btn-gold w-full">
-                  <MessageCircle size={18} />
+                  <WhatsAppIcon size={18} />
                   Envoyer la demande sur WhatsApp
                 </button>
               </form>

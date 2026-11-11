@@ -1,5 +1,5 @@
-import { MessageCircle } from "lucide-react";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/brand-icon";
 
 type WhatsAppLinkProps = {
   message: string;
@@ -15,7 +15,7 @@ export function WhatsAppLink({ message, label, className = "btn btn-gold" }: Wha
       rel="noopener noreferrer"
       className={className}
     >
-      <MessageCircle size={17} />
+      <WhatsAppIcon size={17} />
       {label}
     </a>
   );

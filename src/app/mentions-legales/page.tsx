@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/reveal";
-import { brand } from "@/data/catalog";
+import { brand, socialLinks } from "@/data/catalog";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
@@ -17,8 +17,7 @@ export default function MentionsLegalesPage() {
           <span className="eyebrow">Informations légales</span>
           <h1 className="display-title mt-6 text-[clamp(2.8rem,6vw,5rem)] text-cream">Mentions légales</h1>
           <p className="lede mt-5">
-            Les présentes informations concernent le site vitrine de {brand.name}. Les éléments réglementaires
-            propres à l’entreprise sont complétés après communication et validation par la cliente.
+            Ce site présente les boissons, coffrets et services proposés par {brand.name} à {brand.city}.
           </p>
         </Reveal>
 
@@ -26,27 +25,47 @@ export default function MentionsLegalesPage() {
           {[
             {
               title: "Éditeur du site",
-              content: `${brand.name} — ${brand.signature}. Activités : boissons traditionnelles, coffrets, prestations événementielles, livraison et location d’accessoires. Siège / zone d’activité : ${brand.city}. Raison sociale, statut juridique et numéros d’immatriculation : à compléter avec les documents officiels.`,
+              content: `${brand.name}. Activités : boissons traditionnelles, coffrets, prestations événementielles, livraison et location d’accessoires. Zone d’activité : ${brand.city}. Numéros IFU/RCCM : non applicables.`,
             },
             {
               title: "Contact",
-              content: `Téléphone : ${brand.phoneDisplay}. E-mail : ${brand.email}. WhatsApp de commande : +229 01 44 68 97 23. Adresse précise et horaires : à confirmer par ${brand.name}.`,
+              content: `Téléphone : ${brand.phoneDisplay}. E-mail : ${brand.email}. WhatsApp : ${brand.phoneDisplay}.`,
             },
             {
               title: "Hébergement et réalisation",
-              content: "Les informations relatives à l’hébergeur, au nom de domaine définitif et à la publication sont à compléter lors de la mise en production.",
+              content: "Site : https://wa-fa-ko-website.vercel.app. Hébergement et publication via Vercel (vercel.com).",
             },
             {
               title: "Propriété intellectuelle",
-              content: "Le logo officiel fourni par WA FÀ-KÒ est intégré à l’identité du site. La dénomination WA FÀ-KÒ, les textes, les photographies et les éléments graphiques sont protégés et ne peuvent être reproduits sans autorisation préalable. Les visuels photographiques ont été réalisés pour présenter l’univers de la marque.",
+              content: "Les signes distinctifs et contenus du site sont protégés par les droits applicables. Toute reproduction ou diffusion nécessite l’autorisation du titulaire des droits. Les contenus appartenant à des tiers restent la propriété de leurs auteurs respectifs.",
             },
             {
               title: "Informations sur les produits",
-              content: "Les prix, volumes, compositions, caractère alcoolisé ou non, autorisations, traçabilité et étiquetage sont en cours de validation par la cliente. Les fiches affichent volontairement des mentions « sur demande » ou « à confirmer » plutôt que des données non validées. La commande est une demande transmise à WA FÀ-KÒ, sous réserve de confirmation.",
+              content: "Les prix et modalités applicables sont confirmés par WA FÀ-KÒ avant la commande. Pour toute caractéristique qui n’est pas précisée sur une fiche (composition, volume ou caractère alcoolisé), contactez WA FÀ-KÒ. Toute commande est soumise à confirmation.",
             },
             {
-              title: "Liens externes",
-              content: "Les liens vers les plateformes sociales et WhatsApp renvoient vers des services tiers. Les profils officiels définitifs de la marque seront renseignés après confirmation.",
+              title: "Profils officiels",
+              content: (
+                <>
+                  Les comptes officiels de {brand.name} sont :
+                  <span className="mt-2 block">
+                    {socialLinks.map((link, index) => (
+                      <span key={link.label}>
+                        {index > 0 && " · "}
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-cream underline underline-offset-4 hover:text-gold"
+                        >
+                          {link.label}
+                        </a>
+                      </span>
+                    ))}
+                  </span>
+                  {" "}Ces plateformes sont des services tiers soumis à leurs propres conditions.
+                </>
+              ),
             },
           ].map((item, index) => (
             <Reveal key={item.title} delay={index * 0.04}>
@@ -58,11 +77,6 @@ export default function MentionsLegalesPage() {
           ))}
         </div>
 
-        <Reveal delay={0.2}>
-          <p className="mt-10 text-sm leading-7 text-cream/50">
-            Dernière mise à jour : contenu de première version, en attente des informations officielles définitives.
-          </p>
-        </Reveal>
       </div>
     </section>
   );

@@ -4,12 +4,12 @@ import {
   CheckCircle2,
   Gift,
   ListChecks,
-  MessageCircle,
   Store,
   Truck,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { WhatsAppIcon } from "@/components/brand-icon";
 import { BoxCard } from "@/components/box-card";
 import { MarqueeBand } from "@/components/marquee-band";
 import { PageHero } from "@/components/page-hero";
@@ -49,7 +49,7 @@ const steps = [
     text: "Indiquez votre quartier pour une livraison ou optez pour un retrait sur rendez-vous.",
   },
   {
-    icon: MessageCircle,
+    icon: WhatsAppIcon,
     title: "Confirmation par l’équipe",
     text: "Un message structuré part sur WhatsApp ; WA FÀ-KÒ confirme prix, frais et disponibilité.",
   },
@@ -72,7 +72,7 @@ export default function CoffretsPage() {
         stats={[
           { value: "03", label: "Coffrets" },
           { value: "02", label: "Livraison / Retrait" },
-          { value: "BJ", label: "Cotonou" },
+          { value: "Cotonou", label: "Bénin" },
         ]}
         actions={
           <>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 
 export default function GlobalError({
   error,
@@ -16,7 +17,6 @@ export default function GlobalError({
   return (
     <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
       <div className="pattern-diamonds pattern-fade absolute inset-0 opacity-30" />
-      <div className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full bg-gold/10 blur-[130px]" />
       <div className="shell relative z-10 max-w-xl text-center">
         <h1 className="font-display text-4xl font-bold text-cream mb-4">Une erreur est survenue</h1>
         <p className="lede mx-auto mb-10 max-w-md">
@@ -26,9 +26,9 @@ export default function GlobalError({
           <button type="button" onClick={reset} className="btn btn-gold">
             Réessayer
           </button>
-          <a href="/" className="btn btn-outline">
+          <Link href="/" className="btn btn-outline">
             Retour à l’accueil
-          </a>
+          </Link>
         </div>
       </div>
     </section>

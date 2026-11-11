@@ -2,19 +2,20 @@ import type { Metadata } from "next";
 import {
   ArrowRight,
   ArrowUpRight,
+  BookOpen,
   CalendarDays,
   Gift,
   HandHeart,
   Leaf,
   MapPin,
   MessageCircle,
+  PackageOpen,
   Phone,
-  Sparkles,
-  Star,
   Truck,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { BrandIcon } from "@/components/brand-icon";
 import { BoxCard } from "@/components/box-card";
 import { DrinkCard } from "@/components/drink-card";
 import { Testimonials } from "@/components/testimonials";
@@ -68,7 +69,7 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": "Store",
     name: brand.name,
-    image: `${process.env.NEXT_PUBLIC_SITE_URL || "https://wafako.bj"}/images/logo-officiel.png`,
+    image: `${process.env.NEXT_PUBLIC_SITE_URL || "https://wa-fa-ko-website.vercel.app"}/images/logo-officiel.png`,
     telephone: brand.phoneDisplay,
     email: brand.email,
     slogan: brand.signature,
@@ -104,10 +105,7 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <Reveal>
               <div className="glass inline-flex items-center gap-3 rounded-full py-2 pl-3 pr-5 backdrop-blur-md">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-gold" />
-                </span>
+                <span className="h-2.5 w-2.5 rounded-full bg-gold" />
                 <span className="text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-cream/85">
                   Cotonou · Bénin
                 </span>
@@ -130,11 +128,12 @@ export default function HomePage() {
 
             <Reveal delay={0.24}>
               <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <Link href="/boissons" className="btn btn-gold">
+                <WhatsAppLink
+                  message={buildGeneralMessage("vos boissons")}
+                  label="Commander sur WhatsApp"
+                />
+                <Link href="/boissons" className="btn btn-outline">
                   Découvrir nos boissons <ArrowRight size={18} />
-                </Link>
-                <Link href="/coffrets" className="btn btn-outline">
-                  <Gift size={18} /> Explorer nos coffrets
                 </Link>
               </div>
             </Reveal>
@@ -143,8 +142,7 @@ export default function HomePage() {
           {/* Carte flottante */}
           <Reveal delay={0.2} className="hidden lg:block">
             <div className="relative mx-auto max-w-sm">
-              <div className="pointer-events-none absolute -inset-8 rounded-full bg-gold/12 blur-[90px]" />
-              <div className="float-slow glass relative overflow-hidden rounded-[2.25rem] border border-cream/12 p-7 shadow-[0_35px_90px_rgba(0,0,0,0.55)]">
+              <div className="glass relative overflow-hidden rounded-[2.25rem] border border-cream/12 p-7 shadow-[0_24px_60px_rgba(0,0,0,0.4)]">
                 <div className="mb-6 flex items-center gap-4">
                   <Image
                     src="/images/logo-compact.jpg"
@@ -159,11 +157,8 @@ export default function HomePage() {
                   </div>
                 </div>
                 <div className="tribal-rule my-6" />
-                <div className="mb-5 flex items-center gap-1.5">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} size={15} className="fill-gold text-gold" />
-                  ))}
-                  <span className="ml-2 text-xs font-bold text-cream/70">L’expérience signature</span>
+                <div className="mb-5 text-xs font-bold uppercase tracking-[0.12em] text-cream/55">
+                  Boissons · Coffrets · Événements
                 </div>
                 <p className="font-display text-xl italic leading-snug text-cream/90">
                   « {brand.baseline} »
@@ -195,8 +190,37 @@ export default function HomePage() {
 
       <MarqueeBand items={marqueeItems} />
 
-      {/* ═══════════ 01 · NOTRE MAISON ═══════════ */}
-      <section className="section-light relative overflow-hidden">
+      {/* ═══════════ 01 · BOISSONS ═══════════ */}
+      <section className="section-light relative overflow-hidden pt-20 pb-28 lg:pt-24">
+        <div className="shell">
+          <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+            <Reveal className="max-w-2xl">
+              <span className="eyebrow eyebrow-dark">01 — Le catalogue</span>
+              <h2 className="display-title mt-6 text-[clamp(2.4rem,5.5vw,4.4rem)] text-[#26160c] text-balance">
+                Trois expressions de la{" "}
+                <span className="display-italic text-[#a3611f]">tradition</span>
+              </h2>
+              <p className="lede-dark mt-5 max-w-2xl">
+                Atan tchéké, Tchakpalo vivi et Tchoukoutou boss : une invitation à découvrir des saveurs
+                qui racontent le Bénin.
+              </p>
+            </Reveal>
+            <Reveal delay={0.1} className="shrink-0">
+              <Link href="/boissons" className="btn btn-outline-dark">
+                Tout le catalogue <ArrowRight size={16} />
+              </Link>
+            </Reveal>
+          </div>
+          <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {drinks.map((drink, index) => (
+              <DrinkCard key={drink.slug} drink={drink} index={index} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════ 02 · NOTRE MAISON ═══════════ */}
+      <section className="section-light relative overflow-hidden border-t border-[#3a2416]/10">
         <div className="pattern-diamonds-dark pattern-fade absolute inset-0 opacity-50" />
         <div className="shell relative grid items-center gap-16 py-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:py-32">
           <Reveal className="order-2 lg:order-1">
@@ -211,7 +235,7 @@ export default function HomePage() {
                   className="aspect-[5/6] w-full object-cover object-center"
                 />
               </div>
-              <div className="float-slow absolute -bottom-8 -right-4 max-w-[16rem] rounded-[1.75rem] border border-[#3a2416]/10 bg-white p-6 shadow-[0_25px_60px_rgba(58,36,22,0.18)] sm:-right-8">
+              <div className="absolute -bottom-8 -right-4 max-w-[16rem] rounded-[1.75rem] border border-[#3a2416]/10 bg-white p-6 shadow-[0_25px_60px_rgba(58,36,22,0.18)] sm:-right-8">
                 <span className="font-display block text-5xl leading-none text-[#a3611f]/30">“</span>
                 <p className="font-display -mt-4 text-lg italic leading-snug text-[#26160c]">
                   La tradition n’est pas un décor. C’est un geste que l’on partage.
@@ -221,7 +245,7 @@ export default function HomePage() {
           </Reveal>
 
           <Reveal className="order-1 lg:order-2">
-            <span className="eyebrow eyebrow-dark">01 — Notre maison</span>
+            <span className="eyebrow eyebrow-dark">02 — Notre maison</span>
             <h2 className="display-title mt-6 text-[clamp(2.6rem,5.5vw,4.6rem)] text-[#26160c] text-balance">
               Un patrimoine vivant,{" "}
               <span className="display-italic text-[#a3611f]">à transmettre</span>
@@ -247,7 +271,7 @@ export default function HomePage() {
             </div>
             <div className="mt-12 grid grid-cols-2 gap-4">
               <div className="rounded-[1.5rem] border border-[#3a2416]/10 bg-white p-6">
-                <Sparkles size={22} className="text-[#a3611f]" />
+                <BookOpen size={22} className="text-[#a3611f]" />
                 <p className="mt-4 text-sm font-bold text-[#26160c]">Mission</p>
                 <p className="mt-2 text-xs leading-6 muted-dark">
                   Valoriser les boissons traditionnelles béninoises.
@@ -265,39 +289,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ═══════════ 02 · BOISSONS ═══════════ */}
-      <section className="section-light relative overflow-hidden border-t border-[#3a2416]/10 pb-28">
-        <div className="shell">
-          <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <Reveal className="max-w-2xl">
-              <span className="eyebrow eyebrow-dark">02 — Le catalogue</span>
-              <h2 className="display-title mt-6 text-[clamp(2.4rem,5.5vw,4.4rem)] text-[#26160c] text-balance">
-                Trois expressions de la{" "}
-                <span className="display-italic text-[#a3611f]">tradition</span>
-              </h2>
-              <p className="lede-dark mt-5 max-w-2xl">
-                Atan tchéké, Tchakpalo vivi et Tchoukoutou boss : une invitation à découvrir des saveurs
-                qui racontent le Bénin.
-              </p>
-            </Reveal>
-            <Reveal delay={0.1} className="shrink-0">
-              <Link href="/boissons" className="btn btn-outline-dark">
-                Tout le catalogue <ArrowRight size={16} />
-              </Link>
-            </Reveal>
-          </div>
-          <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {drinks.map((drink, index) => (
-              <DrinkCard key={drink.slug} drink={drink} index={index} />
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ═══════════ XWÉ FÀ — COLLECTION D'EXPÉRIENCES ═══════════ */}
       <section className="relative overflow-hidden border-t border-cream/10 bg-gradient-to-b from-ink via-cocoa/20 to-ink">
         <div className="pattern-diamonds pattern-fade absolute inset-0 opacity-30" />
-        <div className="pointer-events-none absolute left-1/2 top-0 h-[28rem] w-[52rem] -translate-x-1/2 rounded-full bg-gold/8 blur-[140px]" />
         <div className="shell relative py-20 lg:py-24">
           <Reveal>
             <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
@@ -327,7 +321,6 @@ export default function HomePage() {
       {/* ═══════════ 03 · COFFRETS ═══════════ */}
       <section className="relative overflow-hidden bg-ink">
         <div className="pattern-diamonds pattern-fade absolute inset-0 opacity-30" />
-        <div className="pointer-events-none absolute left-1/2 top-0 h-[32rem] w-[56rem] -translate-x-1/2 rounded-full bg-gold/10 blur-[140px]" />
         <div className="shell relative py-24 lg:py-32">
           <SectionHeading
             eyebrow="03 — La sélection signature"
@@ -353,7 +346,7 @@ export default function HomePage() {
                 <HandHeart size={15} className="text-gold" /> Retrait sur rendez-vous
               </span>
               <span className="glass inline-flex items-center gap-2.5 rounded-full border border-cream/15 px-5 py-2.5 backdrop-blur-md">
-                <MessageCircle size={15} className="text-gold" /> Confirmation WhatsApp
+                <BrandIcon name="whatsapp" size={15} className="text-gold" /> Confirmation WhatsApp
               </span>
             </div>
           </Reveal>
@@ -457,7 +450,7 @@ export default function HomePage() {
                 label: "Voir les prestations",
               },
               {
-                icon: Sparkles,
+                icon: PackageOpen,
                 title: "Location d’accessoires",
                 text: "Calebasses, verres en terre cuite et éléments de présentation pour un service mémorable.",
                 href: "/location",

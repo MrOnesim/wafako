@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { ArrowRight, CalendarDays, CheckCircle2, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowRight, CalendarDays, CheckCircle2, ShieldCheck } from "lucide-react";
 import Link from "next/link";
+import { WhatsAppIcon } from "@/components/brand-icon";
 import { MarqueeBand } from "@/components/marquee-band";
 import { PageHero } from "@/components/page-hero";
 import { RentalCatalog } from "@/components/rental-catalog";
@@ -41,7 +42,7 @@ export default function LocationPage() {
         stats={[
           { value: "03", label: "Univers" },
           { value: "Sur devis", label: "Tarifs" },
-          { value: "BJ", label: "Cotonou" },
+          { value: "Cotonou", label: "Bénin" },
         ]}
         actions={
           <>
@@ -109,7 +110,6 @@ export default function LocationPage() {
             <div className="flex h-18 w-18 shrink-0 items-center justify-center rounded-[2rem] border border-[#a3611f]/25 bg-[#a3611f]/8 text-[#a3611f] relative z-10">
               <ShieldCheck size={30} />
             </div>
-            <div className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full bg-[#a3611f]/12 blur-[120px]" />
           </Reveal>
         </div>
       </section>
@@ -143,7 +143,7 @@ export default function LocationPage() {
                 text: "Date d’utilisation, type de manifestation, quantité souhaitée et précisions utiles.",
               },
               {
-                icon: MessageCircle,
+                icon: WhatsAppIcon,
                 title: "2. Envoyez sur WhatsApp",
                 text: "Le message prérempli reprend toutes les informations de votre demande de location.",
               },

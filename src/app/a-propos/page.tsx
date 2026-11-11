@@ -3,23 +3,21 @@ import {
   ArrowRight,
   Cake,
   CalendarDays,
-  Camera,
   CheckCircle2,
+  Church,
   Clock3,
   Gift,
   GlassWater,
   HeartHandshake,
   Mail,
   MapPin,
-  MessageCircle,
-  Music2,
   Phone,
-  Sparkles,
-  ThumbsUp,
   Truck,
   Users,
+  BookOpen,
 } from "lucide-react";
 import Link from "next/link";
+import { BrandIcon, WhatsAppIcon } from "@/components/brand-icon";
 import { ContactForm } from "@/components/contact-form";
 import { MarqueeBand } from "@/components/marquee-band";
 import { PageHero } from "@/components/page-hero";
@@ -45,16 +43,10 @@ export const metadata: Metadata = {
 const serviceIcons = {
   cake: Cake,
   heart: HeartHandshake,
-  sparkles: Sparkles,
+  church: Church,
   glass: GlassWater,
   users: Users,
   calendar: CalendarDays,
-};
-
-const socialIcons = {
-  instagram: Camera,
-  facebook: ThumbsUp,
-  tiktok: Music2,
 };
 
 export default function AProposPage() {
@@ -72,9 +64,9 @@ export default function AProposPage() {
         imageAlt="Univers traditionnel et chaleureux des boissons WA FÀ-KÒ"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "À propos & contact" }]}
         stats={[
-          { value: "06", label: "Prestations" },
-          { value: "BJ", label: "Cotonou" },
-          { value: "7j/7", label: "WhatsApp" },
+          { value: "03", label: "Boissons" },
+          { value: "Cotonou", label: "Bénin" },
+          { value: "WhatsApp", label: "Contact direct" },
         ]}
         actions={
           <>
@@ -110,7 +102,7 @@ export default function AProposPage() {
           <Reveal delay={0.1} className="grid gap-5 sm:grid-cols-2">
             {[
               {
-                icon: Sparkles,
+                icon: BookOpen,
                 title: "Notre mission",
                 text: "Valoriser les boissons traditionnelles béninoises et les rendre accessibles dans une expérience contemporaine.",
               },
@@ -222,7 +214,7 @@ export default function AProposPage() {
                   <div className="flex items-start gap-3 text-sm text-cream/75">
                     <Clock3 size={19} className="mt-0.5 shrink-0 text-gold" />
                     <span>
-                      <strong className="block text-cream">Disponibilités</strong>Horaires et rendez-vous à confirmer avec l’équipe.
+                      <strong className="block text-cream">Disponibilités</strong>Contactez l’équipe pour convenir d’un rendez-vous.
                     </span>
                   </div>
                 </div>
@@ -231,7 +223,6 @@ export default function AProposPage() {
                 </div>
                 <div className="mt-7 flex items-center gap-2.5 flex-wrap">
                   {socialLinks.map((link) => {
-                    const Icon = socialIcons[link.icon as keyof typeof socialIcons];
                     return (
                       <a
                         key={link.label}
@@ -241,7 +232,7 @@ export default function AProposPage() {
                         aria-label={`${link.label} — profil officiel WA FÀ-KÒ`}
                         className="social-link"
                       >
-                        <Icon size={18} />
+                        <BrandIcon name={link.icon} size={18} />
                       </a>
                     );
                   })}
@@ -282,7 +273,7 @@ export default function AProposPage() {
               </div>
 
               <div className="flex items-start gap-3 rounded-[2rem] border border-gold/20 bg-gold/6 p-6 text-sm leading-6 text-cream/70">
-                <MessageCircle size={19} className="mt-0.5 shrink-0 text-gold" />
+                <WhatsAppIcon size={19} className="mt-0.5 shrink-0 text-gold" />
                 <span>Pour une réponse rapide, WhatsApp reste le canal le plus direct pour les commandes et disponibilités.</span>
               </div>
             </Reveal>

@@ -97,14 +97,13 @@ export function Testimonials() {
     }
   };
 
-  const average = items.length
-    ? (items.reduce((sum, item) => sum + item.rating, 0) / items.length).toFixed(1)
-    : "—";
+  const averageRating = items.length
+    ? items.reduce((sum, item) => sum + item.rating, 0) / items.length
+    : null;
 
   return (
     <section id="avis" className="section-space relative scroll-mt-24 overflow-hidden border-t border-cream/10 bg-night/45">
       <div className="pattern-diamonds pattern-fade absolute inset-0 opacity-40" />
-      <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[46rem] -translate-x-1/2 rounded-full bg-gold/8 blur-[120px]" />
       <div className="shell relative">
         <SectionHeading
           eyebrow="Ils partagent WA FÀ-KÒ"
@@ -116,9 +115,11 @@ export function Testimonials() {
         <Reveal delay={0.1}>
           <div className="mt-8 flex items-center justify-center gap-4">
             <div className="glass flex items-center gap-3 rounded-full px-5 py-3">
-              <span className="font-display text-3xl text-gold">{average}</span>
+              <span className="font-display text-3xl text-gold">
+                {averageRating === null ? "—" : averageRating.toFixed(1)}
+              </span>
               <span className="flex flex-col items-start gap-1">
-                <Stars value={5} size={13} />
+                <Stars value={averageRating === null ? 0 : Math.round(averageRating)} size={13} />
                 <span className="text-[0.65rem] font-bold uppercase tracking-[0.14em] text-cream/55">
                   {items.length} avis · Cotonou
                 </span>

@@ -1,31 +1,20 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  Camera,
   Mail,
   MapPin,
-  MessageCircle,
-  Music2,
   Phone,
-  ThumbsUp,
 } from "lucide-react";
 import Link from "next/link";
+import { BrandIcon, WhatsAppIcon } from "@/components/brand-icon";
 import { BrandLogo } from "@/components/brand-logo";
 import { brand, navigation, socialLinks } from "@/data/catalog";
 import { buildGeneralMessage, whatsappUrl } from "@/lib/whatsapp";
-
-const iconMap = {
-  instagram: Camera,
-  facebook: ThumbsUp,
-  tiktok: Music2,
-};
 
 export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-gold/15 bg-[#0c0806]">
       <div className="pattern-diamonds absolute inset-0 opacity-35" />
-      <div className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full bg-ochre/10 blur-[100px]" />
-      <div className="pointer-events-none absolute -left-28 bottom-10 h-72 w-72 rounded-full bg-gold/8 blur-[110px]" />
 
       <div className="shell relative">
         {/* CTA band */}
@@ -43,7 +32,7 @@ export function SiteFooter() {
               rel="noopener noreferrer"
               className="btn btn-gold"
             >
-              <MessageCircle size={17} /> Commander sur WhatsApp
+              <WhatsAppIcon size={17} /> Commander sur WhatsApp
             </a>
             <Link href="/coffrets" className="btn btn-outline">
               Voir les coffrets <ArrowRight size={16} />
@@ -64,7 +53,6 @@ export function SiteFooter() {
             </p>
             <div className="mt-6 flex items-center gap-2">
               {socialLinks.map((link) => {
-                const Icon = iconMap[link.icon as keyof typeof iconMap] ?? ArrowUpRight;
                 return (
                   <a
                     key={link.label}
@@ -75,7 +63,7 @@ export function SiteFooter() {
                     title={`${link.label} — WA FÀ-KÒ`}
                     className="social-link"
                   >
-                    <Icon size={17} />
+                    <BrandIcon name={link.icon} size={17} />
                   </a>
                 );
               })}
@@ -86,7 +74,7 @@ export function SiteFooter() {
                 aria-label="WhatsApp WA FÀ-KÒ"
                 className="social-link border-gold/40 text-gold"
               >
-                <MessageCircle size={17} />
+                <WhatsAppIcon size={17} />
               </a>
             </div>
           </div>

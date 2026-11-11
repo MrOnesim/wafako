@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { drinks, giftBoxes } from "@/data/catalog";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://wafako.bj";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://wa-fa-ko-website.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
