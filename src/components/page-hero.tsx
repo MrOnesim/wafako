@@ -71,25 +71,25 @@ export function PageHero({
           <Reveal delay={0.1}>
             <p className="lede mt-7 max-w-2xl leading-relaxed">{description}</p>
           </Reveal>
-          {actions && (
-            <Reveal delay={0.18}>
-              <div className="mt-10 flex flex-wrap gap-4">{actions}</div>
-            </Reveal>
-          )}
           {stats && stats.length > 0 && (
-            <Reveal delay={0.26}>
-              <dl className="mt-14 grid max-w-2xl grid-cols-3 gap-4 sm:gap-5">
+            <Reveal delay={0.18}>
+              <dl className="mt-10 grid max-w-2xl grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
                 {stats.map((stat) => (
-                  <div key={stat.label} className="glass rounded-[2rem] p-5 sm:p-6 text-center">
-                    <dt className="order-2 mt-2 block text-[0.68rem] font-bold uppercase tracking-[0.12em] text-cream/55">
-                      {stat.label}
-                    </dt>
-                    <dd className="font-display order-1 text-2xl font-bold text-gold sm:text-3xl">
+                  <div key={stat.label} className="glass rounded-[1.3rem] p-4 text-center sm:rounded-[2rem] sm:p-5 lg:p-6">
+                    <dd className="font-display text-xl font-bold text-gold sm:text-2xl lg:text-3xl">
                       {stat.value}
                     </dd>
+                    <dt className="mt-2 block text-[0.62rem] font-bold uppercase tracking-[0.12em] text-cream/55 sm:text-[0.68rem]">
+                      {stat.label}
+                    </dt>
                   </div>
                 ))}
               </dl>
+            </Reveal>
+          )}
+          {actions && (
+            <Reveal delay={0.26}>
+              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">{actions}</div>
             </Reveal>
           )}
         </div>
