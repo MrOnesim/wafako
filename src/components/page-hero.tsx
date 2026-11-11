@@ -73,7 +73,7 @@ export function PageHero({
           </Reveal>
           {stats && stats.length > 0 && (
             <Reveal delay={0.18}>
-              <dl className="mt-10 grid max-w-2xl grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+              <dl className="mt-10 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
                 {stats.map((stat) => (
                   <div key={stat.label} className="glass rounded-[1.3rem] p-4 text-center sm:rounded-[2rem] sm:p-5 lg:p-6">
                     <dd className="font-display text-xl font-bold text-gold sm:text-2xl lg:text-3xl">
