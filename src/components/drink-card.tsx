@@ -8,7 +8,7 @@ export function DrinkCard({ drink, index = 0 }: { drink: Drink; index?: number }
   return (
     <Reveal delay={index * 0.08} className="h-full">
       <Link
-        href={`/boissons/${drink.slug}`}
+        href={`/`}
         className="product-card group h-full"
         aria-label={`Découvrir ${drink.name}`}
       >

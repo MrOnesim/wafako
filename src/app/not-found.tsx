@@ -22,8 +22,8 @@ export default function NotFound() {
             <Link href="/" className="btn btn-gold">
               <Home size={17} /> Retour à l’accueil
             </Link>
-            <Link href="/boissons" className="btn btn-outline">
-              <Search size={17} /> Découvrir nos boissons
+            <Link href="/" className="btn btn-outline">
+                          <Search size={17} /> Retour à l’accueil
             </Link>
           </div>
         </Reveal>

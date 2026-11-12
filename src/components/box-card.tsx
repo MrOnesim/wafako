@@ -16,7 +16,7 @@ export function BoxCard({
   return (
     <Reveal delay={index * 0.09} className="h-full">
       <Link
-        href={`/coffrets/${giftBox.slug}`}
+        href={`/`}
         className={`product-card group h-full ${featured ? "border-gold/50 shadow-[0_0_60px_rgba(199,123,39,0.16)]" : ""}`}
         aria-label={`Découvrir ${giftBox.name}`}
       >

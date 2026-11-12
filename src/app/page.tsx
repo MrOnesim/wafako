@@ -132,7 +132,7 @@ export default function HomePage() {
                   message={buildGeneralMessage("vos boissons")}
                   label="Commander sur WhatsApp"
                 />
-                <Link href="/boissons" className="btn btn-outline">
+                <Link href="/" className="btn btn-outline">
                   Découvrir nos boissons <ArrowRight size={18} />
                 </Link>
               </div>
@@ -229,7 +229,7 @@ export default function HomePage() {
               </p>
             </Reveal>
             <Reveal delay={0.1} className="shrink-0">
-              <Link href="/boissons" className="btn btn-outline-dark">
+              <Link href="/" className="btn btn-outline-dark">
                 Tout le catalogue <ArrowRight size={16} />
               </Link>
             </Reveal>
@@ -284,10 +284,10 @@ export default function HomePage() {
               </p>
             </div>
             <div className="mt-10 flex flex-wrap gap-3">
-              <Link href="/a-propos" className="btn btn-dark">
+              <Link href="/" className="btn btn-dark">
                 Découvrir notre histoire <ArrowUpRight size={16} />
               </Link>
-              <Link href="/prestations" className="btn btn-outline-dark">
+              <Link href="/" className="btn btn-outline-dark">
                 <CalendarDays size={16} /> Nos prestations
               </Link>
             </div>
@@ -328,10 +328,10 @@ export default function HomePage() {
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Link href="/xwe-fa" className="btn btn-gold">
+                <Link href="/" className="btn btn-gold">
                   Découvrir XWÉ FÀ <ArrowRight size={17} />
                 </Link>
-                <Link href="/xwe-fa/coffret-solo" className="btn btn-outline">
+                <Link href="/" className="btn btn-outline">
                   Coffret Solo
                 </Link>
               </div>
@@ -348,7 +348,7 @@ export default function HomePage() {
             title={<>Nos coffrets <span className="gold-text display-italic">à offrir</span></>}
             description="Des compositions soigneusement imaginées pour offrir, recevoir et faire découvrir l’univers WA FÀ-KÒ."
             action={
-              <Link href="/coffrets" className="btn btn-gold">
+              <Link href="/" className="btn btn-gold">
                 <Gift size={18} /> Tous les coffrets
               </Link>
             }
@@ -406,7 +406,7 @@ export default function HomePage() {
                 message={buildGeneralMessage("la vidéo de présentation WA FÀ-KÒ")}
                 label="Partager cette vidéo"
               />
-              <Link href="/a-propos" className="btn btn-outline">
+              <Link href="/" className="btn btn-outline">
                 En savoir plus <ArrowRight size={16} />
               </Link>
             </div>
@@ -537,7 +537,7 @@ export default function HomePage() {
                       message={buildGeneralMessage("vos boissons, coffrets et prestations")}
                       label="Nous écrire sur WhatsApp"
                     />
-                    <Link href="/a-propos#contact" className="btn btn-outline">
+                    <Link href="/" className="btn btn-outline">
                       <MessageCircle size={18} /> Utiliser le formulaire
                     </Link>
                   </div>
@@ -557,7 +557,7 @@ export default function HomePage() {
                   <p className="text-sm leading-7 text-cream/70">
                     {brand.city}, livraison et retrait organisés avec l’équipe, selon vos besoins.
                   </p>
-                  <Link href="/location" className="link-line mt-6">
+                  <Link href="/" className="link-line mt-6">
                     Louer des accessoires <ArrowRight size={15} />
                   </Link>
                 </div>

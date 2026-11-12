@@ -46,8 +46,8 @@ export default function GaleriePage() {
             <a href="#explorer" className="btn btn-gold">
               <Camera size={16} /> Explorer la galerie
             </a>
-            <Link href="/coffrets" className="btn btn-outline">
-              Commander un coffret <ArrowRight size={16} />
+            <Link href="/" className="btn btn-outline">
+              Retour à l’accueil <ArrowRight size={16} />
             </Link>
           </>
         }
@@ -84,8 +84,8 @@ export default function GaleriePage() {
                 Prestations, location d’accessoires et coffrets : WA FÀ-KÒ habille vos célébrations.
               </p>
             </div>
-            <Link href="/a-propos#prestations" className="btn btn-dark">
-              Voir les prestations <ArrowRight size={16} />
+            <Link href="/" className="btn btn-dark">
+              Retour à l’accueil <ArrowRight size={16} />
             </Link>
           </Reveal>
         </div>
@@ -104,8 +104,8 @@ export default function GaleriePage() {
                 Prestations, location d’accessoires et coffrets : WA FÀ-KÒ habille vos célébrations.
               </p>
             </div>
-            <Link href="/a-propos#prestations" className="btn btn-gold">
-              Voir les prestations <ArrowRight size={16} />
+            <Link href="/" className="btn btn-gold">
+              Retour à l’accueil <ArrowRight size={16} />
             </Link>
           </Reveal>
         </div>
