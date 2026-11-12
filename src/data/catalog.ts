@@ -16,17 +16,17 @@ export const brand = {
 
 export const navigation = [
   { href: "/", label: "Accueil" },
-  { href: "/", label: "Nos boissons" },
-  { href: "/", label: "Nos coffrets" },
-  { href: "/", label: "XWÉ FÀ" },
+  { href: "/boissons", label: "Nos boissons" },
+  { href: "/coffrets", label: "Nos coffrets" },
+  { href: "/xwe-fa", label: "XWÉ FÀ" },
   {
     label: "Services",
     children: [
-      { href: "/", label: "Prestations" },
-      { href: "/", label: "Location" },
+      { href: "/prestations", label: "Prestations" },
+      { href: "/location", label: "Location" },
     ],
   },
-  { href: "/", label: "À propos" },
+  { href: "/a-propos", label: "À propos" },
 ] as const;
 
 export const socialLinks = [

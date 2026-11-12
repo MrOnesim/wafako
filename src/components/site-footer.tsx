@@ -34,8 +34,8 @@ export function SiteFooter() {
             >
               <WhatsAppIcon size={17} /> Commander sur WhatsApp
             </a>
-            <Link href="/galerie" className="btn btn-outline">
-                          Voir la galerie <ArrowRight size={16} />
+            <Link href="/coffrets" className="btn btn-outline">
+              Voir les coffrets <ArrowRight size={16} />
             </Link>
           </div>
         </div>
@@ -48,7 +48,8 @@ export function SiteFooter() {
               « {brand.baseline} »
             </p>
             <p className="mt-4 max-w-sm text-sm leading-7 muted">
-              Boissons traditionnelles et accessoires à Cotonou, au Bénin.
+              Boissons traditionnelles, coffrets, prestations événementielles et location d’accessoires
+              à Cotonou, au Bénin.
             </p>
             <div className="mt-6 flex items-center gap-2">
               {socialLinks.map((link) => {
@@ -133,7 +134,7 @@ export function SiteFooter() {
             <ul className="mt-5 space-y-3 text-sm">
               <li><Link className="footer-link" href="/mentions-legales">Mentions légales</Link></li>
               <li><Link className="footer-link" href="/confidentialite">Confidentialité</Link></li>
-              <li><Link className="footer-link" href="/galerie">Galerie photos</Link></li>
+              <li><Link className="footer-link" href="/prestations">Prestations événementielles</Link></li>
               <li><Link className="footer-link" href="/galerie">Galerie photos</Link></li>
               <li><Link className="footer-link" href="/compte">Mon compte</Link></li>
             </ul>
