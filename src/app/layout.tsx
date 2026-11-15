@@ -39,13 +39,20 @@ export const metadata: Metadata = {
     "WA FÀ-KÒ valorise les boissons traditionnelles béninoises à Cotonou : Atan tchéké, Tchakpalo vivi, Tchoukoutou boss, coffrets, prestations événementielles et location d’accessoires.",
   keywords: [
     "WA FÀ-KÒ",
+    "wafako",
     "boissons traditionnelles Bénin",
+    "boissons traditionnelles Cotonou",
     "Atan tchéké",
     "Tchakpalo vivi",
     "Tchoukoutou boss",
     "coffrets cadeaux Cotonou",
     "location calebasses Cotonou",
     "prestations événementielles Bénin",
+    "location accessoires traditionnels Cotonou",
+    "boisson traditionnelle béninoise",
+    "coffret cadeau Bénin",
+    "dégustation traditionnelle Cotonou",
+    "patrimoine culturel béninois",
   ],
   applicationName: brand.name,
   authors: [{ name: brand.name }],
@@ -112,6 +119,23 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: brand.name,
+              url: siteUrl,
+              inLanguage: "fr-BJ",
+              potentialAction: {
+                "@type": "SearchAction",
+                target: `${siteUrl}/boissons?q={search_term_string}`,
+                "query-input": "required name=search_term_string",
+              },
+            }),
+          }}
         />
         <SessionWrapper>
           <ToastProvider>
