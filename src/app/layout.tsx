@@ -69,6 +69,7 @@ export const metadata: Metadata = {
     images: ["/images/hero-image.jpg"],
   },
   robots: { index: true, follow: true },
+  verification: { google: "11gI3nTjwYDuxPCQ6pVSWCmCPrJijAS7FrPpPvFPY0s" },
   icons: { icon: "/images/logo-compact.png", shortcut: "/images/logo-compact.png", apple: "/images/logo-compact.png" },
 };
 
