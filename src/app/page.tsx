@@ -80,14 +80,6 @@ export default function HomePage() {
     },
     areaServed: "Cotonou, Bénin",
     priceRange: "Sur devis",
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Boissons traditionnelles et coffrets WA FÀ-KÒ",
-      itemListElement: drinks.map((drink) => ({
-        "@type": "Offer",
-        itemOffered: { "@type": "Product", name: drink.name, image: drink.image },
-      })),
-    },
   };
 
   return (
