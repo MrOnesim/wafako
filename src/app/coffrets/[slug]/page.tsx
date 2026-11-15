@@ -46,25 +46,9 @@ export default async function GiftBoxDetailPage({ params }: PageProps) {
   if (!giftBox) notFound();
 
   const others = giftBoxes.filter((item) => item.slug !== giftBox.slug);
-  const productJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: giftBox.name,
-    description: giftBox.description,
-    image: giftBox.gallery,
-    brand: { "@type": "Brand", name: "WA FÀ-KÒ" },
-    category: "Coffret de boissons traditionnelles",
-    additionalProperty: giftBox.contents.map((item) => ({
-      "@type": "PropertyValue",
-      name: item.name,
-      value: `${item.quantity} — ${item.detail}`,
-    })),
-  };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
-
       <section className="border-b border-cream/10 bg-night/40 py-8">
         <div className="shell flex flex-wrap items-center gap-2 text-xs text-cream/55">
           <Link href="/" className="hover:text-gold">Accueil</Link>

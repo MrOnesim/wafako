@@ -39,20 +39,9 @@ export default async function DrinkDetailPage({ params }: PageProps) {
   if (!drink) notFound();
 
   const others = drinks.filter((item) => item.slug !== drink.slug);
-  const productJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: drink.name,
-    description: drink.description,
-    image: drink.image,
-    brand: { "@type": "Brand", name: "WA FÀ-KÒ" },
-    category: "Boisson traditionnelle béninoise",
-  };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
-
       <section className="border-b border-cream/10 bg-night/40 py-8">
         <div className="shell flex flex-wrap items-center gap-2 text-xs text-cream/55">
           <Link href="/" className="hover:text-gold">Accueil</Link>
