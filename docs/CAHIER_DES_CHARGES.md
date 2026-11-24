@@ -5,7 +5,7 @@
 | Projet | Site vitrine et catalogue en ligne de WA FÀ-KÒ |
 | Commanditaire | WA FÀ-KÒ, entreprise béninoise de boissons traditionnelles (Cotonou, Bénin) |
 | Objet | Définir les objectifs, contenus, fonctionnalités, contraintes et critères de recette du site |
-| Version | 2.1 — 24 novembre 2026 |
+| Version | 2.2 — 24 novembre 2026 |
 | Statut | Document de référence (site déjà déployé en production) |
 | Dernière révision | Accueil restauré au design d'origine ; ajout des clauses contractuelles et de la validation |
 | Lieu de diffusion | https://wa-fa-ko-website.vercel.app |
@@ -252,12 +252,53 @@ Panier localStorage (sans bouton dans la navbar), commande guidée, comptes clie
 
 L'accueil conserve l'identité premium historique de WA FÀ-KÒ : fond encre, accents or et crème, typographie Fraunces, motifs géométriques discrets. C'est le choix **validé par le commanditaire** après l'essai d'une refonte « papier crème » qui n'a pas été retenue (voir 7.4).
 
+#### Palette principale (tokens `@theme` de `globals.css`)
+
+| Rôle | Couleur | Token | Usage |
+|---|---|---|---|
+| Encre (fond global) | `#0E0A07` | `--color-ink` | `body`, hero, fonds principaux, boutons |
+| Nuit | `#1A120C` | `--color-night` | Sections alternées, bandeaux |
+| Cacao | `#3A2416` | `--color-cocoa` | Dégradés, bordures, textes secondaires clairs |
+| Or | `#DFA04B` | `--color-gold` | Accents, titres italiques, bordures, focus, CTA |
+| Or clair | `#F4C883` | `--color-goldlight` | Dégradés, survols, halos |
+| Ocre | `#C77B27` | `--color-ochre` | Ombre des cartes, reflets |
+| Crème | `#F3DCB8` | `--color-cream` | Texte sur fond sombre |
+| Lin | `#F8F1E5` | `--color-linen` | Sections claires |
+| Lin foncé | `#EFE3D0` | `--color-linen-dark` | Fonds clairs alternés |
+| Sable | `#E2D3BC` | `--color-sand` | Bordures et fonds intermédiaires clairs |
+| Argile | `#B8603A` | `--color-clay` | Accent clair ponctuel |
+| Olive | `#5D6B3D` | `--color-olive` | Accent secondaire rare |
+
+#### Couleurs fonctionnelles et variantes constatées
+
+| Couleur | Rôle | Vigilance |
+|---|---|---|
+| `#120D09` · `#0A0705` · `#0C0806` · `#100B08` · `#17100B` · `#241610` · `#170D06` | Variantes de noir pour overlays, CTA et dégradés | À remplacer progressivement par `ink`/`night` + opacité |
+| `#EAB45E` · `#F0BD72` · `#F5C67E` · `#E8AE62` · `#F0B664` · `#B96F1E` | Variantes d'or pour dégradés et ombres | À remplacer par `gold`/`goldlight` + opacité |
+| `#26160C` | Titre des sections claires | Contraste 15,56:1 sur lin — à conserver |
+| `#A3611F` | Accent ambre des sections claires (icônes, labels) | Contraste **4,36:1** sur lin : insuffisant pour du texte courant (AA ≥ 4,5:1). Utiliser `#8A5620` pour le texte, réserver `#A3611F` aux icônes et grands titres |
+| `#25D366` | Vert officiel WhatsApp (SVG de marque) | Usage exclusif au logo WhatsApp |
+
+#### Contrastes mesurés (WCAG 2.1)
+
+| Combinaison | Ratio | Conformité |
+|---|---|---|
+| Crème `#F3DCB8` sur encre `#0E0A07` | 14,78:1 | AAA |
+| Or `#DFA04B` sur encre `#0E0A07` | 8,70:1 | AAA |
+| Or `#DFA04B` sur nuit `#1A120C` | 8,16:1 | AAA |
+| Crème 70 % sur encre | 7,46:1 | AAA |
+| Crème 60 % sur encre | 5,70:1 | AA |
+| Titre `#26160C` sur lin `#F8F1E5` | 15,56:1 | AAA |
+| Corps `#3A2416` sur lin `#F8F1E5` | 12,95:1 | AAA |
+| Corps 70 % sur lin | 5,19:1 | AA |
+| Accent `#A3611F` sur lin | 4,36:1 | **Échec AA pour texte normal** |
+
+Règle : ne jamais descendre sous **60 % d'opacité** pour un texte crème sur fond sombre ni sous **70 %** pour un texte foncé sur fond clair.
+
+#### Typographie et décoration
+
 | Élément | Spécification |
 |---|---|
-| Encre / fond principal | `#0E0A07` (`ink`) · `#1A120C` (`night`) · `#3A2416` (`cocoa`) |
-| Or / or clair | `#DFA04B` (`gold`) · `#F4C883` (`goldlight`) |
-| Crème / lin (sections claires) | `#F3DCB8` (`cream`) · `#F8F1E5` (`linen`) |
-| Argile / olive (accent clair) | `#B8603A` (`clay`) · `#5D6B3D` (`olive`) |
 | Typographie display | Fraunces (400–800, normal + italique), variable `--font-display` |
 | Typographie corps | Manrope (400–800), variable `--font-sans` |
 | Icônes | Lucide React + SVG officiels des marques ; aucun emoji |
@@ -285,14 +326,19 @@ Une direction éditoriale distincte, inspirée d'un magazine patrimonial imprim�
 - **`/boissons`** — section « Tarifs officiels » (tableaux détail et grossiste) ;
 - **`/prestations`** — section « Formules buffet » (trois fiches + panneau « NB — À savoir »).
 
-| Élément | Spécification |
-|---|---|
-| Fond papier | `#F5EFE2` (`dossier`) · `#ECE3D2` (`dossier-deep`) |
-| Encre principale | `#1F1A14` |
-| Indigo vodun | `#2B3A67` (titres italiques, étiquettes, boutons) |
-| Terre de Kumasi | `#A24936` (tampons, accents, notes) |
-| Mono | Police monospace système pour numéros de lot, `Fig. 01`, `§ 01`, notes de marge |
-| Composants | `chapter-number` (chiffres en contour), `archive-card` (bordure cousue), `duotone`, `stamp`, `tag`, `margin-note`, `dossier-rule` |
+| Rôle | Couleur | Usage / contraste |
+|---|---|---|
+| Papier | `#F5EFE2` | Fond des sections tarifs et formules |
+| Papier profond | `#ECE3D2` | Fond alterné (`dossier-deep`) |
+| Fiche | `#FFFDF7` | Fond des `archive-card` |
+| Encre douce | `#1F1A14` | Texte principal — 15,07:1 sur papier |
+| Indigo vodun | `#2B3A67` | Titres italiques, étiquettes, boutons — 9,63:1 sur papier ; 9,63:1 en texte papier sur indigo |
+| Indigo profond | `#22305A` | Survol des boutons indigo |
+| Terre de Kumasi | `#A24936` | Tampons, accents, notes — 5,17:1 sur papier |
+| Mono | Police monospace système | Numéros de lot, `Fig. 01`, `§ 01`, notes de marge |
+| Composants | — | `chapter-number` (chiffres en contour), `archive-card` (bordure cousue), `duotone`, `stamp`, `tag`, `margin-note`, `dossier-rule` |
+
+Règle : l'or n'est jamais utilisé dans ces inserts papier ; il reste réservé aux sections sombres de l'accueil.
 
 ### 7.4 Historique de la décision design
 
@@ -303,6 +349,16 @@ Une direction éditoriale distincte, inspirée d'un magazine patrimonial imprim�
 | 24 novembre 2026 | « Le Dossier » conservé sur les seules pages Tarifs et Prestations | **Version retenue** |
 
 Toute évolution future de l'accueil doit partir du design noir/or, sauf validation écrite contraire du commanditaire.
+
+### 7.5 Points de vigilance et assainissement de la palette
+
+Un audit du code source (`src/**/*.tsx`, `globals.css`) fait ressortir **38 valeurs hexadécimales distinctes**, alors que la charte officielle ne doit en comporter qu'une trentaine maximum. Les actions suivantes sont recommandées avant toute évolution graphique :
+
+1. **N'exposer que les tokens** : remplacer les valeurs codées en dur dans les composants (`#26160C`, `#3A2416`, `#A3611F`, `#2B3A67`, `#A24936`, `#1F1A14`, variantes de noir et d'or) par les variables `--color-*` définies dans `@theme`.
+2. **Limiter les variantes** : les sept nuances de noir et les six nuances d'or doivent être remplacées par `ink`/`night` et `gold`/`goldlight` avec opacité (`/60`, `/80`…), sauf besoin graphique justifié.
+3. **Corriger l'accent ambre clair** : `#A3611F` servant au texte doit passer à `#8A5620` (contraste AA atteint) ; la teinte d'origine reste autorisée pour les icônes et les titres de grande taille.
+4. **Vérifier `color-scheme`** : `globals.css` declare `color-scheme: dark` globalement alors que le site comporte des sections claires. À valider : le rendu des champs de formulaire, barres de défilement et menus natifs dans les sections lin/papier.
+5. **Interdire les nouvelles couleurs** : toute nouvelle teinte doit être ajoutée d'abord à la charte (section 7), puis déclarée comme token, jamais injectée directement dans un composant.
 
 ---
 
@@ -460,3 +516,4 @@ Pour le prestataire : nom, date et signature ...................................
 | 1.0 | Novembre 2026 | Première rédaction : cadrage, contenus, arborescence, fonctionnalités |
 | 2.0 | 24 novembre 2026 | Intégration du design « Le Dossier » comme direction artistique de l'accueil |
 | 2.1 | 24 novembre 2026 | Correction après décision du commanditaire : accueil noir/or restauré, « Le Dossier » limité à `/boissons` et `/prestations`, ajout des responsabilités, garantie, maintenance, validation et signature |
+| 2.2 | 24 novembre 2026 | Audit couleur : palette complète (tokens, rôles, usages), contrastes WCAG mesurés, règle d'opacité, plan d'assainissement des 38 valeurs hexadécimales constatées |
