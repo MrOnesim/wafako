@@ -7,13 +7,13 @@ import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { WhatsAppLink } from "@/components/whatsapp-link";
-import { drinks } from "@/data/catalog";
+import { drinks, drinkPricing, drinkPricingNote, wholesalePricing } from "@/data/catalog";
 import { buildGeneralMessage } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Nos boissons traditionnelles",
   description:
-    "Catalogue des boissons traditionnelles WA FÀ-KÒ à Cotonou : Atan tchéké, Tchakpalo vivi et Tchoukoutou boss. Découvrez leurs fiches et commandez sur WhatsApp.",
+    "Catalogue et tarifs des boissons traditionnelles WA FÀ-KÒ à Cotonou : Atan tchéké, Tchakpalo vivi et Tchoukoutou boss, dès 2 000 F le litre. Tarifs grossistes dès 15 litres. Commande sur WhatsApp.",
   alternates: { canonical: "/boissons" },
   openGraph: {
     title: "Nos boissons traditionnelles | WA FÀ-KÒ",
@@ -83,8 +83,9 @@ export default function BoissonsPage() {
                 <div>
                   <h2 className="font-display text-2xl font-semibold text-[#26160c]">Des informations fiables avant tout</h2>
                   <p className="mt-4 text-sm leading-7 text-[#3a2416]/70">
-                    Les tarifs sont communiqués sur demande. Pour toute information produit qui n’apparaît pas sur
-                    une fiche, contactez WA FÀ-KÒ ; l’équipe confirme les détails et la disponibilité avant la commande.
+                    Les tarifs détaillés figurent ci-dessous, au détail comme en gros. Pour toute information produit
+                    qui n’apparaît pas sur une fiche, contactez WA FÀ-KÒ ; l’équipe confirme les détails et la
+                    disponibilité avant la commande.
                   </p>
                 </div>
               </div>
@@ -102,6 +103,107 @@ export default function BoissonsPage() {
               </div>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* ═══════════ TARIFS — LE DOSSIER ═══════════ */}
+      <section className="dossier relative overflow-hidden border-t border-[#1f1a14]/15 py-20 lg:py-28">
+        <div className="shell">
+          <div className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:items-end">
+            <Reveal>
+              <div className="flex items-end gap-6">
+                <span className="chapter-number">₣</span>
+                <div>
+                  <span className="eyebrow eyebrow-indigo">Tarifs officiels</span>
+                  <h2 className="display-title mt-4 text-[clamp(2.4rem,5.5vw,4.2rem)] text-[#1f1a14] text-balance">
+                    Nos tarifs, <span className="display-italic text-[#2b3a67]">en toute transparence</span>
+                  </h2>
+                </div>
+              </div>
+              <p className="lede-dark mt-6 max-w-2xl leading-[1.9]">
+                Atan Tchéké, Tchakpalo Vîvî et Tchoukoutou BOSS : mêmes tarifs pour les trois boissons,
+                au détail comme en gros.
+              </p>
+            </Reveal>
+            <Reveal delay={0.12}>
+              <p className="margin-note">
+                WA FÀ-KÒ, la référence en boissons traditionnelles. Les bidons vides ne sont pas inclus
+                dans les tarifs grossistes.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="mt-14 grid gap-8 lg:grid-cols-2">
+            <Reveal className="h-full">
+              <div className="archive-card h-full p-8">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="tag">Au détail</span>
+                  <span className="stamp">Tarifs 2026</span>
+                </div>
+                <h3 className="font-display mt-6 text-2xl font-semibold text-[#1f1a14]">
+                  Toutes nos boissons
+                </h3>
+                <div className="mt-6">
+                  {drinkPricing.map((row, index) => (
+                    <div key={row.format}>
+                      {index > 0 && <div className="dossier-rule" />}
+                      <div className="flex items-baseline justify-between gap-4 py-4">
+                        <span className="text-sm font-semibold text-[#1f1a14]/80">{row.format}</span>
+                        <span className="font-display text-xl font-bold text-[#2b3a67]">{row.price}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="margin-note mt-4">{drinkPricingNote}</p>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.1} className="h-full">
+              <div className="archive-card h-full p-8">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="tag">Grossistes</span>
+                  <span className="stamp stamp-solid">Volumes</span>
+                </div>
+                <h3 className="font-display mt-6 text-2xl font-semibold text-[#1f1a14]">
+                  Tarifs grossistes
+                </h3>
+                <div className="mt-6">
+                  {wholesalePricing.map((row, index) => (
+                    <div key={row.format}>
+                      {index > 0 && <div className="dossier-rule" />}
+                      <div className="flex items-baseline justify-between gap-4 py-4">
+                        <span className="text-sm font-semibold text-[#1f1a14]/80">
+                          {row.format}
+                          {row.note && (
+                            <span className="mono mt-1 block text-[0.62rem] uppercase tracking-[0.12em] text-[#1f1a14]/45">
+                              {row.note}
+                            </span>
+                          )}
+                        </span>
+                        <span className="font-display text-xl font-bold text-[#a24936]">{row.price}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="margin-note mt-4">
+                  Idéal pour les revendeurs, bars, restaurants et organisateurs d’événements.
+                </p>
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal delay={0.15}>
+            <div className="mt-12 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+              <WhatsAppLink
+                message={buildGeneralMessage("les tarifs des boissons (détail ou grossiste)")}
+                label="Commander au meilleur tarif"
+                className="btn btn-indigo"
+              />
+              <p className="margin-note max-w-md">
+                Livraison à Cotonou et environs, retrait sur rendez-vous. Disponibilités confirmées par l’équipe.
+              </p>
+            </div>
+          </Reveal>
         </div>
       </section>
 

@@ -71,8 +71,8 @@ export const drinks: Drink[] = [
       "Service : à l’unité ou en prestation événementielle",
       "Conservation : demandez conseil à l’équipe avant la commande",
     ],
-    formats: ["À l’unité", "Service événementiel"],
-    priceLabel: "Tarif sur demande",
+    formats: ["1 litre — 2 000 F", "3 litres — 5 000 F", "5 litres, bidon recyclé — 7 500 F", "5 litres, bidon neuf — 8 500 F"],
+    priceLabel: "Dès 2 000 F le litre",
     image: "/images/Atan.jpeg",
     imageAlt: "Bol en terre cuite contenant la boisson traditionnelle Atan tchéké",
     accent: "Douceur",
@@ -97,8 +97,8 @@ export const drinks: Drink[] = [
       "Service : à l’unité, en coffret ou en buffet",
       "Conservation : demandez conseil à l’équipe avant la commande",
     ],
-    formats: ["À l’unité", "Service événementiel"],
-    priceLabel: "Tarif sur demande",
+    formats: ["1 litre — 2 000 F", "3 litres — 5 000 F", "5 litres, bidon recyclé — 7 500 F", "5 litres, bidon neuf — 8 500 F"],
+    priceLabel: "Dès 2 000 F le litre",
     image: "/images/Tchakpalo.jpeg",
     imageAlt: "Tasse en terre cuite de Tchakpalo vivi sur une table sombre",
     gallery: ["/images/Tchakpalo.jpeg", "/images/gallery-boisson-1.jpg", "/images/gallery-evenement-1.jpg"],
@@ -123,8 +123,8 @@ export const drinks: Drink[] = [
       "Service : à l’unité, en coffret ou en prestation",
       "Conservation : demandez conseil à l’équipe avant la commande",
     ],
-    formats: ["À l’unité", "Service événementiel"],
-    priceLabel: "Tarif sur demande",
+    formats: ["1 litre — 2 000 F", "3 litres — 5 000 F", "5 litres, bidon recyclé — 7 500 F", "5 litres, bidon neuf — 8 500 F"],
+    priceLabel: "Dès 2 000 F le litre",
     image: "/images/Tchoukoutou.jpeg",
     imageAlt: "Pot en terre cuite et tasse de Tchoukoutou boss",
     gallery: ["/images/Tchoukoutou.jpeg", "/images/gallery-boisson-2.jpg", "/images/gallery-evenement-2.jpg"],
@@ -403,6 +403,31 @@ export const xweFaCoffrets: XweFaCoffret[] = [
       "Frais de livraison calculés selon le quartier à Cotonou et communiqués par WA FÀ-KÒ avant confirmation. Le retrait s’organise sur rendez-vous.",
   },
   {
+    slug: "coffret-couple",
+    name: "Coffret Couple",
+    subtitle: "Votre moment à deux",
+    shortDescription:
+      "Pour vos instants de complicité, dîners romantiques et escapades. Boissons traditionnelles, calebasses et accessoires pour une expérience authentique et pleine de charme.",
+    description:
+      "Et si vous transformiez un simple moment à deux en un souvenir précieux ? Le coffret Couple de XWÉ FÀ a été imaginé pour accompagner vos instants de complicité, vos dîners romantiques, vos escapades et ces petites surprises qui font plaisir. Avec ses boissons traditionnelles, ses calebasses et ses accessoires, il vous invite à partager une expérience différente, authentique et pleine de charme.",
+    story:
+      "Pour surprendre votre partenaire, célébrer votre histoire ou simplement profiter d’un moment loin du quotidien, choisissez un coffret qui célèbre le plaisir d’être ensemble. Deux personnes, une belle attention et un moment à partager.",
+    priceLabel: "Prix sur confirmation",
+    image: "/images/coffret-heritage.jpg",
+    gallery: ["/images/coffret-heritage.jpg", "/images/Tchakpalo.jpeg", "/images/accessoires-terre-cuite.jpg"],
+    imageAlt: "Coffret Couple XWÉ FÀ — moment à deux",
+    accent: "Couple",
+    contents: [
+      { name: "Sélection de boissons traditionnelles", quantity: "2 bouteilles", detail: "Sélection définie selon les boissons disponibles au moment de la commande." },
+      { name: "Calebasses de dégustation", quantity: "2 pièces", detail: "Pour un service partagé, en tête-à-tête." },
+      { name: "Verres en terre cuite", quantity: "2 pièces", detail: "Accessoires artisanaux pour le service." },
+      { name: "Présentation soignée", quantity: "1 coffret", detail: "Calage en raffia et finitions aux couleurs de la marque." },
+    ],
+    occasions: ["Dîner romantique", "Escapade à deux", "Saint-Valentin", "Anniversaire de couple"],
+    deliveryNote:
+      "Frais de livraison calculés selon le quartier à Cotonou et communiqués par WA FÀ-KÒ avant confirmation. Le retrait s’organise sur rendez-vous.",
+  },
+  {
     slug: "coffret-groupe",
     name: "Coffret Groupe",
     subtitle: "Le plaisir de partager",
@@ -458,3 +483,177 @@ export const xweFaCoffrets: XweFaCoffret[] = [
 export function findXweFaCoffret(slug: string) {
   return xweFaCoffrets.find((coffret) => coffret.slug === slug);
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TARIFS — Boissons (détail & grossiste)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+export type PriceRow = {
+  format: string;
+  price: string;
+  note?: string;
+};
+
+export const drinkPricing: PriceRow[] = [
+  { format: "1 litre", price: "2 000 F" },
+  { format: "3 litres", price: "5 000 F" },
+  { format: "5 litres avec bidon recyclé", price: "7 500 F" },
+  { format: "5 litres avec bidon neuf", price: "8 500 F" },
+];
+
+export const drinkPricingNote =
+  "Tarifs valables pour Atan Tchéké, Tchakpalo Vîvî et Tchoukoutou BOSS. WA FÀ-KÒ, la référence en boissons traditionnelles.";
+
+export const wholesalePricing: PriceRow[] = [
+  { format: "À partir de 15 litres", price: "1 000 F le litre", note: "Sans bidon" },
+  { format: "25 litres de boisson", price: "18 000 F", note: "Sans bidon" },
+  { format: "À partir de 3 bidons de 25 litres", price: "15 000 F par bidon", note: "Sans les bidons vides" },
+];
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PRESTATIONS — Formules buffet traditionnel
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+export type BuffetFormula = {
+  slug: string;
+  name: string;
+  tagline: string;
+  intro: string;
+  amuseBouches: { count: string; choiceNote?: string; items: string[] };
+  drinks: string[];
+  aperitif?: string;
+  experience: string[];
+  pricePerPerson: string;
+  minGuests: number;
+  examples: string[];
+  closing: string;
+  featured?: boolean;
+};
+
+export const buffetFormulas: BuffetFormula[] = [
+  {
+    slug: "a-la-table-des-anciens",
+    name: "À la Table des Anciens",
+    tagline: "Une immersion au cœur de nos traditions.",
+    intro:
+      "Ce n’est pas simplement un buffet. C’est une expérience pensée pour faire vivre à vos invités un véritable voyage dans les traditions, à travers les saveurs, les boissons, la présentation et le service.",
+    amuseBouches: {
+      count: "9 amuse-bouches traditionnels inclus",
+      items: [
+        "Maïs bouilli + arachides",
+        "Dattes",
+        "Ablo yôki cuit",
+        "Agbéli",
+        "Klaklou à base d’agbéli",
+        "Klakou à l’huile rouge",
+        "Klakou à l’huile d’arachide",
+        "Andou",
+        "Ahayoé",
+      ],
+    },
+    drinks: ["Atan Tchéké", "Tchakpalo Vîvî", "Tchoukoutou BOSS", "Adoyo Kabo"],
+    aperitif: "Amandogodi — apéritif alcoolisé traditionnel présenté en bouteille.",
+    experience: [
+      "Véritable décor traditionnel",
+      "Buffet présenté dans un univers authentique et chaleureux",
+      "Présentation avec des matériaux traditionnels",
+      "Accès libre au buffet pour les invités",
+      "Service assuré par nos serveurs, qui circulent parmi les invités",
+      "Réassort et suivi du buffet pendant la prestation",
+      "Une équipe dédiée au service et à l’accompagnement de vos invités",
+      "Transport et rangement inclus",
+    ],
+    pricePerPerson: "7 000 FCFA",
+    minGuests: 40,
+    examples: ["40 personnes : 280 000 FCFA", "80 personnes : 560 000 FCFA"],
+    closing: "Quand nos traditions ne sont pas seulement servies… mais véritablement vécues.",
+    featured: true,
+  },
+  {
+    slug: "au-coeur-de-la-case",
+    name: "Au Cœur de la Case",
+    tagline: "L’alliance de la tradition et de la modernité.",
+    intro:
+      "Une expérience gourmande et immersive qui revisite les saveurs traditionnelles dans un univers tradi-moderne, élégant et chaleureux.",
+    amuseBouches: {
+      count: "6 amuse-bouches au choix",
+      choiceNote: "parmi notre sélection",
+      items: [
+        "Ahayoé",
+        "Chips de banane",
+        "Chips de patate douce",
+        "Chips de taro",
+        "Œuf",
+        "Pastel à la viande",
+        "Pastel au poisson",
+        "Atchoumon",
+        "Petits pains",
+      ],
+    },
+    drinks: ["Atan Tchéké", "Tchakpalo Vîvî", "Tchoukoutou BOSS", "Adoyo Kabo"],
+    experience: [
+      "Buffet à volonté",
+      "Installation complète du buffet",
+      "Décor tradi-moderne",
+      "Personnalisation de l’espace selon votre événement : nom, initiales, couleurs, visuels ou éléments graphiques",
+      "Présentation avec des matériaux traditionnels : petites calebasses, jarres et gobelets en terre cuite",
+      "Réassort pendant toute la prestation",
+      "3 à 4 personnes pour assurer le service, selon le nombre d’invités",
+      "Transport inclus",
+      "Rangement et débarrassage inclus",
+      "8 heures de prestation",
+    ],
+    pricePerPerson: "4 000 FCFA",
+    minGuests: 50,
+    examples: ["50 personnes : 200 000 FCFA"],
+    closing: "Quand la richesse de nos traditions rencontre l’élégance de la modernité.",
+  },
+  {
+    slug: "a-la-case",
+    name: "À la Case",
+    tagline: "L’essentiel de la tradition, dans une expérience conviviale.",
+    intro:
+      "Une formule de buffet traditionnel pensée pour faire découvrir à vos invités une sélection de saveurs authentiques, dans un cadre chaleureux et bien organisé.",
+    amuseBouches: {
+      count: "5 amuse-bouches au choix parmi 12",
+      items: [
+        "Andou",
+        "Coco râpé",
+        "Tofi",
+        "Konkada",
+        "Nougat",
+        "Atchomon",
+        "Klui-klui pimenté",
+        "Klui-klui nature",
+        "Klèklè",
+        "Rond salé",
+        "Ablo yôki séché",
+        "Petit pain",
+      ],
+    },
+    drinks: ["Atan Tchéké", "Tchakpalo Vîvî", "Tchoukoutou BOSS"],
+    experience: [
+      "Installation du buffet",
+      "Réassort de la sélection pendant la prestation",
+      "Service assuré par 2 serveurs",
+      "Gestion et bonne organisation du buffet",
+      "Petites calebasses pour la dégustation",
+      "Service dans de vraies feuilles",
+      "8 heures de prestation",
+      "Transport de l’équipe",
+      "Rangement et débarrassage",
+    ],
+    pricePerPerson: "3 000 FCFA",
+    minGuests: 50,
+    examples: ["50 personnes : 150 000 FCFA"],
+    closing: "Réservez votre date et composez votre sélection.",
+  },
+];
+
+export const buffetNotes = [
+  "Les formules sont proposées à partir de 40 personnes (À la Table des Anciens) ou 50 personnes (Au Cœur de la Case, À la Case).",
+  "Les buffets sont entièrement ajustables selon vos besoins, vos envies, le nombre d’invités et le type d’événement.",
+  "Toute modification de la composition ou du niveau de prestation peut entraîner une révision du tarif.",
+  "Les tarifs présentés sont établis pour une prestation dans notre zone habituelle. Pour tout déplacement hors de cette zone, des frais supplémentaires peuvent s’appliquer et le tarif sera ajusté en conséquence.",
+  "Une proposition personnalisée peut être établie selon vos besoins.",
+];

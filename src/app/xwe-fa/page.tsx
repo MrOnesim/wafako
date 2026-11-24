@@ -14,11 +14,11 @@ import { buildGeneralMessage } from "@/lib/whatsapp";
 export const metadata: Metadata = {
   title: "XWÉ FÀ — Collection d'expériences",
   description:
-    "Trois coffrets WA FÀ-KÒ pour découvrir les boissons traditionnelles béninoises : Solo, Groupe et Groupe Prestige.",
+    "Quatre coffrets WA FÀ-KÒ pour découvrir les boissons traditionnelles béninoises : Solo, Couple, Groupe et Groupe Prestige.",
   alternates: { canonical: "/xwe-fa" },
   openGraph: {
     title: "XWÉ FÀ — Collection d'expériences | WA FÀ-KÒ",
-    description: "Trois coffrets de boissons traditionnelles béninoises, à découvrir ou à offrir.",
+    description: "Quatre coffrets de boissons traditionnelles béninoises, à découvrir ou à offrir.",
     url: "/xwe-fa",
     images: ["/images/coffret-heritage.jpg"],
   },
@@ -34,12 +34,12 @@ export default function XweFaPage() {
             Des coffrets inspirés des <span className="gold-text display-italic">traditions béninoises</span>
           </>
         }
-        description="Trois formats — Solo, Groupe et Groupe Prestige — réunissent des boissons traditionnelles et des objets artisanaux à découvrir ou à offrir."
+        description="Quatre formats — Solo, Couple, Groupe et Groupe Prestige — réunissent des boissons traditionnelles et des objets artisanaux à découvrir ou à offrir."
         image="/images/xwe-fa.jpeg"
         imageAlt="Collection XWÉ FÀ — coffrets d'expériences WA FÀ-KÒ"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "XWÉ FÀ" }]}
         stats={[
-          { value: "03", label: "Coffrets d'expérience" },
+          { value: "04", label: "Coffrets d'expérience" },
           { value: "01 à 10", label: "Personnes" },
           { value: "Cotonou", label: "Bénin" },
         ]}
@@ -52,7 +52,7 @@ export default function XweFaPage() {
           </>
         }
       />
-      <MarqueeBand items={["XWÉ FÀ", "Coffret Solo", "Coffret Groupe", "Coffret Groupe Prestige", "Nos traditions en mouvement", "Cotonou · Bénin"]} />
+      <MarqueeBand items={["XWÉ FÀ", "Coffret Solo", "Coffret Couple", "Coffret Groupe", "Coffret Groupe Prestige", "Nos traditions en mouvement", "Cotonou · Bénin"]} />
 
       {/* ═══════════ MANIFESTE ═══════════ */}
       <section className="section-space relative overflow-hidden">
@@ -62,7 +62,8 @@ export default function XweFaPage() {
             <div className="max-w-3xl">
               <span className="eyebrow">XWÉ FÀ, manifeste</span>
               <h2 className="display-title mt-6 text-[clamp(2.4rem,5vw,4rem)] text-cream text-balance leading-[1.05]">
-                Des traditions à <span className="gold-text display-italic">ouvrir, goûter et partager</span>.
+                Et si nous faisions de nos traditions une{" "}
+                <span className="gold-text display-italic">expérience inoubliable</span> ?
               </h2>
             </div>
           </Reveal>
@@ -110,7 +111,7 @@ export default function XweFaPage() {
         <div className="shell relative">
           <SectionHeading
             eyebrow="La collection XWÉ FÀ"
-            title={<>Trois coffrets pour <span className="gold-text display-italic">différents moments</span></>}
+            title={<>Quatre coffrets pour <span className="gold-text display-italic">différents moments</span></>}
             description="Du Coffret Solo au Groupe Prestige, choisissez le format qui vous convient. La composition et les modalités se précisent avec l’équipe avant confirmation."
             action={
               <Link href="/xwe-fa/coffret-solo" className="btn btn-gold">
@@ -118,9 +119,9 @@ export default function XweFaPage() {
               </Link>
             }
           />
-          <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-8 md:grid-cols-2">
             {xweFaCoffrets.map((coffret, index) => (
-              <BoxCard key={coffret.slug} giftBox={coffret as any} index={index} featured={index === 2} />
+              <BoxCard key={coffret.slug} giftBox={coffret as any} index={index} featured={index === 3} />
             ))}
           </div>
           <Reveal delay={0.15}>
@@ -197,7 +198,7 @@ export default function XweFaPage() {
                 <div>
                   <span className="eyebrow">Coffrets XWÉ FÀ</span>
                   <h2 className="display-title mt-6 text-[clamp(2.4rem,5.5vw,4.4rem)] text-cream text-balance leading-[1.05]">
-                    Trois coffrets pour <span className="gold-text display-italic">vos moments à partager</span>
+                    Quatre coffrets pour <span className="gold-text display-italic">vos moments à partager</span>
                   </h2>
                   <p className="lede mt-7 max-w-xl leading-relaxed">
                     Un dîner traditionnel chic, une réception privée ou un moment spécial avec vos partenaires :
@@ -214,11 +215,15 @@ export default function XweFaPage() {
                   </div>
                 </div>
                 <div className="glass rounded-[2rem] border border-cream/15 p-7 backdrop-blur-lg">
-                  <p className="field-label mb-3">Les trois coffrets</p>
+                  <p className="field-label mb-3">Les quatre coffrets</p>
                   <ul className="space-y-4 text-sm leading-7 text-cream/75">
                     <li className="flex items-start gap-3">
                       <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-gold" />
                       <span><strong className="text-cream">Coffret Solo</strong>, votre instant à vous</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-gold" />
+                      <span><strong className="text-cream">Coffret Couple</strong>, votre moment à deux</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-gold" />

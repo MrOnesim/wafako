@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Cake,
   CalendarDays,
+  Check,
   Church,
   Gift,
   GlassWater,
@@ -19,13 +20,13 @@ import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { WhatsAppLink } from "@/components/whatsapp-link";
-import { brand, services } from "@/data/catalog";
+import { services, buffetFormulas, buffetNotes } from "@/data/catalog";
 import { buildGeneralMessage } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Prestations événementielles — WA FÀ-KÒ",
   description:
-    "WA FÀ-KÒ accompagne vos événements à Cotonou : baptêmes, communions, anniversaires, buffets et cérémonies. Boissons traditionnelles, coffrets et location d’accessoires. Devis sur mesure.",
+    "WA FÀ-KÒ accompagne vos événements à Cotonou : buffets traditionnels dès 3 000 FCFA/personne (À la Case, Au Cœur de la Case, À la Table des Anciens), baptêmes, communions, anniversaires et cérémonies. Devis sur mesure.",
   alternates: { canonical: "/prestations" },
   openGraph: {
     title: "Prestations événementielles | WA FÀ-KÒ",
@@ -89,7 +90,7 @@ const processSteps = [
   {
     number: "02",
     title: "Choisissez votre formule",
-    text: "Boissons seules, coffrets, location d’accessoires ou prestation complète : nous composons avec vous.",
+    text: "À la Case, Au Cœur de la Case ou À la Table des Anciens : trois formules buffet, entièrement ajustables selon votre événement.",
   },
   {
     number: "03",
@@ -118,8 +119,8 @@ export default function PrestationsPage() {
         imageAlt="Prestation événementielle WA FÀ-KÒ avec boissons et calebasses"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "Prestations" }]}
         stats={[
-          { value: "06", label: "Univers d’événements" },
-          { value: "Sur devis", label: "Tarifs" },
+          { value: "03", label: "Formules buffet" },
+          { value: "Dès 3 000 F", label: "Par personne" },
           { value: "Cotonou", label: "Bénin" },
         ]}
         actions={
@@ -195,6 +196,159 @@ export default function PrestationsPage() {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* ═══════════ FORMULES BUFFET — LE DOSSIER ═══════════ */}
+      <section id="formules" className="dossier relative overflow-hidden py-20 lg:py-28">
+        <div className="shell">
+          <div className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:items-end">
+            <Reveal>
+              <div className="flex items-end gap-6">
+                <span className="chapter-number">✦</span>
+                <div>
+                  <span className="eyebrow eyebrow-indigo">Buffets traditionnels</span>
+                  <h2 className="display-title mt-4 text-[clamp(2.4rem,5.5vw,4.2rem)] text-[#1f1a14] text-balance">
+                    Trois formules, <span className="display-italic text-[#2b3a67]">trois voyages</span>
+                  </h2>
+                </div>
+              </div>
+              <p className="lede-dark mt-6 max-w-2xl leading-[1.9]">
+                De la convivialité essentielle à l’immersion totale : nos buffets font vivre vos invités
+                au rythme de nos traditions, saveurs, boissons, présentation et service compris.
+              </p>
+            </Reveal>
+            <Reveal delay={0.12}>
+              <p className="margin-note">
+                Notes de la maison — chaque buffet est entièrement ajustable selon vos envies, le nombre
+                d’invités et le type d’événement.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="mt-16 space-y-10">
+            {buffetFormulas.map((formula, index) => (
+              <Reveal key={formula.slug} delay={index * 0.06}>
+                <article className="archive-card p-8 lg:p-12">
+                  <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+                    {/* Identité & tarif */}
+                    <div>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="tag">Formule 0{index + 1}</span>
+                        {formula.featured && <span className="stamp stamp-solid">Signature</span>}
+                        <span className="stamp">{formula.pricePerPerson} / personne</span>
+                      </div>
+                      <h3 className="font-display mt-6 text-[clamp(1.9rem,3.5vw,2.6rem)] font-semibold leading-tight text-[#1f1a14]">
+                        {formula.name}
+                      </h3>
+                      <p className="mono mt-3 text-[0.68rem] uppercase tracking-[0.16em] text-[#a24936]">
+                        {formula.tagline}
+                      </p>
+                      <p className="mt-5 text-sm leading-7 text-[#1f1a14]/70">{formula.intro}</p>
+
+                      <div className="dossier-rule mt-7" />
+                      <div className="mt-6 flex items-baseline gap-3">
+                        <span className="font-display text-[2.6rem] font-bold leading-none text-[#2b3a67]">
+                          {formula.pricePerPerson}
+                        </span>
+                        <span className="mono text-[0.66rem] uppercase tracking-[0.14em] text-[#1f1a14]/55">
+                          par personne
+                        </span>
+                      </div>
+                      <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-[#1f1a14]/75">
+                        <Users size={15} className="text-[#a24936]" />
+                        À partir de {formula.minGuests} personnes
+                      </p>
+                      <ul className="mt-4 space-y-1.5">
+                        {formula.examples.map((example) => (
+                          <li key={example} className="mono text-[0.68rem] tracking-[0.04em] text-[#1f1a14]/60">
+                            {example}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <p className="margin-note mt-7">{formula.closing}</p>
+
+                      <WhatsAppLink
+                        message={buildGeneralMessage(`la formule buffet « ${formula.name} » (${formula.pricePerPerson}/personne)`)}
+                        label="Réserver cette formule"
+                        className="btn btn-indigo mt-8"
+                      />
+                    </div>
+
+                    {/* Contenu de la formule */}
+                    <div className="grid gap-8 sm:grid-cols-2">
+                      <div>
+                        <p className="field-label mb-4 flex items-center gap-2 text-[#2b3a67]">
+                          <UtensilsCrossed size={14} /> Votre buffet
+                        </p>
+                        <p className="mono text-[0.64rem] uppercase tracking-[0.12em] text-[#a24936]">
+                          {formula.amuseBouches.count}
+                          {formula.amuseBouches.choiceNote ? ` ${formula.amuseBouches.choiceNote}` : ""}
+                        </p>
+                        <ul className="mt-3 space-y-2">
+                          {formula.amuseBouches.items.map((item) => (
+                            <li key={item} className="flex items-start gap-2 text-sm leading-6 text-[#1f1a14]/75">
+                              <Check size={13} className="mt-1 shrink-0 text-[#2b3a67]" />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+
+                        <p className="field-label mb-3 mt-8 flex items-center gap-2 text-[#2b3a67]">
+                          <GlassWater size={14} /> Boissons incluses
+                        </p>
+                        <ul className="space-y-2">
+                          {formula.drinks.map((drink) => (
+                            <li key={drink} className="flex items-start gap-2 text-sm leading-6 text-[#1f1a14]/75">
+                              <Check size={13} className="mt-1 shrink-0 text-[#2b3a67]" />
+                              {drink}
+                            </li>
+                          ))}
+                        </ul>
+                        {formula.aperitif && (
+                          <p className="margin-note mt-4">
+                            <strong className="text-[#1f1a14]">L’apéritif.</strong> {formula.aperitif}
+                          </p>
+                        )}
+                      </div>
+
+                      <div>
+                        <p className="field-label mb-4 flex items-center gap-2 text-[#2b3a67]">
+                          <HeartHandshake size={14} /> L’expérience comprend
+                        </p>
+                        <ul className="space-y-2">
+                          {formula.experience.map((item) => (
+                            <li key={item} className="flex items-start gap-2 text-sm leading-6 text-[#1f1a14]/75">
+                              <Check size={13} className="mt-1 shrink-0 text-[#a24936]" />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+
+          {/* NB — À savoir */}
+          <Reveal delay={0.1}>
+            <div className="archive-card mt-12 p-8 lg:p-10">
+              <div className="flex items-center gap-3">
+                <span className="stamp">NB — À savoir</span>
+                <span className="mono text-[0.62rem] uppercase tracking-[0.16em] text-[#1f1a14]/45">
+                  Conditions des formules
+                </span>
+              </div>
+              <ul className="mt-6 grid gap-4 md:grid-cols-2">
+                {buffetNotes.map((note) => (
+                  <li key={note} className="margin-note">{note}</li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
         </div>
       </section>
 

@@ -18,9 +18,13 @@ const DEFAULT_IMAGES = [
 export function HeroSlideshow({
   images = DEFAULT_IMAGES,
   interval = 5000,
+  overlayClassName = "bg-[#0e0a07]/72",
+  imageClassName = "",
 }: {
   images?: string[];
   interval?: number;
+  overlayClassName?: string;
+  imageClassName?: string;
 }) {
   const [index, setIndex] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -59,7 +63,7 @@ export function HeroSlideshow({
               fill
               priority={index === 0}
               sizes="100vw"
-              className="object-cover object-center"
+              className={`object-cover object-center ${imageClassName}`}
             />
           </motion.div>
         )}
@@ -71,10 +75,10 @@ export function HeroSlideshow({
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          className={`object-cover object-center ${imageClassName}`}
         />
       )}
-      <div className="absolute inset-0 bg-[#0e0a07]/72" />
+      <div className={`absolute inset-0 ${overlayClassName}`} />
     </div>
   );
 }
