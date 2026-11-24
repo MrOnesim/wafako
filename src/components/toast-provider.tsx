@@ -41,10 +41,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             key={toast.id}
             className={`pointer-events-auto flex items-center gap-3 rounded-2xl border px-5 py-4 text-sm shadow-2xl backdrop-blur-md transition-all duration-300 ${
               toast.type === "success"
-                ? "border-gold/30 bg-[#1a120c]/95 text-cream"
+                ? "border-gold/30 bg-night/95 text-cream"
                 : toast.type === "error"
                   ? "border-red-400/30 bg-red-950/95 text-red-100"
-                  : "border-cream/20 bg-[#1a120c]/95 text-cream"
+                  : "border-cream/20 bg-night/95 text-cream"
             }`}
           >
             {toast.type === "success" && <CheckCircle2 size={18} className="text-gold shrink-0" />}

@@ -57,8 +57,8 @@ export default function BoissonsPage() {
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <Reveal className="max-w-2xl">
               <span className="eyebrow eyebrow-dark">La sélection WA FÀ-KÒ</span>
-              <h2 className="display-title mt-6 text-[clamp(2.4rem,5.5vw,4.4rem)] text-[#26160c] text-balance">
-                Des saveurs qui <span className="text-[#a3611f]">se racontent</span>
+              <h2 className="display-title mt-6 text-[clamp(2.4rem,5.5vw,4.4rem)] text-heading text-balance">
+                Des saveurs qui <span className="text-amber">se racontent</span>
               </h2>
               <p className="lede-dark mt-5 max-w-2xl">
                 Sélectionnez une boisson pour consulter sa fiche détaillée et préparer une demande de commande via WhatsApp.
@@ -79,10 +79,10 @@ export default function BoissonsPage() {
           <div className="mt-16 grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
             <Reveal>
               <div className="panel-light flex h-full items-start gap-5 p-8 lg:p-10">
-                <Info size={24} className="mt-0.5 shrink-0 text-[#a3611f]" />
+                <Info size={24} className="mt-0.5 shrink-0 text-amber" />
                 <div>
-                  <h2 className="font-display text-2xl font-semibold text-[#26160c]">Des informations fiables avant tout</h2>
-                  <p className="mt-4 text-sm leading-7 text-[#3a2416]/70">
+                  <h2 className="font-display text-2xl font-semibold text-heading">Des informations fiables avant tout</h2>
+                  <p className="mt-4 text-sm leading-7 text-cocoa/70">
                     Les tarifs détaillés figurent ci-dessous, au détail comme en gros. Pour toute information produit
                     qui n’apparaît pas sur une fiche, contactez WA FÀ-KÒ ; l’équipe confirme les détails et la
                     disponibilité avant la commande.
@@ -92,10 +92,10 @@ export default function BoissonsPage() {
             </Reveal>
             <Reveal delay={0.1}>
               <div className="panel-light flex h-full items-start gap-5 p-8 lg:p-10">
-                <ShieldCheck size={24} className="mt-0.5 shrink-0 text-[#a3611f]" />
+                <ShieldCheck size={24} className="mt-0.5 shrink-0 text-amber" />
                 <div>
-                  <h2 className="font-display text-2xl font-semibold text-[#26160c]">Commande accompagnée</h2>
-                  <p className="mt-4 text-sm leading-7 text-[#3a2416]/70">
+                  <h2 className="font-display text-2xl font-semibold text-heading">Commande accompagnée</h2>
+                  <p className="mt-4 text-sm leading-7 text-cocoa/70">
                     Chaque demande est une prise de contact, sans paiement en ligne. Disponibilités, formats,
                     livraison ou retrait sont confirmés directement par l’équipe.
                   </p>
@@ -107,7 +107,7 @@ export default function BoissonsPage() {
       </section>
 
       {/* ═══════════ TARIFS — LE DOSSIER ═══════════ */}
-      <section className="dossier relative overflow-hidden border-t border-[#1f1a14]/15 py-20 lg:py-28">
+      <section className="dossier relative overflow-hidden border-t border-ink-soft/15 py-20 lg:py-28">
         <div className="shell">
           <div className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:items-end">
             <Reveal>
@@ -115,8 +115,8 @@ export default function BoissonsPage() {
                 <span className="chapter-number">₣</span>
                 <div>
                   <span className="eyebrow eyebrow-indigo">Tarifs officiels</span>
-                  <h2 className="display-title mt-4 text-[clamp(2.4rem,5.5vw,4.2rem)] text-[#1f1a14] text-balance">
-                    Nos tarifs, <span className="display-italic text-[#2b3a67]">en toute transparence</span>
+                  <h2 className="display-title mt-4 text-[clamp(2.4rem,5.5vw,4.2rem)] text-ink-soft text-balance">
+                    Nos tarifs, <span className="display-italic text-vodun">en toute transparence</span>
                   </h2>
                 </div>
               </div>
@@ -140,7 +140,7 @@ export default function BoissonsPage() {
                   <span className="tag">Au détail</span>
                   <span className="stamp">Tarifs 2026</span>
                 </div>
-                <h3 className="font-display mt-6 text-2xl font-semibold text-[#1f1a14]">
+                <h3 className="font-display mt-6 text-2xl font-semibold text-ink-soft">
                   Toutes nos boissons
                 </h3>
                 <div className="mt-6">
@@ -148,8 +148,8 @@ export default function BoissonsPage() {
                     <div key={row.format}>
                       {index > 0 && <div className="dossier-rule" />}
                       <div className="flex items-baseline justify-between gap-4 py-4">
-                        <span className="text-sm font-semibold text-[#1f1a14]/80">{row.format}</span>
-                        <span className="font-display text-xl font-bold text-[#2b3a67]">{row.price}</span>
+                        <span className="text-sm font-semibold text-ink-soft/80">{row.format}</span>
+                        <span className="font-display text-xl font-bold text-vodun">{row.price}</span>
                       </div>
                     </div>
                   ))}
@@ -164,7 +164,7 @@ export default function BoissonsPage() {
                   <span className="tag">Grossistes</span>
                   <span className="stamp stamp-solid">Volumes</span>
                 </div>
-                <h3 className="font-display mt-6 text-2xl font-semibold text-[#1f1a14]">
+                <h3 className="font-display mt-6 text-2xl font-semibold text-ink-soft">
                   Tarifs grossistes
                 </h3>
                 <div className="mt-6">
@@ -172,15 +172,15 @@ export default function BoissonsPage() {
                     <div key={row.format}>
                       {index > 0 && <div className="dossier-rule" />}
                       <div className="flex items-baseline justify-between gap-4 py-4">
-                        <span className="text-sm font-semibold text-[#1f1a14]/80">
+                        <span className="text-sm font-semibold text-ink-soft/80">
                           {row.format}
                           {row.note && (
-                            <span className="mono mt-1 block text-[0.62rem] uppercase tracking-[0.12em] text-[#1f1a14]/45">
+                            <span className="mono mt-1 block text-[0.62rem] uppercase tracking-[0.12em] text-ink-soft/45">
                               {row.note}
                             </span>
                           )}
                         </span>
-                        <span className="font-display text-xl font-bold text-[#a24936]">{row.price}</span>
+                        <span className="font-display text-xl font-bold text-kumasi">{row.price}</span>
                       </div>
                     </div>
                   ))}

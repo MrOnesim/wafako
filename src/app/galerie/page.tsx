@@ -71,13 +71,13 @@ export default function GaleriePage() {
         </div>
       </section>
 
-      <section className="section-light relative overflow-hidden border-t border-[#3a2416]/10 pb-28">
+      <section className="section-light relative overflow-hidden border-t border-cocoa/10 pb-28">
         <div className="pattern-diamonds-dark pattern-fade absolute inset-0 opacity-50" />
         <div className="shell relative">
           <Reveal className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
             <div className="max-w-2xl">
               <span className="eyebrow eyebrow-dark">Votre événement mérite ce décor</span>
-              <h2 className="display-title mt-5 text-[clamp(2.2rem,4.5vw,3.6rem)] text-[#26160c]">
+              <h2 className="display-title mt-5 text-[clamp(2.2rem,4.5vw,3.6rem)] text-heading">
                 Créons votre prochain moment
               </h2>
               <p className="lede-dark mt-4 max-w-xl">

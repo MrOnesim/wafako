@@ -18,7 +18,7 @@ const DEFAULT_IMAGES = [
 export function HeroSlideshow({
   images = DEFAULT_IMAGES,
   interval = 5000,
-  overlayClassName = "bg-[#0e0a07]/72",
+  overlayClassName = "bg-ink/72",
   imageClassName = "",
 }: {
   images?: string[];

@@ -62,7 +62,7 @@ export function GalleryExplorer() {
               aria-pressed={isActive}
               className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-extrabold transition-all ${
                 isActive
-                  ? "border-transparent bg-gradient-to-r from-[#eab45e] to-[#b96f1e] text-ink shadow-[0_10px_30px_rgba(199,123,39,0.3)]"
+                  ? "border-transparent bg-gradient-to-r from-goldlight to-ochre text-ink shadow-[0_10px_30px_rgba(199,123,39,0.3)]"
                   : "border-cream/15 bg-ink/40 text-cream/65 hover:border-gold/50 hover:text-gold"
               }`}
             >
@@ -167,7 +167,7 @@ export function GalleryExplorer() {
                     type="button"
                     onClick={close}
                     aria-label="Fermer la visionneuse"
-                    className="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-[#eab45e] to-[#b96f1e] text-ink transition-transform hover:scale-105"
+                    className="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-goldlight to-ochre text-ink transition-transform hover:scale-105"
                   >
                     <X size={18} />
                   </button>

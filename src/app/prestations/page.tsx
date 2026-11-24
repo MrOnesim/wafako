@@ -170,12 +170,12 @@ export default function PrestationsPage() {
         </div>
       </section>
 
-      <section className="section-light relative overflow-hidden border-t border-[#3a2416]/10 pb-28">
+      <section className="section-light relative overflow-hidden border-t border-cocoa/10 pb-28">
         <div className="pattern-diamonds-dark pattern-fade absolute inset-0 opacity-50" />
         <div className="shell relative">
           <SectionHeading
             eyebrow="Nos services"
-            title={<>Tout ce qu’il faut pour <span className="text-[#a3611f]">réussir votre événement</span></>}
+            title={<>Tout ce qu’il faut pour <span className="text-amber">réussir votre événement</span></>}
             description="Boissons traditionnelles, coffrets signatures, location d’accessoires et accompagnement sur mesure."
           />
           <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
@@ -184,12 +184,12 @@ export default function PrestationsPage() {
               return (
                 <Reveal key={service.title} delay={index * 0.06} className="h-full">
                   <div className="card-light card-light-hover flex h-full gap-5 p-7">
-                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[2rem] border border-[#a3611f]/25 bg-[#a3611f]/8 text-[#a3611f]">
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[2rem] border border-amber/25 bg-amber/8 text-amber">
                       <Icon size={22} />
                     </span>
                     <div>
-                      <h3 className="font-display text-xl font-semibold text-[#26160c]">{service.title}</h3>
-                      <p className="mt-3 text-sm leading-7 text-[#3a2416]/70">{service.description}</p>
+                      <h3 className="font-display text-xl font-semibold text-heading">{service.title}</h3>
+                      <p className="mt-3 text-sm leading-7 text-cocoa/70">{service.description}</p>
                     </div>
                   </div>
                 </Reveal>
@@ -208,8 +208,8 @@ export default function PrestationsPage() {
                 <span className="chapter-number">✦</span>
                 <div>
                   <span className="eyebrow eyebrow-indigo">Buffets traditionnels</span>
-                  <h2 className="display-title mt-4 text-[clamp(2.4rem,5.5vw,4.2rem)] text-[#1f1a14] text-balance">
-                    Trois formules, <span className="display-italic text-[#2b3a67]">trois voyages</span>
+                  <h2 className="display-title mt-4 text-[clamp(2.4rem,5.5vw,4.2rem)] text-ink-soft text-balance">
+                    Trois formules, <span className="display-italic text-vodun">trois voyages</span>
                   </h2>
                 </div>
               </div>
@@ -238,30 +238,30 @@ export default function PrestationsPage() {
                         {formula.featured && <span className="stamp stamp-solid">Signature</span>}
                         <span className="stamp">{formula.pricePerPerson} / personne</span>
                       </div>
-                      <h3 className="font-display mt-6 text-[clamp(1.9rem,3.5vw,2.6rem)] font-semibold leading-tight text-[#1f1a14]">
+                      <h3 className="font-display mt-6 text-[clamp(1.9rem,3.5vw,2.6rem)] font-semibold leading-tight text-ink-soft">
                         {formula.name}
                       </h3>
-                      <p className="mono mt-3 text-[0.68rem] uppercase tracking-[0.16em] text-[#a24936]">
+                      <p className="mono mt-3 text-[0.68rem] uppercase tracking-[0.16em] text-kumasi">
                         {formula.tagline}
                       </p>
-                      <p className="mt-5 text-sm leading-7 text-[#1f1a14]/70">{formula.intro}</p>
+                      <p className="mt-5 text-sm leading-7 text-ink-soft/70">{formula.intro}</p>
 
                       <div className="dossier-rule mt-7" />
                       <div className="mt-6 flex items-baseline gap-3">
-                        <span className="font-display text-[2.6rem] font-bold leading-none text-[#2b3a67]">
+                        <span className="font-display text-[2.6rem] font-bold leading-none text-vodun">
                           {formula.pricePerPerson}
                         </span>
-                        <span className="mono text-[0.66rem] uppercase tracking-[0.14em] text-[#1f1a14]/55">
+                        <span className="mono text-[0.66rem] uppercase tracking-[0.14em] text-ink-soft/55">
                           par personne
                         </span>
                       </div>
-                      <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-[#1f1a14]/75">
-                        <Users size={15} className="text-[#a24936]" />
+                      <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-ink-soft/75">
+                        <Users size={15} className="text-kumasi" />
                         À partir de {formula.minGuests} personnes
                       </p>
                       <ul className="mt-4 space-y-1.5">
                         {formula.examples.map((example) => (
-                          <li key={example} className="mono text-[0.68rem] tracking-[0.04em] text-[#1f1a14]/60">
+                          <li key={example} className="mono text-[0.68rem] tracking-[0.04em] text-ink-soft/60">
                             {example}
                           </li>
                         ))}
@@ -279,48 +279,48 @@ export default function PrestationsPage() {
                     {/* Contenu de la formule */}
                     <div className="grid gap-8 sm:grid-cols-2">
                       <div>
-                        <p className="field-label mb-4 flex items-center gap-2 text-[#2b3a67]">
+                        <p className="field-label mb-4 flex items-center gap-2 text-vodun">
                           <UtensilsCrossed size={14} /> Votre buffet
                         </p>
-                        <p className="mono text-[0.64rem] uppercase tracking-[0.12em] text-[#a24936]">
+                        <p className="mono text-[0.64rem] uppercase tracking-[0.12em] text-kumasi">
                           {formula.amuseBouches.count}
                           {formula.amuseBouches.choiceNote ? ` ${formula.amuseBouches.choiceNote}` : ""}
                         </p>
                         <ul className="mt-3 space-y-2">
                           {formula.amuseBouches.items.map((item) => (
-                            <li key={item} className="flex items-start gap-2 text-sm leading-6 text-[#1f1a14]/75">
-                              <Check size={13} className="mt-1 shrink-0 text-[#2b3a67]" />
+                            <li key={item} className="flex items-start gap-2 text-sm leading-6 text-ink-soft/75">
+                              <Check size={13} className="mt-1 shrink-0 text-vodun" />
                               {item}
                             </li>
                           ))}
                         </ul>
 
-                        <p className="field-label mb-3 mt-8 flex items-center gap-2 text-[#2b3a67]">
+                        <p className="field-label mb-3 mt-8 flex items-center gap-2 text-vodun">
                           <GlassWater size={14} /> Boissons incluses
                         </p>
                         <ul className="space-y-2">
                           {formula.drinks.map((drink) => (
-                            <li key={drink} className="flex items-start gap-2 text-sm leading-6 text-[#1f1a14]/75">
-                              <Check size={13} className="mt-1 shrink-0 text-[#2b3a67]" />
+                            <li key={drink} className="flex items-start gap-2 text-sm leading-6 text-ink-soft/75">
+                              <Check size={13} className="mt-1 shrink-0 text-vodun" />
                               {drink}
                             </li>
                           ))}
                         </ul>
                         {formula.aperitif && (
                           <p className="margin-note mt-4">
-                            <strong className="text-[#1f1a14]">L’apéritif.</strong> {formula.aperitif}
+                            <strong className="text-ink-soft">L’apéritif.</strong> {formula.aperitif}
                           </p>
                         )}
                       </div>
 
                       <div>
-                        <p className="field-label mb-4 flex items-center gap-2 text-[#2b3a67]">
+                        <p className="field-label mb-4 flex items-center gap-2 text-vodun">
                           <HeartHandshake size={14} /> L’expérience comprend
                         </p>
                         <ul className="space-y-2">
                           {formula.experience.map((item) => (
-                            <li key={item} className="flex items-start gap-2 text-sm leading-6 text-[#1f1a14]/75">
-                              <Check size={13} className="mt-1 shrink-0 text-[#a24936]" />
+                            <li key={item} className="flex items-start gap-2 text-sm leading-6 text-ink-soft/75">
+                              <Check size={13} className="mt-1 shrink-0 text-kumasi" />
                               {item}
                             </li>
                           ))}
@@ -338,7 +338,7 @@ export default function PrestationsPage() {
             <div className="archive-card mt-12 p-8 lg:p-10">
               <div className="flex items-center gap-3">
                 <span className="stamp">NB — À savoir</span>
-                <span className="mono text-[0.62rem] uppercase tracking-[0.16em] text-[#1f1a14]/45">
+                <span className="mono text-[0.62rem] uppercase tracking-[0.16em] text-ink-soft/45">
                   Conditions des formules
                 </span>
               </div>
@@ -385,7 +385,7 @@ export default function PrestationsPage() {
                 sizes="100vw"
                 className="object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#0a0705]/98 via-[#0a0705]/80 to-[#0a0705]/55" />
+              <div className="absolute inset-0 bg-gradient-to-r from-ink/98 via-ink/80 to-ink/55" />
               <div className="grain absolute inset-0" />
               <div className="relative grid gap-10 p-10 md:p-16 lg:grid-cols-[1.15fr_0.9fr] lg:items-center">
                 <div>

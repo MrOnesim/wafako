@@ -17,12 +17,33 @@
   --color-clay: #b8603a;
   --color-olive: #5d6b3d;
 
---font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  /* Tokens fonctionnels — sections claires et inserts « Le Dossier » */
+  --color-heading: #26160c;
+  --color-amber: #a3611f;
+  --color-amber-deep: #8a5620;
+  --color-paper: #f5efe2;
+  --color-paper-deep: #ece3d2;
+  --color-fiche: #fffdf7;
+  --color-vodun: #2b3a67;
+  --color-vodun-deep: #22305a;
+  --color-kumasi: #a24936;
+  --color-ink-soft: #1f1a14;
+
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
   color-scheme: dark;
+}
+
+/* Les sections claires doivent piloter les contrôles natifs (select, scrollbars...) */
+.section-light,
+.dossier,
+.dossier-deep,
+.card-light,
+.panel-light {
+  color-scheme: light;
 }
 
 html {
@@ -67,12 +88,12 @@ textarea {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #120d09;
+  background: var(--color-ink);
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #dfa04b, #8a5620);
+  background: linear-gradient(180deg, var(--color-gold), var(--color-amber-deep));
   border-radius: 999px;
-  border: 2px solid #120d09;
+  border: 2px solid var(--color-ink);
 }
 
 /* ---------- Layout ---------- */
@@ -161,7 +182,7 @@ textarea {
 
 /* ---------- Gold gradient text ---------- */
 .gold-text {
-  background: linear-gradient(100deg, #f7d9a8 0%, #eab45e 25%, #dfa04b 45%, #f5c67e 60%, #b96f1e 80%, #f0bd72 100%);
+  background: linear-gradient(100deg, var(--color-goldlight) 0%, var(--color-gold) 45%, var(--color-goldlight) 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -204,15 +225,15 @@ textarea {
   background: linear-gradient(90deg, var(--color-gold), transparent);
 }
 
-/* Eyebrow pour sections claires */
+/* Eyebrow pour sections claires — texte conforme AA */
 .eyebrow-dark {
-  color: #a3611f;
+  color: var(--color-amber-deep);
 }
 .eyebrow-dark::before {
-  background: linear-gradient(90deg, transparent, #a3611f);
+  background: linear-gradient(90deg, transparent, var(--color-amber-deep));
 }
 .eyebrow-dark::after {
-  background: linear-gradient(90deg, #a3611f, transparent);
+  background: linear-gradient(90deg, var(--color-amber-deep), transparent);
 }
 
 /* ---------- Textes ---------- */
@@ -262,7 +283,7 @@ textarea {
 }
 
 .btn-gold {
-  background: linear-gradient(135deg, #f0bd72 0%, #dfa04b 40%, #b96f1e 100%);
+  background: linear-gradient(135deg, var(--color-goldlight) 0%, var(--color-gold) 100%);
   color: var(--color-ink);
   box-shadow: 0 12px 30px rgba(199, 123, 39, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
@@ -329,7 +350,7 @@ textarea {
 .btn-outline-dark {
   border: 1px solid rgba(58, 36, 22, 0.3);
   background: rgba(58, 36, 22, 0.04);
-  color: #3a2416;
+  color: var(--color-cocoa);
 }
 
 .btn-outline-dark:hover {
@@ -383,7 +404,7 @@ textarea {
 
 .feature-card h3 {
   margin: 0.35rem 0 0;
-  color: #f3dcb8;
+  color: var(--color-cream);
   font-family: var(--font-display);
   font-size: clamp(1.1rem, 2vw, 1.4rem);
   line-height: 1.2;
@@ -396,8 +417,8 @@ textarea {
 }
 
 .btn-dark {
-  background: linear-gradient(135deg, #3a2416, #1a120c);
-  color: #f3dcb8;
+  background: linear-gradient(135deg, var(--color-cocoa), var(--color-night));
+  color: var(--color-cream);
   box-shadow: 0 12px 30px rgba(26, 18, 12, 0.35);
 }
 
@@ -409,7 +430,7 @@ textarea {
   color: var(--color-gold);
 }
 .btn-ghost:hover {
-  color: #f0b664;
+  color: var(--color-goldlight);
 }
 
 .btn:disabled {
@@ -438,7 +459,7 @@ textarea {
 /* ---------- Cards claires ---------- */
 .card-light {
   border: 1px solid rgba(58, 36, 22, 0.12);
-  background: #ffffff;
+  background: white;
   border-radius: 1.75rem;
   box-shadow: 0 4px 24px rgba(58, 36, 22, 0.06);
 }
@@ -511,7 +532,7 @@ textarea {
   border-radius: 999px;
   background: rgba(223, 160, 75, 0.1);
   padding: 0.35rem 0.8rem;
-  color: #e8ae62;
+  color: var(--color-goldlight);
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -519,9 +540,9 @@ textarea {
 }
 
 .badge-solid {
-  background: linear-gradient(135deg, #dfa04b, #b96f1e);
+  background: linear-gradient(135deg, var(--color-gold), var(--color-ochre));
   border-color: transparent;
-  color: #170d06;
+  color: var(--color-ink);
 }
 
 .badge-normal-case {
@@ -634,7 +655,7 @@ textarea {
   height: 8px;
   flex: none;
   transform: rotate(45deg);
-  background: linear-gradient(135deg, #eab45e, #b96f1e);
+  background: linear-gradient(135deg, var(--color-goldlight), var(--color-gold));
   box-shadow: 0 0 14px rgba(223, 160, 75, 0.7);
 }
 
@@ -740,7 +761,7 @@ textarea {
 }
 
 .select option {
-  background: #1a120c;
+  background: var(--color-night);
   color: var(--color-cream);
 }
 
@@ -769,7 +790,7 @@ textarea {
 }
 
 .segmented-option.active {
-  background: linear-gradient(135deg, #dfa04b, #c77b27);
+  background: linear-gradient(135deg, var(--color-gold), var(--color-ochre));
   color: var(--color-ink);
   box-shadow: 0 10px 24px rgba(199, 123, 39, 0.25);
 }
@@ -814,10 +835,10 @@ textarea {
 }
 
 .link-line-dark {
-  color: #a3611f;
+  color: var(--color-amber-deep);
 }
 .link-line-dark::after {
-  background: #a3611f;
+  background: var(--color-amber-deep);
 }
 
 /* ---------- Social link ---------- */
@@ -915,13 +936,13 @@ textarea {
 /* ── Sections claires ───────────────────── */
 .section-light {
   background: linear-gradient(180deg, var(--color-linen) 0%, var(--color-linen-dark) 100%);
-  color: #3a2416;
+  color: var(--color-cocoa);
 }
 
 .section-light .display-title,
 .section-light h2,
 .section-light h3 {
-  color: #26160c;
+  color: var(--color-heading);
 }
 
 .divider-organic {
@@ -968,12 +989,12 @@ textarea {
    Papier crème · Indigo vodun · Terre de Kumasi
    ═══════════════════════════════════════════ */
 :root {
-  --paper: #f5efe2;
-  --paper-deep: #ece3d2;
-  --vodun-indigo: #2b3a67;
-  --vodun-indigo-deep: #22305a;
-  --kumasi: #a24936;
-  --ink-soft: #1f1a14;
+  --paper: var(--color-paper);
+  --paper-deep: var(--color-paper-deep);
+  --vodun-indigo: var(--color-vodun);
+  --vodun-indigo-deep: var(--color-vodun-deep);
+  --kumasi: var(--color-kumasi);
+  --ink-soft: var(--color-ink-soft);
 }
 
 .dossier {
@@ -1002,7 +1023,7 @@ textarea {
   position: relative;
   display: flex;
   flex-direction: column;
-  background: #fffdf7;
+  background: var(--color-fiche);
   border: 1px solid rgba(31, 26, 20, 0.16);
   outline: 1px dashed rgba(43, 58, 103, 0.45);
   outline-offset: -7px;
@@ -1128,7 +1149,7 @@ textarea {
 }
 
 .btn-paper:hover {
-  background: #ffffff;
+  background: white;
 }
 
 .btn-outline-paper {

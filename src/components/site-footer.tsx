@@ -13,7 +13,7 @@ import { buildGeneralMessage, whatsappUrl } from "@/lib/whatsapp";
 
 export function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden border-t border-gold/15 bg-[#0c0806]">
+    <footer className="relative overflow-hidden border-t border-gold/15 bg-ink">
       <div className="pattern-diamonds absolute inset-0 opacity-35" />
 
       <div className="shell relative">
@@ -156,7 +156,7 @@ export function SiteFooter() {
         <p className="watermark whitespace-nowrap pb-2 text-center text-[clamp(3.5rem,12vw,11rem)]">
           WA FÀ-KÒ
         </p>
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0c0806] via-[#0c0806]/70 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink via-ink/70 to-transparent" />
       </div>
     </footer>
   );

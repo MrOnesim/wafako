@@ -192,7 +192,7 @@ export default function XweFaPage() {
                 sizes="100vw"
                 className="object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#0e0a07]/98 via-[#0e0a07]/85 to-[#0e0a07]/60" />
+              <div className="absolute inset-0 bg-gradient-to-r from-ink/98 via-ink/85 to-ink/60" />
               <div className="grain absolute inset-0" />
               <div className="relative grid gap-10 p-10 md:p-16 lg:grid-cols-[1.25fr_0.9fr] lg:items-center">
                 <div>

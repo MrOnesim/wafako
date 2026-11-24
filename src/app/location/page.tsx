@@ -73,7 +73,7 @@ export default function LocationPage() {
             <div className="hero-frame relative mx-auto mt-14 max-w-4xl overflow-hidden rounded-[2rem] border border-gold/25 shadow-[0_35px_90px_rgba(0,0,0,0.55)]">
               <VideoPlayer
                 sources={[{ src: "/Vidéo-de-présentation-des-location.mp4", type: "video/mp4" }]}
-                overlayClassName="absolute inset-0 bg-gradient-to-t from-[#0e0a07]/70 via-transparent to-transparent"
+                overlayClassName="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"
                 muted={false}
               />
             </div>
@@ -93,21 +93,21 @@ export default function LocationPage() {
         </div>
       </section>
 
-      <section className="section-light relative overflow-hidden border-t border-[#3a2416]/10 pb-28">
+      <section className="section-light relative overflow-hidden border-t border-cocoa/10 pb-28">
         <div className="pattern-diamonds-dark pattern-fade absolute inset-0 opacity-50" />
         <div className="shell">
           <Reveal className="panel-light flex flex-col items-start gap-6 p-8 lg:p-12 md:flex-row md:items-center md:justify-between relative overflow-hidden">
             <div className="max-w-3xl relative z-10">
               <span className="eyebrow eyebrow-dark">Une offre sur mesure</span>
-              <h2 className="font-display mt-5 text-[clamp(2rem,4vw,3rem)] leading-tight text-[#26160c]">
+              <h2 className="font-display mt-5 text-[clamp(2rem,4vw,3rem)] leading-tight text-heading">
                 Les tarifs et les disponibilités sont confirmés avec WA FÀ-KÒ.
               </h2>
-              <p className="mt-4 text-sm leading-7 text-[#3a2416]/70">
+              <p className="mt-4 text-sm leading-7 text-cocoa/70">
                 Chaque événement a ses quantités, sa durée et son lieu. Votre demande détaillée permet à l’équipe
                 de vous répondre avec un devis et des conditions adaptées.
               </p>
             </div>
-            <div className="flex h-18 w-18 shrink-0 items-center justify-center rounded-[2rem] border border-[#a3611f]/25 bg-[#a3611f]/8 text-[#a3611f] relative z-10">
+            <div className="flex h-18 w-18 shrink-0 items-center justify-center rounded-[2rem] border border-amber/25 bg-amber/8 text-amber relative z-10">
               <ShieldCheck size={30} />
             </div>
           </Reveal>
@@ -127,12 +127,12 @@ export default function LocationPage() {
         </div>
       </section>
 
-      <section className="section-light relative overflow-hidden border-t border-[#3a2416]/10 pb-28">
+      <section className="section-light relative overflow-hidden border-t border-cocoa/10 pb-28">
         <div className="pattern-diamonds-dark pattern-fade absolute inset-0 opacity-50" />
         <div className="shell relative">
           <SectionHeading
             eyebrow="Comment ça marche"
-            title={<>Une demande <span className="text-[#a3611f]">en trois étapes</span></>}
+            title={<>Une demande <span className="text-amber">en trois étapes</span></>}
             align="center"
           />
           <div className="mt-14 grid gap-8 md:grid-cols-3">
@@ -157,11 +157,11 @@ export default function LocationPage() {
               return (
                 <Reveal key={step.title} delay={index * 0.08} className="h-full">
                   <div className="card-light card-light-hover h-full p-8">
-                    <span className="grid h-14 w-14 place-items-center rounded-[2rem] border border-[#a3611f]/25 bg-[#a3611f]/8 text-[#a3611f]">
+                    <span className="grid h-14 w-14 place-items-center rounded-[2rem] border border-amber/25 bg-amber/8 text-amber">
                       <Icon size={24} />
                     </span>
-                    <h3 className="font-display mt-7 text-2xl font-semibold text-[#26160c]">{step.title}</h3>
-                    <p className="mt-4 text-sm leading-7 text-[#3a2416]/70">{step.text}</p>
+                    <h3 className="font-display mt-7 text-2xl font-semibold text-heading">{step.title}</h3>
+                    <p className="mt-4 text-sm leading-7 text-cocoa/70">{step.text}</p>
                   </div>
                 </Reveal>
               );
@@ -170,13 +170,13 @@ export default function LocationPage() {
         </div>
       </section>
 
-      <section className="section-light relative overflow-hidden border-t border-[#3a2416]/10 pb-28">
+      <section className="section-light relative overflow-hidden border-t border-cocoa/10 pb-28">
         <div className="pattern-diamonds-dark pattern-fade absolute inset-0 opacity-50" />
         <div className="shell relative">
           <Reveal className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
             <div>
               <span className="eyebrow eyebrow-dark">Un accompagnement complet ?</span>
-              <h2 className="display-title mt-5 text-[clamp(2.2rem,4.5vw,3.6rem)] text-[#26160c]">
+              <h2 className="display-title mt-5 text-[clamp(2.2rem,4.5vw,3.6rem)] text-heading">
                 Boissons, coffrets et prestations
               </h2>
               <p className="lede-dark mt-4 max-w-xl">Associez la location d’accessoires à une prestation événementielle WA FÀ-KÒ.</p>

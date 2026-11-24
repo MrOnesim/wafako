@@ -5,9 +5,9 @@
 | Projet | Site vitrine et catalogue en ligne de WA FÀ-KÒ |
 | Commanditaire | WA FÀ-KÒ, entreprise béninoise de boissons traditionnelles (Cotonou, Bénin) |
 | Objet | Définir les objectifs, contenus, fonctionnalités, contraintes et critères de recette du site |
-| Version | 2.2 — 24 novembre 2026 |
+| Version | 2.3 — 24 novembre 2026 |
 | Statut | Document de référence (site déjà déployé en production) |
-| Dernière révision | Accueil restauré au design d'origine ; ajout des clauses contractuelles et de la validation |
+| Dernière révision | Accueil restauré au design d'origine ; clauses contractuelles et validation ; palette assainie et contrastes corrigés |
 | Lieu de diffusion | https://wa-fa-ko-website.vercel.app |
 
 ---
@@ -350,15 +350,22 @@ Règle : l'or n'est jamais utilisé dans ces inserts papier ; il reste réservé
 
 Toute évolution future de l'accueil doit partir du design noir/or, sauf validation écrite contraire du commanditaire.
 
-### 7.5 Points de vigilance et assainissement de la palette
+### 7.5 Assainissement de la palette — actions réalisées
 
-Un audit du code source (`src/**/*.tsx`, `globals.css`) fait ressortir **38 valeurs hexadécimales distinctes**, alors que la charte officielle ne doit en comporter qu'une trentaine maximum. Les actions suivantes sont recommandées avant toute évolution graphique :
+Un audit du code source (`src/**/*.tsx`, `globals.css`) avait relevé **38 valeurs hexadécimales distinctes**. Les corrections suivantes ont été appliquées et validées par un build de production :
 
-1. **N'exposer que les tokens** : remplacer les valeurs codées en dur dans les composants (`#26160C`, `#3A2416`, `#A3611F`, `#2B3A67`, `#A24936`, `#1F1A14`, variantes de noir et d'or) par les variables `--color-*` définies dans `@theme`.
-2. **Limiter les variantes** : les sept nuances de noir et les six nuances d'or doivent être remplacées par `ink`/`night` et `gold`/`goldlight` avec opacité (`/60`, `/80`…), sauf besoin graphique justifié.
-3. **Corriger l'accent ambre clair** : `#A3611F` servant au texte doit passer à `#8A5620` (contraste AA atteint) ; la teinte d'origine reste autorisée pour les icônes et les titres de grande taille.
-4. **Vérifier `color-scheme`** : `globals.css` declare `color-scheme: dark` globalement alors que le site comporte des sections claires. À valider : le rendu des champs de formulaire, barres de défilement et menus natifs dans les sections lin/papier.
-5. **Interdire les nouvelles couleurs** : toute nouvelle teinte doit être ajoutée d'abord à la charte (section 7), puis déclarée comme token, jamais injectée directement dans un composant.
+| Action | Résultat |
+|---|---|
+| Déclaration des couleurs fonctionnelles comme tokens `@theme` | `--color-heading` `#26160C`, `--color-amber` `#A3611F`, `--color-amber-deep` `#8A5620`, `--color-paper`, `--color-paper-deep`, `--color-fiche`, `--color-vodun`, `--color-vodun-deep`, `--color-kumasi`, `--color-ink-soft` |
+| Remplacement des valeurs codées en dur dans les composants | Toutes les classes `text-[#…]`, `border-[#…]`, `bg-[#…]`, `from-[#…]` remplacées par les utilitaires des tokens (`text-heading`, `text-cocoa`, `text-vodun`, `bg-ink`, `from-ink`, etc.) |
+| Réduction des variantes de noir et d'or | Sept nuances de noir et six nuances d'or remplacées par `ink`/`night` et `gold`/`goldlight` avec opacité (`/70`, `/85`, `/98`…) |
+| Contraste de l'ambre sur fond clair | `#A3611F` réservé aux icônes et grands titres (`text-amber`) ; `#8A5620` (`text-amber-deep`, `--color-amber-deep`) appliqué aux textes courants, `.eyebrow-dark` et `.link-line-dark` |
+| `color-scheme` | `color-scheme: light` appliqué à `.section-light`, `.dossier`, `.dossier-deep`, `.card-light` et `.panel-light` ; `dark` conservé sur le reste du site |
+| Theme color navigateur | `metadata.viewport.themeColor` aligné sur `#0E0A07` (`ink`) |
+
+**État final :** les seules valeurs hexadécimales restantes sont les **22 déclarations de tokens** dans `@theme`, le `themeColor` de `layout.tsx` (contrainte technique Next.js) et le vert officiel `#25D366` du logo WhatsApp (marque déposée, usage exclusif). Aucune couleur n'est plus injectée directement dans un composant, hors logo WhatsApp.
+
+Règle pour toute évolution : ajouter d'abord la teinte à la charte (section 7), la déclarer comme token, puis l'utiliser via son utilitaire. Aucune valeur en dur dans un composant.
 
 ---
 
@@ -517,3 +524,4 @@ Pour le prestataire : nom, date et signature ...................................
 | 2.0 | 24 novembre 2026 | Intégration du design « Le Dossier » comme direction artistique de l'accueil |
 | 2.1 | 24 novembre 2026 | Correction après décision du commanditaire : accueil noir/or restauré, « Le Dossier » limité à `/boissons` et `/prestations`, ajout des responsabilités, garantie, maintenance, validation et signature |
 | 2.2 | 24 novembre 2026 | Audit couleur : palette complète (tokens, rôles, usages), contrastes WCAG mesurés, règle d'opacité, plan d'assainissement des 38 valeurs hexadécimales constatées |
+| 2.3 | 24 novembre 2026 | Application de l'assainissement : tokens fonctionnels, suppression des couleurs en dur, contraste ambre corrigé, `color-scheme` adapté aux sections claires, `themeColor` aligné |

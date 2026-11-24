@@ -85,7 +85,7 @@ export function VideoPlayer({
 
       {/* Loading spinner */}
       {isLoading && (
-        <div className="absolute inset-0 flex items-center justify-center bg-[#0e0a07]/60 backdrop-blur-sm">
+        <div className="absolute inset-0 flex items-center justify-center bg-ink/60 backdrop-blur-sm">
           <div className="h-12 w-12 animate-spin rounded-full border-2 border-gold/30 border-t-gold" />
         </div>
       )}
@@ -97,7 +97,7 @@ export function VideoPlayer({
           <button
             type="button"
             onClick={toggleMute}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/30 bg-[#0a0705]/80 backdrop-blur-md transition-colors hover:bg-gold/20"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/30 bg-ink/80 backdrop-blur-md transition-colors hover:bg-gold/20"
             aria-label={isMuted ? "Activer le son" : "Couper le son"}
           >
             {isMuted ? (
@@ -109,7 +109,7 @@ export function VideoPlayer({
           <button
             type="button"
             onClick={togglePlay}
-            className="flex items-center gap-2 rounded-full border border-gold/30 bg-[#0a0705]/80 px-4 py-2 backdrop-blur-md transition-colors hover:bg-gold/20"
+            className="flex items-center gap-2 rounded-full border border-gold/30 bg-ink/80 px-4 py-2 backdrop-blur-md transition-colors hover:bg-gold/20"
             aria-label={isPaused ? "Lire" : "Pause"}
           >
             {isPaused ? (

@@ -5,7 +5,7 @@ type MarqueeBandProps = {
 export function MarqueeBand({ items }: MarqueeBandProps) {
   const row = [...items, ...items];
   return (
-    <div className="marquee border-y border-gold/20 bg-gradient-to-r from-[#17100b] via-[#241610] to-[#17100b] py-4">
+    <div className="marquee border-y border-gold/20 bg-gradient-to-r from-ink via-night to-ink py-4">
       <div className="marquee-track">
         {[0, 1].map((half) => (
           <div key={half} className="flex items-center gap-11" aria-hidden={half === 1}>

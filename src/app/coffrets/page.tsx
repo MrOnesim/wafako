@@ -83,16 +83,16 @@ export default function CoffretsPage() {
       />
       <MarqueeBand items={["Coffret Découverte", "Coffret Héritage", "Coffret Célébration", "Livraison Cotonou", "Retrait sur rendez-vous"]} />
 
-      <section className="section-light relative overflow-hidden border-t border-[#3a2416]/10 pb-28">
+      <section className="section-light relative overflow-hidden border-t border-cocoa/10 pb-28">
         <div className="pattern-diamonds-dark pattern-fade absolute inset-0 opacity-50" />
         <div className="shell grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center relative">
           <Reveal>
             <div className="panel-light p-8 lg:p-12">
               <span className="eyebrow eyebrow-dark">Une composition, une intention</span>
-              <h2 className="font-display mt-6 text-[clamp(2.2rem,4.5vw,3.4rem)] leading-tight text-[#26160c]">
+              <h2 className="font-display mt-6 text-[clamp(2.2rem,4.5vw,3.4rem)] leading-tight text-heading">
                 Plus qu’un assortiment : une expérience à ouvrir ensemble.
               </h2>
-              <p className="mt-6 text-sm leading-8 text-[#3a2416]/70 max-w-md">
+              <p className="mt-6 text-sm leading-8 text-cocoa/70 max-w-md">
                 Les coffrets WA FÀ-KÒ associent les boissons emblématiques de la maison aux gestes et aux matières
                 qui les accompagnent. Calebasses, terre cuite, raffia et tissu ocre créent un moment de découverte
                 dès l’ouverture.
@@ -100,7 +100,7 @@ export default function CoffretsPage() {
             </div>
           </Reveal>
           <Reveal delay={0.1} className="relative">
-            <div className="image-frame relative aspect-[16/10] overflow-hidden rounded-[2rem] border border-[#3a2416]/10 shadow-[0_30px_80px_rgba(58,36,22,0.18)]">
+            <div className="image-frame relative aspect-[16/10] overflow-hidden rounded-[2rem] border border-cocoa/10 shadow-[0_30px_80px_rgba(58,36,22,0.18)]">
               <Image
                 src="/images/coffret-celebration.jpg"
                 alt="Composition du Coffret Célébration avec boissons et calebasses"
@@ -133,12 +133,12 @@ export default function CoffretsPage() {
         </div>
       </section>
 
-      <section className="section-light relative overflow-hidden border-t border-[#3a2416]/10 pb-28">
+      <section className="section-light relative overflow-hidden border-t border-cocoa/10 pb-28">
         <div className="pattern-diamonds-dark pattern-fade absolute inset-0 opacity-50" />
         <div className="shell relative">
           <SectionHeading
             eyebrow="Parcours de commande"
-            title={<>Simple, <span className="text-[#a3611f]">sans paiement en ligne</span></>}
+            title={<>Simple, <span className="text-amber">sans paiement en ligne</span></>}
             description="Votre message WhatsApp reprend automatiquement le nom du coffret, le prix affiché, la quantité, le mode de réception et vos informations."
             align="center"
           />
@@ -148,12 +148,12 @@ export default function CoffretsPage() {
               return (
                 <Reveal key={step.title} delay={index * 0.07} className="h-full">
                   <div className="card-light card-light-hover relative h-full p-7">
-                    <span className="absolute right-6 top-6 font-display text-3xl text-[#a3611f]/15">0{index + 1}</span>
-                    <span className="grid h-12 w-12 place-items-center rounded-[2rem] border border-[#a3611f]/25 bg-[#a3611f]/8 text-[#a3611f]">
+                    <span className="absolute right-6 top-6 font-display text-3xl text-amber/15">0{index + 1}</span>
+                    <span className="grid h-12 w-12 place-items-center rounded-[2rem] border border-amber/25 bg-amber/8 text-amber">
                       <Icon size={22} />
                     </span>
-                    <h3 className="font-display mt-8 text-xl font-semibold text-[#26160c]">{step.title}</h3>
-                    <p className="mt-4 text-sm leading-7 text-[#3a2416]/70">{step.text}</p>
+                    <h3 className="font-display mt-8 text-xl font-semibold text-heading">{step.title}</h3>
+                    <p className="mt-4 text-sm leading-7 text-cocoa/70">{step.text}</p>
                   </div>
                 </Reveal>
               );

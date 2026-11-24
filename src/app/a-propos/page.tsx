@@ -82,8 +82,8 @@ export default function AProposPage() {
         <div className="shell grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-start relative">
           <Reveal>
             <span className="eyebrow eyebrow-dark">À propos</span>
-            <h2 className="display-title mt-6 text-[clamp(2.6rem,5.5vw,4.6rem)] text-[#26160c] text-balance leading-[1.05]">
-              Une marque née du goût de <span className="text-[#a3611f]">transmettre</span>
+            <h2 className="display-title mt-6 text-[clamp(2.6rem,5.5vw,4.6rem)] text-heading text-balance leading-[1.05]">
+              Une marque née du goût de <span className="text-amber">transmettre</span>
             </h2>
             <div className="lede-dark mt-8 max-w-xl space-y-6">
               <p>
@@ -125,9 +125,9 @@ export default function AProposPage() {
               const Icon = item.icon;
               return (
                 <div key={item.title} className="card-light card-light-hover p-7">
-                  <Icon size={24} className="text-[#a3611f] mb-3" />
-                  <h3 className="font-display mt-1 text-xl font-semibold text-[#26160c]">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-[#3a2416]/70">{item.text}</p>
+                  <Icon size={24} className="text-amber mb-3" />
+                  <h3 className="font-display mt-1 text-xl font-semibold text-heading">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-cocoa/70">{item.text}</p>
                 </div>
               );
             })}
@@ -135,28 +135,28 @@ export default function AProposPage() {
         </div>
 
         <Reveal delay={0.15}>
-          <div className="mt-8 grid gap-4 border-t border-[#3a2416]/10 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 border-t border-cocoa/10 pt-8 sm:grid-cols-2 lg:grid-cols-4">
             {[
               "Boissons traditionnelles",
               "Coffrets composés",
               "Prestations événementielles",
               "Location d’accessoires",
             ].map((activity) => (
-              <div key={activity} className="flex items-center gap-3 rounded-[2rem] border border-[#3a2416]/10 bg-white p-4">
-                <CheckCircle2 size={19} className="shrink-0 text-[#a3611f]" />
-                <span className="text-sm font-bold text-[#3a2416]/80">{activity}</span>
+              <div key={activity} className="flex items-center gap-3 rounded-[2rem] border border-cocoa/10 bg-white p-4">
+                <CheckCircle2 size={19} className="shrink-0 text-amber" />
+                <span className="text-sm font-bold text-cocoa/80">{activity}</span>
               </div>
             ))}
           </div>
         </Reveal>
       </section>
 
-      <section id="prestations" className="section-light scroll-mt-24 border-y border-[#3a2416]/10 pb-28">
+      <section id="prestations" className="section-light scroll-mt-24 border-y border-cocoa/10 pb-28">
         <div className="pattern-diamonds-dark pattern-fade absolute inset-0 opacity-50" />
         <div className="shell relative">
           <SectionHeading
             eyebrow="Nos prestations"
-            title={<>Vos événements, <span className="text-[#a3611f]">notre savoir-faire</span></>}
+            title={<>Vos événements, <span className="text-amber">notre savoir-faire</span></>}
             description="WA FÀ-KÒ accompagne les moments de vie avec des boissons, des accessoires et une présentation adaptée à chaque manifestation."
           />
           <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
@@ -165,12 +165,12 @@ export default function AProposPage() {
               return (
                 <Reveal key={service.title} delay={index * 0.06} className="h-full">
                   <div className="card-light card-light-hover flex h-full gap-5 p-7">
-                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[2rem] border border-[#a3611f]/25 bg-[#a3611f]/8 text-[#a3611f]">
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[2rem] border border-amber/25 bg-amber/8 text-amber">
                       <Icon size={22} />
                     </span>
                     <div>
-                      <h3 className="font-display text-xl font-semibold text-[#26160c]">{service.title}</h3>
-                      <p className="mt-3 text-sm leading-7 text-[#3a2416]/70">{service.description}</p>
+                      <h3 className="font-display text-xl font-semibold text-heading">{service.title}</h3>
+                      <p className="mt-3 text-sm leading-7 text-cocoa/70">{service.description}</p>
                     </div>
                   </div>
                 </Reveal>

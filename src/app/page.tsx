@@ -178,7 +178,7 @@ export default function HomePage() {
 
       <MarqueeBand items={marqueeItems} />
 
-      <section className="relative overflow-hidden border-b border-cream/10 bg-[#120d09]">
+      <section className="relative overflow-hidden border-b border-cream/10 bg-ink">
         <div className="shell relative py-8 lg:py-10">
           <div className="feature-strip">
             <div className="feature-card">
@@ -211,9 +211,9 @@ export default function HomePage() {
         <div className="shell">
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <Reveal className="max-w-2xl">
-              <h2 className="display-title mt-6 text-[clamp(2.4rem,5.5vw,4.4rem)] text-[#26160c] text-balance">
+              <h2 className="display-title mt-6 text-[clamp(2.4rem,5.5vw,4.4rem)] text-heading text-balance">
                 Trois expressions de la{" "}
-                <span className="display-italic text-[#a3611f]">tradition</span>
+                <span className="display-italic text-amber">tradition</span>
               </h2>
               <p className="lede-dark mt-5 max-w-2xl">
                 Atan tchéké, Tchakpalo vivi et Tchoukoutou boss : une invitation à découvrir des saveurs
@@ -235,12 +235,12 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════ 02 · NOTRE MAISON ═══════════ */}
-      <section className="section-light relative overflow-hidden border-t border-[#3a2416]/10">
+      <section className="section-light relative overflow-hidden border-t border-cocoa/10">
         <div className="pattern-diamonds-dark pattern-fade absolute inset-0 opacity-50" />
         <div className="shell relative grid items-center gap-16 py-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:py-32">
           <Reveal className="order-2 lg:order-1">
             <div className="relative">
-              <div className="image-frame overflow-hidden rounded-[2.25rem] border border-[#3a2416]/10 shadow-[0_35px_90px_rgba(58,36,22,0.18)]">
+              <div className="image-frame overflow-hidden rounded-[2.25rem] border border-cocoa/10 shadow-[0_35px_90px_rgba(58,36,22,0.18)]">
                 <Image
                   src="/images/accessoires-calebasses.jpg"
                   alt="Calebasses artisanales de la maison WA FÀ-KÒ"
@@ -250,9 +250,9 @@ export default function HomePage() {
                   className="aspect-[5/6] w-full object-cover object-center"
                 />
               </div>
-              <div className="absolute -bottom-8 -right-4 max-w-[16rem] rounded-[1.75rem] border border-[#3a2416]/10 bg-white p-6 shadow-[0_25px_60px_rgba(58,36,22,0.18)] sm:-right-8">
-                <span className="font-display block text-5xl leading-none text-[#a3611f]/30">“</span>
-                <p className="font-display -mt-4 text-lg italic leading-snug text-[#26160c]">
+              <div className="absolute -bottom-8 -right-4 max-w-[16rem] rounded-[1.75rem] border border-cocoa/10 bg-white p-6 shadow-[0_25px_60px_rgba(58,36,22,0.18)] sm:-right-8">
+                <span className="font-display block text-5xl leading-none text-amber/30">“</span>
+                <p className="font-display -mt-4 text-lg italic leading-snug text-heading">
                   La tradition n’est pas un décor. C’est un geste que l’on partage.
                 </p>
               </div>
@@ -260,9 +260,9 @@ export default function HomePage() {
           </Reveal>
 
           <Reveal className="order-1 lg:order-2">
-            <h2 className="display-title mt-6 text-[clamp(2.6rem,5.5vw,4.6rem)] text-[#26160c] text-balance">
+            <h2 className="display-title mt-6 text-[clamp(2.6rem,5.5vw,4.6rem)] text-heading text-balance">
               Un patrimoine vivant,{" "}
-              <span className="display-italic text-[#a3611f]">à transmettre</span>
+              <span className="display-italic text-amber">à transmettre</span>
             </h2>
             <div className="lede-dark mt-8 max-w-xl space-y-6">
               <p>
@@ -284,16 +284,16 @@ export default function HomePage() {
               </Link>
             </div>
             <div className="mt-12 grid grid-cols-2 gap-4">
-              <div className="rounded-[1.5rem] border border-[#3a2416]/10 bg-white p-6">
-                <BookOpen size={22} className="text-[#a3611f]" />
-                <p className="mt-4 text-sm font-bold text-[#26160c]">Mission</p>
+              <div className="rounded-[1.5rem] border border-cocoa/10 bg-white p-6">
+                <BookOpen size={22} className="text-amber" />
+                <p className="mt-4 text-sm font-bold text-heading">Mission</p>
                 <p className="mt-2 text-xs leading-6 muted-dark">
                   Valoriser les boissons traditionnelles béninoises.
                 </p>
               </div>
-              <div className="rounded-[1.5rem] border border-[#3a2416]/10 bg-white p-6">
-                <MapPin size={22} className="text-[#a3611f]" />
-                <p className="mt-4 text-sm font-bold text-[#26160c]">Ancrage</p>
+              <div className="rounded-[1.5rem] border border-cocoa/10 bg-white p-6">
+                <MapPin size={22} className="text-amber" />
+                <p className="mt-4 text-sm font-bold text-heading">Ancrage</p>
                 <p className="mt-2 text-xs leading-6 muted-dark">
                   Cotonou, Bénin, au cœur de la convivialité.
                 </p>
@@ -386,7 +386,7 @@ export default function HomePage() {
             <div className="hero-frame relative mx-auto mt-14 max-w-4xl overflow-hidden rounded-[2rem] border border-gold/25 shadow-[0_35px_90px_rgba(0,0,0,0.55)]">
               <VideoPlayer
                 sources={videoSources as Array<{ src: string; type: string }>}
-                overlayClassName="absolute inset-0 bg-gradient-to-t from-[#0e0a07]/70 via-transparent to-transparent"
+                overlayClassName="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"
                 muted={false}
               />
             </div>
@@ -430,7 +430,7 @@ export default function HomePage() {
                     sizes="(max-width: 768px) 50vw, 25vw"
                     className="object-cover object-center"
                   />
-                  <figcaption className="absolute inset-0 z-20 flex flex-col justify-end p-6 bg-gradient-to-t from-[#0e0a07]/90 via-[#0e0a07]/30 to-transparent">
+                  <figcaption className="absolute inset-0 z-20 flex flex-col justify-end p-6 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent">
                     <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.2em] text-gold">
                       {moment.label}
                     </p>
@@ -512,7 +512,7 @@ export default function HomePage() {
                 sizes="100vw"
                 className="object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#0e0a07]/98 via-[#0e0a07]/85 to-[#0e0a07]/60" />
+              <div className="absolute inset-0 bg-gradient-to-r from-ink/98 via-ink/85 to-ink/60" />
               <div className="grain absolute inset-0" />
               <div className="relative grid gap-12 p-10 md:p-16 lg:grid-cols-[1.25fr_0.9fr] lg:items-center">
                 <div>
