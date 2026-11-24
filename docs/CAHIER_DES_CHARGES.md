@@ -5,8 +5,9 @@
 | Projet | Site vitrine et catalogue en ligne de WA FÀ-KÒ |
 | Commanditaire | WA FÀ-KÒ, entreprise béninoise de boissons traditionnelles (Cotonou, Bénin) |
 | Objet | Définir les objectifs, contenus, fonctionnalités, contraintes et critères de recette du site |
-| Version | 2.0 — 24 novembre 2026 |
+| Version | 2.1 — 24 novembre 2026 |
 | Statut | Document de référence (site déjà déployé en production) |
+| Dernière révision | Accueil restauré au design d'origine ; ajout des clauses contractuelles et de la validation |
 | Lieu de diffusion | https://wa-fa-ko-website.vercel.app |
 
 ---
@@ -39,7 +40,7 @@ Le présent cahier des charges a pour but de servir de **référentiel complet**
 | Présenter l'offre de manière claire et premium | 20 pages publiées, catalogue et tarifs consultables sans demande préalable |
 | Générer des prises de contact qualifiées | Boutons WhatsApp sur chaque page, messages pré-remplis selon le produit/formule, formulaire de contact |
 | Servir de support commercial pour les prestations | 3 formules buffet détaillées (contenu, tarif, conditions) avec réservation WhatsApp directe |
-| Refléter l'identité culturelle de la marque | Direction artistique « Le Dossier » : papier crème, indigo vodun, terre de Kumasi, fiches d'archive |
+| Refléter l'identité culturelle de la marque | Accueil noir/or premium conservé ; inserts éditoriaux « Le Dossier » limités aux pages Tarifs et Prestations |
 | Être accessible et rapide sur mobile | Responsive 320 px → 1920 px, accessibilité Lighthouse ≥ 95, vidéos compressées à prévoir |
 
 ### 2.3 Cibles
@@ -78,7 +79,7 @@ Panier persistant (localStorage), comptes clients et administrateurs (NextAuth),
 ## 4. Arborescence du site (20 URLs indexables)
 
 ```
-/                            Accueil — design « Le Dossier »
+/                            Accueil — design noir/or d'origine (restauré)
 /boissons                    Catalogue + tarifs détail et grossistes
 /boissons/atan-tcheke        Fiche Atan tchéké
 /boissons/tchakpalo-vivi     Fiche Tchakpalo vivi
@@ -245,40 +246,63 @@ Panier localStorage (sans bouton dans la navbar), commande guidée, comptes clie
 
 ---
 
-## 7. Direction artistique — concept « Le Dossier »
+## 7. Direction artistique
 
-### 7.1 Principle
+### 7.1 Principe général — accueil noir/or (version retenue)
 
-Un magazine patrimonial imprimé : papier crème, encres indigo et terre, fiches d'inventaire numérotées, tampons, notes de marge. Alternance de sections claires (papier) et d'inserts sombres (indigo, cocoa) pour éviter la monotonie et tout effet « IA générique ».
-
-### 7.2 Charte visuelle
+L'accueil conserve l'identité premium historique de WA FÀ-KÒ : fond encre, accents or et crème, typographie Fraunces, motifs géométriques discrets. C'est le choix **validé par le commanditaire** après l'essai d'une refonte « papier crème » qui n'a pas été retenue (voir 7.4).
 
 | Élément | Spécification |
 |---|---|
-| Fond papier | `#F5EFE2` (dossier) · `#ECE3D2` (dossier-deep) |
+| Encre / fond principal | `#0E0A07` (`ink`) · `#1A120C` (`night`) · `#3A2416` (`cocoa`) |
+| Or / or clair | `#DFA04B` (`gold`) · `#F4C883` (`goldlight`) |
+| Crème / lin (sections claires) | `#F3DCB8` (`cream`) · `#F8F1E5` (`linen`) |
+| Argile / olive (accent clair) | `#B8603A` (`clay`) · `#5D6B3D` (`olive`) |
+| Typographie display | Fraunces (400–800, normal + italique), variable `--font-display` |
+| Typographie corps | Manrope (400–800), variable `--font-sans` |
+| Icônes | Lucide React + SVG officiels des marques ; aucun emoji |
+| Vidéos | Lecture au clic uniquement, jamais d'autoplay, cadrage sans coupe de tête |
+| Décoration | Sobriété : pas de gold shimmer, pas de débordement graphique |
+
+### 7.2 Rythme des sections (accueil)
+
+1. Hero plein écran — diaporama d'images (`hero-image.jpg`) + titre et appels à l'action
+2. Bandeau défilant — noms des boissons et des services
+3. **01 · Boissons** — trois cartes produits (section claire lin)
+4. **02 · Notre maison** — histoire, mission et valeurs (section claire)
+5. Insert **XWÉ FÀ** — collection de quatre coffrets (dégradé encre/cacao)
+6. **03 · Coffrets** — trois coffrets classiques (encre)
+7. Vidéo de présentation — lecteur contrôlé (nuit)
+8. Galerie — visuels de l'univers WA FÀ-KÒ (encre)
+9. Prestations — services événementiels (nuit)
+10. Témoignages — insert sombre
+11. CTA final / contact — visuel coffret et coordonnées (encre)
+
+### 7.3 Inserts « Le Dossier » — pages secondaires uniquement
+
+Une direction éditoriale distincte, inspirée d'un magazine patrimonial imprimé, est conservée **exclusivement** sur :
+
+- **`/boissons`** — section « Tarifs officiels » (tableaux détail et grossiste) ;
+- **`/prestations`** — section « Formules buffet » (trois fiches + panneau « NB — À savoir »).
+
+| Élément | Spécification |
+|---|---|
+| Fond papier | `#F5EFE2` (`dossier`) · `#ECE3D2` (`dossier-deep`) |
 | Encre principale | `#1F1A14` |
 | Indigo vodun | `#2B3A67` (titres italiques, étiquettes, boutons) |
 | Terre de Kumasi | `#A24936` (tampons, accents, notes) |
-| Sections sombres | `#120D09` / `#0E0A07`, or réservé aux blocs sombres |
-| Typographie display | Fraunces (400–800, normal + italique), variable `--font-display` |
-| Typographie corps | Manrope (400–800), variable `--font-body` |
 | Mono | Police monospace système pour numéros de lot, `Fig. 01`, `§ 01`, notes de marge |
-| Composants signature | `chapter-number` (chiffres géants en contour), `archive-card` (bordure cousue pointillée), `duotone` (photo indigo → couleur au survol), `stamp` (tampon incliné), `tag` (étiquette indigo), `margin-note`, `dossier-rule` |
-| Décoration | Volontairement sobre : pas de gold shimmer, pas d'emoji, pas de débordement graphique |
+| Composants | `chapter-number` (chiffres en contour), `archive-card` (bordure cousue), `duotone`, `stamp`, `tag`, `margin-note`, `dossier-rule` |
 
-### 7.3 Rythme des sections (accueil)
+### 7.4 Historique de la décision design
 
-1. Hero papier — titre monumental + planche d'archives en duotone
-2. Bandeau défilant (marquee) — noms des produits et services
-3. Chapitre 01 — Le catalogue (3 fiches boissons)
-4. Chapitre 02 — Notre maison (photo calebasses)
-5. Insert indigo — XWÉ FÀ
-6. Chapitre 03 — Coffrets à offrir
-7. Chapitre 04 — Vidéo de présentation
-8. Chapitre 05 — Galerie
-9. Chapitre 06 — Prestations
-10. Insert sombre — Témoignages
-11. Insert sombre — CTA final / contact
+| Date | Fait | Décision |
+|---|---|---|
+| Novembre 2026 | Design « Le Dossier » appliqué à l'accueil (commit `3a26a99`) | Essai non retenu |
+| 24 novembre 2026 | Accueil restauré à son design noir/or d'origine (commit `ccf2f46`) | **Version retenue** |
+| 24 novembre 2026 | « Le Dossier » conservé sur les seules pages Tarifs et Prestations | **Version retenue** |
+
+Toute évolution future de l'accueil doit partir du design noir/or, sauf validation écrite contraire du commanditaire.
 
 ---
 
@@ -328,7 +352,7 @@ Le site est considéré conforme lorsque :
 | Phase | Livrable |
 |---|---|
 | 1. Cadrage | Validation de ce cahier, de l'orthographe du nom, de l'adresse et des visuels |
-| 2. Design | Direction artistique « Le Dossier », maquettes desktop/mobile, composants |
+| 2. Design | Accueil noir/or validé (design historique) + inserts « Le Dossier » sur Tarifs/Prestations, maquettes desktop/mobile, composants |
 | 3. Intégration | Pages vitrine, catalogue, tarifs, XWÉ FÀ, prestations, galerie, location |
 | 4. Contenus | Textes définitifs, photos, vidéos, traduction des sous-titres si besoin |
 | 5. SEO & technique | Métadonnées, JSON-LD, sitemap, GSC, sécurité, performance |
@@ -355,6 +379,69 @@ Le site est considéré conforme lorsque :
 
 ---
 
+## 12. Responsabilités, garantie et maintenance
+
+### 12.1 Responsabilités par livrable
+
+| Livrable | Prestataire | Commanditaire |
+|---|---|---|
+| Cadrage et contenus | Conseiller, structurer, rédiger les textes manquants | Fournir les textes officiels, les photos, valider l'orthographe du nom et l'adresse |
+| Design | Produire les maquettes et composants | Valider l'accueil noir/or et les inserts papier avant intégration |
+| Intégration des 20 pages | Développer, tester sur mobile et desktop | Relire les contenus et signaler les écarts |
+| Hébergement et domaine | Configurer Vercel, le cron et les variables d'environnement | Fournir l'accès au projet Vercel, le nom de domaine et les accès DNS |
+| Services tiers (Stripe, SMTP, Twilio, WhatsApp) | Intégrer les clés | Fournir les clés définitives et valider les comptes marchands |
+| Référencement | Métadonnées, JSON-LD, sitemap, robots.txt, GSC | Valider la propriété GSC et soumettre le sitemap |
+| Recette et mise en ligne | Fournir la checklist, corriger les anomalies, déployer | Exécuter la recette, signer la validation, demander l'indexation |
+
+### 12.2 Garantie
+
+- **Durée : 30 jours** à compter de la mise en ligne, sauf accord écrit contraire.
+- Sont couverts : pannes bloquantes, liens morts, régressions suite à une modification du prestataire, erreurs d'affichage sur mobile, erreurs de build ou de déploiement.
+- Sont exclus : modification de contenu demandée par le commanditaire, changement de design, ajout de fonctionnalité, incident chez un fournisseur tiers (Vercel, Neon, Google, WhatsApp), absence de clés ou d'accès.
+- Les corrections couvertes sont réalisées **sans coût supplémentaire** dans un délai de 5 jours ouvrés suivant la notification écrite.
+
+### 12.3 Maintenance
+
+- **Maintenance corrective** : suivi des erreurs, mises à jour de sécurité de Next.js et des dépendances, surveillance des déploiements et du cron de rappel.
+- **Maintenance évolutive** : toute nouvelle page, nouveau produit, nouvelle formule ou refonte graphique fait l'objet d'un devis séparé.
+- **Hébergement / données** : Vercel (production) et base PostgreSQL Neon ; le commanditaire conserve la propriété des comptes et doit maintenir les accès actifs.
+- **Sauvegardes** : à confirmer selon l'offre Neon retenue ; une exportation manuelle de la base est recommandée avant toute migration.
+- **Indicateurs de suivi** : disponibilité du site, temps de réponse, erreurs JavaScript, indexation Google (Search Console).
+
+### 12.4 Propriété et confidentialité
+
+Le code source, la charte graphique et les contenus livrés appartiennent au commanditaire après paiement intégral. Les clés d'accès, mots de passe et secrets ne doivent jamais être versionnés dans Git ; ils sont stockés dans les variables d'environnement de Vercel et dans un gestionnaire de secrets du commanditaire.
+
+---
+
+## 13. Validation et signature
+
+### 13.1 Validation par livrable
+
+| Livrable | Date de remise | Date de validation | Nom / fonction | Signature | Commentaires |
+|---|---|---|---|---|---|
+| Cahier des charges v2.1 | | | | | |
+| Accueil noir/or restauré | | | | | |
+| Pages catalogue, tarifs, XWÉ FÀ | | | | | |
+| Formules buffet et location | | | | | |
+| SEO, sitemap, Search Console | | | | | |
+| Recette finale et mise en ligne | | | | | |
+
+### 13.2 Acceptance finale
+
+Je soussigné(e), représentant(e) de WA FÀ-KÒ, confirme que le site vitrine livré correspond au présent cahier des charges, aux contenus validés et aux critères de recette de la section 9.
+
+| | |
+|---|---|
+| Nom et prénom | .................................................................................... |
+| Fonction | .................................................................................... |
+| Date | .................................................................................... |
+| Signature | .................................................................................... |
+
+Pour le prestataire : nom, date et signature ....................................................................................
+
+---
+
 ## Annexe A — Mots-clés cibles (SEO)
 
 `WA FÀ-KÒ`, `wafako`, `boissons traditionnelles Bénin`, `boissons traditionnelles Cotonou`, `Atan tchéké`, `Tchakpalo vivi`, `Tchoukoutou boss`, `coffrets cadeaux Cotonou`, `location calebasses Cotonou`, `prestations événementielles Bénin`, `location accessoires traditionnels Cotonou`, `boisson traditionnelle béninoise`, `coffret cadeau Bénin`, `dégustation traditionnelle Cotonou`, `patrimoine culturel béninois`.
@@ -363,5 +450,13 @@ Le site est considéré conforme lorsque :
 
 - Textes et descriptions transmis par le commanditaire (collection XWÉ FÀ, tarifs boissons, formules buffet et conditions NB).
 - Catalogue de données de l'application : `src/data/catalog.ts`, `src/data/gallery.ts`.
-- Direction artistique : `src/app/globals.css` (bloc « LE DOSSIER »), `src/app/page.tsx`.
+- Direction artistique : `src/app/globals.css` (palette noir/or + bloc « LE DOSSIER »), `src/app/page.tsx` (accueil noir/or restauré), `src/app/boissons/page.tsx` et `src/app/prestations/page.tsx` (inserts « Le Dossier »).
 - Configuration de production : `next.config.ts`, `vercel.json`, `src/app/sitemap.ts`, `middleware.ts`, `src/app/layout.tsx`.
+
+## Annexe C — Historique des versions
+
+| Version | Date | Modifications |
+|---|---|---|
+| 1.0 | Novembre 2026 | Première rédaction : cadrage, contenus, arborescence, fonctionnalités |
+| 2.0 | 24 novembre 2026 | Intégration du design « Le Dossier » comme direction artistique de l'accueil |
+| 2.1 | 24 novembre 2026 | Correction après décision du commanditaire : accueil noir/or restauré, « Le Dossier » limité à `/boissons` et `/prestations`, ajout des responsabilités, garantie, maintenance, validation et signature |
