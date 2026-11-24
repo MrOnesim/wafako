@@ -1,0 +1,367 @@
+# Cahier des charges — Site vitrine WA FÀ-KÒ
+
+| Champ | Valeur |
+|---|---|
+| Projet | Site vitrine et catalogue en ligne de WA FÀ-KÒ |
+| Commanditaire | WA FÀ-KÒ, entreprise béninoise de boissons traditionnelles (Cotonou, Bénin) |
+| Objet | Définir les objectifs, contenus, fonctionnalités, contraintes et critères de recette du site |
+| Version | 2.0 — 24 novembre 2026 |
+| Statut | Document de référence (site déjà déployé en production) |
+| Lieu de diffusion | https://wa-fa-ko-website.vercel.app |
+
+---
+
+## 1. Préambule
+
+WA FÀ-KÒ (« La référence en boissons traditionnelles ») valorise le patrimoine culinaire béninois à travers la production et la commercialisation de boissons traditionnelles (Atan Tchéké, Tchakpalo Vîvî, Tchoukoutou BOSS), la composition de coffrets cadeaux sous la collection **XWÉ FÀ**, des prestations de buffets traditionnels et la location d'accessoires (calebasses, terre cuite, éléments de présentation).
+
+L'entreprise est implantée à **Cotonou, Bénin**. Ses canaux de contact sont le téléphone (`+229 01 44 68 97 23`), l'e-mail (`wafako2025@gmail.com`), WhatsApp Business et ses profils Instagram, Facebook et TikTok.
+
+Le présent cahier des charges a pour but de servir de **référentiel complet** : il consigne l'identité, les contenus réels (textes, tarifs, formules), les choix de design, les exigences techniques et les critères de validation du site vitrine.
+
+> **Point à valider par le commanditaire** : les textes fournis par l'entreprise écrivent parfois le nom « WA FÀ-KÔ » (avec Ô), alors que le site utilise « WA FÀ-KÒ » (avec Ò). Une seule orthographe doit être retenue et appliquée partout (site, réseaux sociaux, Google Business Profile, documents commerciaux).
+
+---
+
+## 2. Contexte et objectifs
+
+### 2.1 Contexte
+
+- L'entreprise disposait initialement d'une présence en ligne très limitée et d'aucune présence organique notable sur Google (recherche « WA FÀ-KÒ » : aucun résultat propre au site).
+- Les ventes et demandes de devis se font principalement par **WhatsApp** et par téléphone.
+- L'entreprise possède un catalogue, des tarifs détaillés, des formules événementielles structurées et une identité culturelle forte : le site doit la retranscrire sans donner un aspect « générique » ou « IA ».
+
+### 2.2 Objectifs
+
+| Objectif | Indicateur de réussite |
+|---|---|
+| Être trouvé sur Google sur le nom de marque et les requêtes métier | Présence dans les résultats pour « wafako », « boissons traditionnelles Cotonou », « coffret cadeau Bénin », etc. ; score SEO Lighthouse 100 |
+| Présenter l'offre de manière claire et premium | 20 pages publiées, catalogue et tarifs consultables sans demande préalable |
+| Générer des prises de contact qualifiées | Boutons WhatsApp sur chaque page, messages pré-remplis selon le produit/formule, formulaire de contact |
+| Servir de support commercial pour les prestations | 3 formules buffet détaillées (contenu, tarif, conditions) avec réservation WhatsApp directe |
+| Refléter l'identité culturelle de la marque | Direction artistique « Le Dossier » : papier crème, indigo vodun, terre de Kumasi, fiches d'archive |
+| Être accessible et rapide sur mobile | Responsive 320 px → 1920 px, accessibilité Lighthouse ≥ 95, vidéos compressées à prévoir |
+
+### 2.3 Cibles
+
+1. **Particuliers Cotonou / Bénin** — achat de boissons, coffrets cadeaux, événements familiaux (baptêmes, communions, anniversaires).
+2. **Professionnels** — bars, restaurants, revendeurs (tarifs grossistes), agences événementielles, entreprises (réceptions, cadeaux d'affaires).
+3. **Diaspora et visiteurs** — découverte du patrimoine béninois, coffrets à offrir, souvenirs culturels.
+4. **Curieux / presse / partenaires** — information sur l'entreprise, son histoire, sa mission, ses réseaux sociaux.
+
+---
+
+## 3. Périmètre du projet
+
+### 3.1 Périmètre principal — site vitrine
+
+- Site public responsive, en **français**, sans espace client obligatoire pour consulter les contenus.
+- Présentation de l'entreprise, des 3 boissons, des 3 coffrets classiques, des 4 coffrets XWÉ FÀ, des 3 formules buffet, de la location d'accessoires, de la galerie et des témoignages.
+- Tarifs affichés publiquement (détail, grossistes, formules buffet).
+- Prise de contact : WhatsApp ( lien direct avec message pré-rempli ), téléphone, e-mail, formulaire.
+- Référencement naturel : métadonnées, données structurées, sitemap, robots.txt, Search Console.
+- Hébergement, sécurité, maintenance corrective.
+
+### 3.2 Modules annexes déjà livrés (hors cœur vitrine)
+
+Panier persistant (localStorage), comptes clients et administrateurs (NextAuth), tableau de bord admin, export CSV des commandes, génération de factures PDF, rappels automatiques par cron, intégrations Stripe / SMTP / Twilio / WhatsApp Business (clés en attente pour la plupart). Ces modules restent accessibles mais ne doivent pas nuire à la simplicité perçue du site vitrine (notamment : **aucun bouton panier dans la barre de navigation**).
+
+### 3.3 Hors périmètre / à réserver
+
+- Paiement en ligne réellement actif (nécessite les clés Stripe définitives et la validation des produits).
+- CRM, facturation récurrente, espace revendeur dédié.
+- Application mobile, multilingue, moteur de recherche interne avancé.
+- Achat d'images ou de photos Google Maps (interdit par les conditions d'utilisation) : les visuels doivent être fournis par l'entreprise.
+
+---
+
+## 4. Arborescence du site (20 URLs indexables)
+
+```
+/                            Accueil — design « Le Dossier »
+/boissons                    Catalogue + tarifs détail et grossistes
+/boissons/atan-tcheke        Fiche Atan tchéké
+/boissons/tchakpalo-vivi     Fiche Tchakpalo vivi
+/boissons/tchoukoutou-boss   Fiche Tchoukoutou boss
+/coffrets                    Coffrets classiques (3)
+/coffrets/coffret-decouverte
+/coffrets/coffret-heritage
+/coffrets/coffret-celebration
+/xwe-fa                      Collection XWÉ FÀ (manifeste + 4 coffrets)
+/xwe-fa/coffret-solo
+/xwe-fa/coffret-couple       (nouveauté)
+/xwe-fa/coffret-groupe
+/xwe-fa/coffret-groupe-prestige
+/prestations                 Prestations + 3 formules buffet
+/location                    Location d'accessoires
+/galerie                     Galerie filtrable
+/a-propos                    Histoire, mission, plan Google Maps, contact
+/mentions-legales
+/confidentialite
+```
+
+Pages fonctionnelles complémentaires (non indexées prioritaires) : `/commande`, `/panier`, `/connexion`, `/inscription`, `/compte`, `/paiement/succes`, routes API (auth, commandes, cron, newsletter).
+
+---
+
+## 5. Contenus éditoriaux
+
+### 5.1 Identité de marque
+
+| Élément | Contenu |
+|---|---|
+| Nom | WA FÀ-KÒ (à confirmer, voir préambule) |
+| Signature | « La référence en boissons traditionnelles. » |
+| Tagline | « L'authenticité de nos traditions, le plaisir de les partager. » |
+| Baseline | « La tradition dans chaque dégustation. » |
+| Ville | Cotonou, Bénin |
+| Téléphone | +229 01 44 68 97 23 |
+| E-mail | wafako2025@gmail.com |
+| WhatsApp | +229 01 44 68 97 23 |
+| Réseaux sociaux | Instagram `@wafako5` · Facebook `profile.php?id=61585776540354` · TikTok `@wafako1` |
+| Plan | Lien Google Maps de l'établissement (intégré sur `/a-propos`) |
+| Adresse postale | **À compléter** (quartier, rue, repère) par le commanditaire |
+
+### 5.2 Boissons et tarifs
+
+Trois boissons, avec photographie dédiée, fiche détaillée, profil gustatif, conseils de service et informations à confirmer avant commande (ingrédients, caractère alcoolisé, conservation).
+
+| Produit | Visuel | Profil |
+|---|---|---|
+| Atan Tchéké | `/images/Atan.jpeg` | Douceur, céréalier |
+| Tchakpalo Vîvî | `/images/Tchakpalo.jpeg` | Fraîcheur, vif |
+| Tchoukoutou BOSS | `/images/Tchoukoutou.jpeg` | Caractère, profond |
+
+**Tarifs détail (identiques pour les trois boissons)** :
+
+| Format | Prix |
+|---|---|
+| 1 litre | 2 000 F |
+| 3 litres | 5 000 F |
+| 5 litres avec bidon recyclé | 7 500 F |
+| 5 litres avec bidon neuf | 8 500 F |
+
+**Tarifs grossistes** :
+
+| Volume | Prix | Précision |
+|---|---|---|
+| À partir de 15 litres | 1 000 F le litre | Sans bidon |
+| 25 litres de boisson | 18 000 F | Sans bidon |
+| À partir de 3 bidons de 25 litres | 15 000 F par bidon | Sans les bidons vides |
+
+> Une quatrième boisson, **Adoyo Kabo**, apparaît dans les formules buffet sans figurer au catalogue public. À publier ou non selon la décision du commanditaire.
+
+### 5.3 Coffrets classiques (collection générale)
+
+| Coffret | Positionnement | Contenu indicatif |
+|---|---|---|
+| Coffret Découverte | L'essentiel | 2 boissons + 1 calebasse, présentation raffia |
+| Coffret Héritage | Le plus complet | 3 boissons + 2 verres en terre cuite + panier raffia |
+| Coffret Célébration | Pour recevoir | 4 boissons + 6 calebasses + plateau de présentation |
+
+### 5.4 Collection XWÉ FÀ — « Bien plus qu'un coffret, une expérience à vivre »
+
+Manifeste à intégrer : *« Et si nous faisions de nos traditions une expérience inoubliable ? Il y a des moments qui méritent mieux que l'ordinaire… »* — le texte complet est repris sur la page `/xwe-fa`.
+
+| Coffret | Sous-titre | Public / occasion |
+|---|---|---|
+| Coffret Solo | Votre instant à vous | Dîner en solo, soirée tranquille, plaisir personnel |
+| **Coffret Couple** | Votre moment à deux | Dîner romantique, escapade, surprise, Saint-Valentin |
+| Coffret Groupe | Le plaisir de partager | Retrouvailles entre amis, sorties, activités, plage |
+| Coffret Groupe Prestige | Recevoir avec distinction | Réception privée, dîner chic, invités de marque (jusqu'à 10 personnes) |
+
+Chaque coffret dispose d'une fiche détaillée : description, histoire, composition (quantités indicatives), occasions, modalités de livraison/retrait et bouton de demande WhatsApp.
+
+### 5.5 Formules buffet événementiel
+
+Trois formules présentées en fiches complètes sur `/prestations`, chacune avec : tarif par personne, minimum de convives, exemples de budget, liste des amuse-bouches, boissons incluses, apéritif le cas échéant, éléments d'expérience, citation de clôture et bouton « Réserver cette formule » (WhatsApp pré-rempli).
+
+#### Formule 1 — À la Table des Anciens *(Signature)*
+- **Positionnement** : « Une immersion au cœur de nos traditions. » Buffet expérientiel : saveurs, boissons, présentation et service traditionnels.
+- **Tarif** : 7 000 FCFA / personne — à partir de **40 personnes** (40 pers. = 280 000 FCFA ; 80 pers. = 560 000 FCFA).
+- **9 amuse-bouches inclus** : maïs bouilli + arachides ; dattes ; ablo yôki cuit ; agbéli ; klaklou à base d'agbéli ; klakou à l'huile rouge ; klakou à l'huile d'arachide ; andou ; ahayoé.
+- **4 boissons incluses** : Atan Tchéké, Tchakpalo Vîvî, Tchoukoutou BOSS, Adoyo Kabo.
+- **Apéritif** : Amandogodi, apéritif alcoolisé traditionnel en bouteille.
+- **Expérience** : décor traditionnel authentique, accès libre au buffet, serveurs circulant parmi les invités, réassort et suivi, équipe dédiée, transport et rangement inclus.
+- **Chute** : « Quand nos traditions ne sont pas seulement servies… mais véritablement vécues. »
+
+#### Formule 2 — Au Cœur de la Case
+- **Positionnement** : « L'alliance de la tradition et de la modernité. » Univers tradi-moderne élégant et chaleureux.
+- **Tarif** : 4 000 FCFA / personne — à partir de **50 personnes** (50 pers. = 200 000 FCFA).
+- **6 amuse-bouches au choix** parmi : ahayoé, chips de banane, chips de patate douce, chips de taro, œuf, pastel à la viande, pastel au poisson, atchoumon, petits pains.
+- **4 boissons incluses** : Atan Tchéké, Tchakpalo Vîvî, Tchoukoutou BOSS, Adoyo Kabo.
+- **Expérience** : buffet à volonté, installation complète, décor tradi-moderne, personnalisation de l'espace (nom, initiales, couleurs, visuels), présentation en calebasses/jarres/gobelets en terre cuite, réassort, 3 à 4 serveurs selon l'affluence, transport, rangement, débarrassage, 8 heures de prestation.
+- **Chute** : « Quand la richesse de nos traditions rencontre l'élégance de la modernité. »
+
+#### Formule 3 — À la Case
+- **Positionnement** : « L'essentiel de la tradition, dans une expérience conviviale. »
+- **Tarif** : 3 000 FCFA / personne — à partir de **50 personnes** (50 pers. = 150 000 FCFA).
+- **5 amuse-bouches au choix parmi 12** : andou, coco râpé, tofi, konkada, nougat, atchomon, klui-klui pimenté, klui-klui nature, klèklè, rond salé, ablo yôki séché, petit pain.
+- **3 boissons incluses** : Atan Tchéké, Tchakpalo Vîvî, Tchoukoutou BOSS.
+- **Expérience** : installation, réassort, 2 serveurs, organisation du buffet, petites calebasses, service dans de vraies feuilles, 8 heures de prestation, transport de l'équipe, rangement et débarrassage.
+- **Chute** : « Réservez votre date et composez votre sélection. »
+
+**NB — À savoir (à afficher sous les formules)** :
+1. Formules proposées à partir de 40 personnes (Table des Anciens) ou 50 personnes (Au Cœur de la Case, À la Case).
+2. Buffets entièrement ajustables selon les besoins, les envies, le nombre d'invités et le type d'événement.
+3. Toute modification de composition ou de niveau de prestation peut entraîner une révision du tarif.
+4. Tarifs établis pour la zone habituelle ; déplacement hors zone → frais supplémentaires et tarif ajusté.
+5. Une proposition personnalisée peut être établie selon les besoins.
+
+### 5.6 Location d'accessoires
+
+Trois catégories, avec visuel, description et tarif sur devis : calebasses traditionnelles, verres en terre cuite, ensemble de présentation (plateaux, raffia, nappages). Conditions à confirmer : disponibilité, quantités, durée, lieu, caution, transport, restitution.
+
+### 5.7 Autres contenus
+
+- **À propos** : mission de valorisation du patrimoine, ancrage à Cotonou, carte Google Maps, coordonnées, réseaux sociaux officiels (SVG officiels, aucun emoji).
+- **Galerie** : 18 visuels classés Boissons / Coffrets / Événements / Accessoires, filtrables.
+- **Témoignages** : bloc sombre sur l'accueil.
+- **Vidéos** : `vidéo-de-présentation-wafako.mp4` (accueil) et `Vidéo-de-présentation-des-location.mp4` (page location). Lecture **uniquement au clic** (boutons Lecture/Pause), jamais d'autoplay, cadrage `object-contain` pour ne jamais couper les têtes.
+- **Mentions légales / Confidentialité** : pages présentes à faire relire juridiquement.
+
+---
+
+## 6. Fonctionnalités attendues
+
+### 6.1 Vitrine (essentiel)
+
+| Fonctionnalité | Détail |
+|---|---|
+| Navigation claire | Menu principal + sous-menu « Services » (Prestations, Location), fil d'Ariane, état de page actif (`aria-current`) |
+| Fiches produits | Galerie, composition, profil, tarifs, bouton WhatsApp contextuel |
+| Tarifs | Tableaux détail et grossiste lisibles, sans formulaire préalable |
+| Réservation de formule | Bouton WhatsApp avec message pré-rempli incluant nom de la formule et tarif |
+| Galerie | Filtres par catégorie, lightbox/animation douce |
+| Vidéos | Contrôle manuel, poster, pas d'autoplay, respect de `prefers-reduced-motion` |
+| Contact | WhatsApp flottant, téléphone cliquable, e-mail, formulaire avec validation |
+| Réseaux sociaux | Icônes SVG officielles (Instagram, Facebook, TikTok, WhatsApp) avec `target="_blank"` et `rel="noopener noreferrer"` |
+| Recherche Google | Métadonnées uniques par page, données structurées, sitemap soumis dans GSC |
+| Accessibilité | Contrastes conformes, navigation clavier, textes alternatifs, sémantique HTML, Lighthouse ≥ 95 |
+
+### 6.2 Modules d'accompagnement
+
+Panier localStorage (sans bouton dans la navbar), commande guidée, comptes client/admin (NextAuth v5 + bcrypt), tableau de bord admin, export CSV, factures PDF, rappels de commandes par cron, limitation de débit (60 req/min/IP), redirections admin protégées par middleware.
+
+---
+
+## 7. Direction artistique — concept « Le Dossier »
+
+### 7.1 Principle
+
+Un magazine patrimonial imprimé : papier crème, encres indigo et terre, fiches d'inventaire numérotées, tampons, notes de marge. Alternance de sections claires (papier) et d'inserts sombres (indigo, cocoa) pour éviter la monotonie et tout effet « IA générique ».
+
+### 7.2 Charte visuelle
+
+| Élément | Spécification |
+|---|---|
+| Fond papier | `#F5EFE2` (dossier) · `#ECE3D2` (dossier-deep) |
+| Encre principale | `#1F1A14` |
+| Indigo vodun | `#2B3A67` (titres italiques, étiquettes, boutons) |
+| Terre de Kumasi | `#A24936` (tampons, accents, notes) |
+| Sections sombres | `#120D09` / `#0E0A07`, or réservé aux blocs sombres |
+| Typographie display | Fraunces (400–800, normal + italique), variable `--font-display` |
+| Typographie corps | Manrope (400–800), variable `--font-body` |
+| Mono | Police monospace système pour numéros de lot, `Fig. 01`, `§ 01`, notes de marge |
+| Composants signature | `chapter-number` (chiffres géants en contour), `archive-card` (bordure cousue pointillée), `duotone` (photo indigo → couleur au survol), `stamp` (tampon incliné), `tag` (étiquette indigo), `margin-note`, `dossier-rule` |
+| Décoration | Volontairement sobre : pas de gold shimmer, pas d'emoji, pas de débordement graphique |
+
+### 7.3 Rythme des sections (accueil)
+
+1. Hero papier — titre monumental + planche d'archives en duotone
+2. Bandeau défilant (marquee) — noms des produits et services
+3. Chapitre 01 — Le catalogue (3 fiches boissons)
+4. Chapitre 02 — Notre maison (photo calebasses)
+5. Insert indigo — XWÉ FÀ
+6. Chapitre 03 — Coffrets à offrir
+7. Chapitre 04 — Vidéo de présentation
+8. Chapitre 05 — Galerie
+9. Chapitre 06 — Prestations
+10. Insert sombre — Témoignages
+11. Insert sombre — CTA final / contact
+
+---
+
+## 8. Exigences techniques
+
+| Domaine | Choix retenu |
+|---|---|
+| Framework | Next.js 16.2.6 (App Router, Turbopack), React 19.2.6, TypeScript 5.9 |
+| Styles | Tailwind CSS 4.1 + CSS custom (`globals.css`), polices `next/font` (Fraunces, Manrope) |
+| Animations | Framer Motion 14 (révélations, crossfade hero) avec respect de `prefers-reduced-motion` |
+| Icônes | Lucide React + SVG officiels des marques |
+| Base de données | PostgreSQL Neon (Drizzle ORM), schéma pushé |
+| Authentification | NextAuth v5 bêta, bcrypt |
+| Paiement / notifications | Stripe, Nodemailer (SMTP), Twilio, WhatsApp Business (clés à fournir) |
+| Hébergement | Vercel (déploiement production, `vercel.json` avec cron quotidien `0 8 * * *`) |
+| Images | Uniquement des fichiers locaux dans `public/images/` ; optimisation Next Image (AVIF/WebP), cache 1 an |
+| Sécurité | En-têtes `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS ; rate limit mémoire 60 req/min/IP ; `.env` exclu de Git |
+| SEO | `Organization`, `WebSite` (SearchAction), `Store` en JSON-LD ; **aucun `Product` sans prix valide** ; sitemap 20 URLs ; robots.txt ; vérification GSC (fichier + meta) |
+| Qualité | `npm run build`, `npm run lint`, `npm run typecheck` sans erreur ; Lighthouse SEO 100 / Best Practices 100 / Accessibilité ≥ 95 |
+
+### 8.1 Variables d'environnement attendues
+
+`DATABASE_URL`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `NEXT_PUBLIC_SITE_URL`, `STRIPE_SECRET_KEY`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `ADMIN_EMAIL`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`, `SMS_API_URL`, `SMS_API_KEY`, `SMS_FROM`, `WHATSAPP_BUSINESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_VERIFY_TOKEN`, `CRON_SECRET`, `REMINDER_DAYS_AFTER`.
+
+---
+
+## 9. Recette et critères d'acceptation
+
+Le site est considéré conforme lorsque :
+
+1. Toutes les URLs de l'arborescence répondent en **HTTP 200** (vérifié en production).
+2. Le sitemap contient **20 URLs**, dont `/xwe-fa/coffret-couple`, et est soumis dans Google Search Console.
+3. Le build de production passe sur Vercel (le bug transitoire Turbopack/`next/font/google` peut nécessiter un second essai).
+4. Les tarifs détail et grossistes et les 3 formules buffet sont visibles sans authentification.
+5. Aucune vidéo ne démarre automatiquement ; les boutons Lecture/Pause fonctionnent ; les têtes ne sont pas coupées.
+6. Aucun emoji n'est utilisé comme icône ; les icônes de marques sont les SVG officiels.
+7. L'affichage est correct de 320 px à 1920 px ; navigation mobile fonctionnelle.
+8. Aucune erreur bloquante dans la console navigateur ; `aria-current`, libellés de formulaire et textes alternatifs présents.
+9. Lighthouse : SEO 100, Best Practices 100, Accessibilité ≥ 95.
+10. Les données structurées ne contiennent que des types valides (pas de `Product` incomplet).
+11. Les boutons WhatsApp ouvrent une conversation pré-remplie avec le bon message (produit, formule, demande générale).
+
+---
+
+## 10. Planning indicatif (référentiel de réalisation)
+
+| Phase | Livrable |
+|---|---|
+| 1. Cadrage | Validation de ce cahier, de l'orthographe du nom, de l'adresse et des visuels |
+| 2. Design | Direction artistique « Le Dossier », maquettes desktop/mobile, composants |
+| 3. Intégration | Pages vitrine, catalogue, tarifs, XWÉ FÀ, prestations, galerie, location |
+| 4. Contenus | Textes définitifs, photos, vidéos, traduction des sous-titres si besoin |
+| 5. SEO & technique | Métadonnées, JSON-LD, sitemap, GSC, sécurité, performance |
+| 6. Recette & mise en ligne | Checklist de recette, déploiement production, soumission sitemap |
+| 7. Suivi | Indexation Google, ajustements, ajout de contenus (témoignages, avis, blog) |
+
+---
+
+## 11. Points en attente / réserves
+
+| Point | Responsabilité | Impact |
+|---|---|---|
+| Orthographe du nom (FÀ-KÒ / FÀ-KÔ) | Commanditaire | Cohérence de marque et SEO |
+| Adresse postale précise + Google Business Profile | Commanditaire | Fiche Google, plan, confiance |
+| Nom de domaine propre (ex. `wafako.bj`) | Commanditaire | Autorité SEO, professionnalisme |
+| Photos supplémentaires (produits, événements, équipe) — **jamais de photos Google Maps** | Commanditaire | Qualité visuelle |
+| Compression des vidéos (~12 Mo) en 720p | Prestataire | Temps de chargement |
+| Placeholders flous sur les images | Prestataire | Perception de vitesse |
+| Clés réelles Stripe / SMTP / Twilio / WhatsApp Business | Commanditaire | Activation des modules transactionnels |
+| Création du 1ᵉʳ utilisateur `role="admin"` dans Neon | Commanditaire / Prestataire | Accès au back-office |
+| Rich snippets `Product`/`Offer` avec les vrais prix | Prestataire | Affichage des prix dans Google (à faire valider après recette des erreurs GSC précédentes) |
+| Relecture juridique des mentions légales et de la politique de confidentialité | Commanditaire | Conformité |
+| Tests automatisés (Playwright) sur les parcours critiques | Prestataire | Non-régression |
+
+---
+
+## Annexe A — Mots-clés cibles (SEO)
+
+`WA FÀ-KÒ`, `wafako`, `boissons traditionnelles Bénin`, `boissons traditionnelles Cotonou`, `Atan tchéké`, `Tchakpalo vivi`, `Tchoukoutou boss`, `coffrets cadeaux Cotonou`, `location calebasses Cotonou`, `prestations événementielles Bénin`, `location accessoires traditionnels Cotonou`, `boisson traditionnelle béninoise`, `coffret cadeau Bénin`, `dégustation traditionnelle Cotonou`, `patrimoine culturel béninois`.
+
+## Annexe B — Sources du contenu
+
+- Textes et descriptions transmis par le commanditaire (collection XWÉ FÀ, tarifs boissons, formules buffet et conditions NB).
+- Catalogue de données de l'application : `src/data/catalog.ts`, `src/data/gallery.ts`.
+- Direction artistique : `src/app/globals.css` (bloc « LE DOSSIER »), `src/app/page.tsx`.
+- Configuration de production : `next.config.ts`, `vercel.json`, `src/app/sitemap.ts`, `middleware.ts`, `src/app/layout.tsx`.

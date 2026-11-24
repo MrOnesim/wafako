@@ -6,6 +6,7 @@ import {
   CalendarDays,
   Gift,
   HandHeart,
+  Leaf,
   MapPin,
   MessageCircle,
   PackageOpen,
@@ -15,9 +16,12 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { BrandIcon } from "@/components/brand-icon";
+import { BoxCard } from "@/components/box-card";
+import { DrinkCard } from "@/components/drink-card";
 import { Testimonials } from "@/components/testimonials";
 import { MarqueeBand } from "@/components/marquee-band";
 import { Reveal } from "@/components/reveal";
+import { SectionHeading } from "@/components/section-heading";
 import { HeroSlideshow } from "@/components/hero-slideshow";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { brand, drinks, giftBoxes } from "@/data/catalog";
@@ -53,18 +57,6 @@ const marqueeItems = [
   "Location d’accessoires",
 ];
 
-const drinkLots: Record<string, { lot: string; fig: string }> = {
-  "atan-tcheke": { lot: "Lot N°001 — Cotonou", fig: "Fig. 01" },
-  "tchakpalo-vivi": { lot: "Lot N°002 — Cotonou", fig: "Fig. 02" },
-  "tchoukoutou-boss": { lot: "Lot N°003 — Cotonou", fig: "Fig. 03" },
-};
-
-const coffretLots: Record<string, { lot: string; fig: string; featured?: boolean }> = {
-  "coffret-decouverte": { lot: "Lot N°101 — Cotonou", fig: "Fig. 04" },
-  "coffret-heritage": { lot: "Lot N°102 — Cotonou", fig: "Fig. 05", featured: true },
-  "coffret-celebration": { lot: "Lot N°103 — Cotonou", fig: "Fig. 06" },
-};
-
 const moments = [
   { image: "/images/Atan.jpeg", label: "Douceur", title: "Atan tchéké" },
   { image: "/images/Tchakpalo.jpeg", label: "Fraîcheur", title: "Tchakpalo vivi" },
@@ -97,202 +89,182 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
       />
 
-      {/* ═══════════ HERO — LE DOSSIER ═══════════ */}
-      <section className="dossier relative overflow-hidden">
-        <div className="shell grid items-center gap-14 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20 lg:py-24">
-          <div>
+      {/* ═══════════ HERO ═══════════ */}
+      <section className="relative isolate flex min-h-[calc(100svh-4.75rem)] items-center overflow-hidden">
+        <HeroSlideshow />
+
+        <div className="shell relative z-10 grid items-center gap-14 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:py-24">
+          <div className="max-w-2xl">
             <Reveal>
-              <div className="flex items-center gap-4">
-                <span className="eyebrow eyebrow-indigo">Cotonou · Bénin</span>
-                <span className="dossier-rule hidden w-24 sm:block" />
-                <span className="mono text-[0.62rem] uppercase tracking-[0.2em] text-[#1f1a14]/50">
-                  Dossier N°2026-01
+              <div className="glass inline-flex items-center gap-3 rounded-full py-2 pl-3 pr-5 backdrop-blur-md">
+                <span className="h-2.5 w-2.5 rounded-full bg-gold" />
+                <span className="text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-cream/85">
+                  Cotonou · Bénin
                 </span>
               </div>
             </Reveal>
 
             <Reveal delay={0.08}>
-              <h1 className="display-title mt-8 text-[clamp(3.2rem,7vw,6.6rem)] text-[#1f1a14] text-balance leading-[0.98]">
-                L’authenticité de nos <span className="display-italic text-[#2b3a67]">traditions</span>,{" "}
-                <span className="display-italic text-[#a24936]">le plaisir de les partager.</span>
+              <h1 className="display-title mt-8 text-[clamp(3rem,7vw,6.4rem)] text-cream text-balance leading-[1.02]">
+                L’authenticité de nos <span className="display-italic">traditions</span>,{" "}
+                <span className="gold-text">le plaisir de les partager.</span>
               </h1>
             </Reveal>
 
             <Reveal delay={0.16}>
-              <p className="lede-dark mt-8 max-w-xl leading-[1.9]">
-                Boissons traditionnelles béninoises, coffrets signatures et prestations événementielles —
+              <p className="lede mt-7 max-w-xl leading-relaxed">
+                Boissons traditionnelles béninoises, coffrets signatures et prestations événementielles,
                 une invitation au partage, à Cotonou et partout ailleurs.
               </p>
             </Reveal>
 
             <Reveal delay={0.24}>
               <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <Link href="/boissons" className="btn btn-indigo">
+                <WhatsAppLink
+                  message={buildGeneralMessage("vos boissons")}
+                  label="Commander sur WhatsApp"
+                />
+                <Link href="/boissons" className="btn btn-outline">
                   Découvrir nos boissons <ArrowRight size={18} />
                 </Link>
-                <Link href="/coffrets" className="btn btn-outline-dark">
-                  <Gift size={18} /> Explorer nos coffrets
-                </Link>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.32}>
-              <div className="mt-12 grid max-w-lg gap-5 sm:grid-cols-2">
-                <p className="margin-note flex items-start gap-2.5">
-                  <Truck size={15} className="mt-0.5 shrink-0 text-[#a24936]" />
-                  <span>Livraison à Cotonou et environs, confirmée avec l’équipe.</span>
-                </p>
-                <p className="margin-note flex items-start gap-2.5">
-                  <HandHeart size={15} className="mt-0.5 shrink-0 text-[#a24936]" />
-                  <span>Retrait sur rendez-vous au siège de la maison.</span>
-                </p>
               </div>
             </Reveal>
           </div>
 
-          {/* Planche d'archives */}
-          <Reveal delay={0.2}>
-            <figure className="group relative">
-              <div className="duotone relative aspect-[4/5] overflow-hidden rounded-[4px] border border-[#1f1a14]/20 shadow-[0_30px_70px_rgba(31,26,20,0.25)]">
-                <HeroSlideshow
-                  overlayClassName="bg-transparent"
-                  imageClassName=""
-                />
-                <span className="stamp absolute bottom-4 left-4 z-10 bg-[#f5efe2]/90">
-                  Archives WA FÀ-KÒ — 2026
-                </span>
+          {/* Carte flottante */}
+          <Reveal delay={0.2} className="hidden lg:block">
+            <div className="relative mx-auto max-w-sm">
+              <div className="glass relative overflow-hidden rounded-[2.25rem] border border-cream/12 p-7 shadow-[0_24px_60px_rgba(0,0,0,0.4)]">
+                <div className="mb-6 flex items-center gap-4">
+                  <Image
+                    src="/images/logo-compact.jpg"
+                    alt="Logo officiel WA FÀ-KÒ"
+                    width={630}
+                    height={630}
+                    priority
+                    className="h-20 w-20 rounded-[1.5rem] border border-gold/30 object-cover shadow-[0_0_40px_rgba(223,160,75,0.35)]"
+                  />
+                  <div>
+                    <p className="font-display text-2xl font-bold tracking-tight text-cream">{brand.name}</p>
+                  </div>
+                </div>
+                <div className="tribal-rule my-6" />
+                <div className="mb-5 text-xs font-bold uppercase tracking-[0.12em] text-cream/55">
+                  Boissons · Coffrets · Événements
+                </div>
+                <p className="font-display text-xl italic leading-snug text-cream/90">
+                  « {brand.baseline} »
+                </p>
+                <div className="mt-7 grid grid-cols-2 gap-2.5 text-center">
+                  <div className="rounded-2xl border border-cream/10 bg-night/60 p-4">
+                    <Truck size={18} className="mx-auto mb-3 text-gold" />
+                    <p className="text-[0.65rem] font-bold uppercase tracking-wider text-cream/65">
+                      Livraison Cotonou
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-cream/10 bg-night/60 p-4">
+                    <HandHeart size={18} className="mx-auto mb-3 text-gold" />
+                    <p className="text-[0.65rem] font-bold uppercase tracking-wider text-cream/65">
+                      Retrait sur RDV
+                    </p>
+                  </div>
+                </div>
               </div>
-              <figcaption className="mt-4 flex items-center justify-between">
-                <span className="mono text-[0.66rem] uppercase tracking-[0.16em] text-[#1f1a14]/55">
-                  Fig. 00 — Service en calebasse, Cotonou
-                </span>
-                <span className="mono text-[0.66rem] text-[#1f1a14]/40">Survolez pour révéler</span>
-              </figcaption>
-            </figure>
+            </div>
           </Reveal>
         </div>
+
       </section>
 
       <MarqueeBand items={marqueeItems} />
 
-      {/* ═══════════ 01 · LE CATALOGUE ═══════════ */}
-      <section className="dossier relative overflow-hidden py-20 lg:py-28">
-        <div className="shell">
-          <div className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:items-end">
-            <Reveal>
-              <div className="flex items-end gap-6">
-                <span className="chapter-number">01</span>
-                <div>
-                  <span className="eyebrow eyebrow-indigo">Le catalogue</span>
-                  <h2 className="display-title mt-4 text-[clamp(2.4rem,5.5vw,4.2rem)] text-[#1f1a14] text-balance">
-                    Trois expressions de la{" "}
-                    <span className="display-italic text-[#2b3a67]">tradition</span>
-                  </h2>
-                </div>
+      <section className="relative overflow-hidden border-b border-cream/10 bg-[#120d09]">
+        <div className="shell relative py-8 lg:py-10">
+          <div className="feature-strip">
+            <div className="feature-card">
+              <span className="feature-icon"><Leaf size={18} /></span>
+              <div>
+                <p className="feature-label">Tradition</p>
+                <h3>Des recettes ancestrales</h3>
               </div>
-              <p className="lede-dark mt-6 max-w-2xl leading-[1.9]">
+            </div>
+            <div className="feature-card">
+              <span className="feature-icon"><Gift size={18} /></span>
+              <div>
+                <p className="feature-label">Coffrets</p>
+                <h3>Des moments à offrir</h3>
+              </div>
+            </div>
+            <div className="feature-card">
+              <span className="feature-icon"><CalendarDays size={18} /></span>
+              <div>
+                <p className="feature-label">Événements</p>
+                <h3>Une expérience sur mesure</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════ 01 · BOISSONS ═══════════ */}
+      <section className="section-light relative overflow-hidden pt-20 pb-28 lg:pt-24">
+        <div className="shell">
+          <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+            <Reveal className="max-w-2xl">
+              <h2 className="display-title mt-6 text-[clamp(2.4rem,5.5vw,4.4rem)] text-[#26160c] text-balance">
+                Trois expressions de la{" "}
+                <span className="display-italic text-[#a3611f]">tradition</span>
+              </h2>
+              <p className="lede-dark mt-5 max-w-2xl">
                 Atan tchéké, Tchakpalo vivi et Tchoukoutou boss : une invitation à découvrir des saveurs
                 qui racontent le Bénin.
               </p>
             </Reveal>
-            <Reveal delay={0.12} className="space-y-5">
-              <p className="margin-note">
-                Notes de la maison — chaque lot est préparé en petite quantité, selon la saison et la
-                récolte de sorgho.
-              </p>
-              <Link href="/boissons" className="btn btn-outline-dark w-fit">
+            <Reveal delay={0.1} className="shrink-0">
+              <Link href="/boissons" className="btn btn-outline-dark">
                 Tout le catalogue <ArrowRight size={16} />
               </Link>
             </Reveal>
           </div>
-
-          <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {drinks.map((drink, index) => {
-              const meta = drinkLots[drink.slug] ?? { lot: "Lot N°000 — Cotonou", fig: `Fig. 0${index + 1}` };
-              return (
-                <Reveal key={drink.slug} delay={index * 0.08} className="h-full">
-                  <Link
-                    href={`/boissons/${drink.slug}`}
-                    className="archive-card group h-full"
-                    aria-label={`Découvrir ${drink.name}`}
-                  >
-                    <div className="duotone relative aspect-[4/5] overflow-hidden">
-                      <Image
-                        src={drink.image}
-                        alt={drink.imageAlt}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover object-center"
-                      />
-                      <span className="tag absolute left-3 top-3">{drink.accent}</span>
-                    </div>
-                    <div className="flex flex-1 flex-col p-6">
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="stamp">{meta.lot}</span>
-                        <span className="mono text-[0.62rem] uppercase tracking-[0.14em] text-[#1f1a14]/45">
-                          {meta.fig}
-                        </span>
-                      </div>
-                      <p className="mono mt-5 text-[0.62rem] uppercase tracking-[0.18em] text-[#a24936]">
-                        {drink.subtitle}
-                      </p>
-                      <h3 className="font-display mt-2 text-[1.9rem] font-semibold leading-tight text-[#1f1a14]">
-                        {drink.name}
-                      </h3>
-                      <p className="mt-3 flex-1 text-sm leading-7 text-[#1f1a14]/70">{drink.shortDescription}</p>
-                      <div className="dossier-rule mt-6" />
-                      <div className="mt-4 flex items-center justify-between gap-3">
-                        <span className="mono text-[0.66rem] uppercase tracking-[0.12em] text-[#1f1a14]/55">
-                          {drink.priceLabel}
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#2b3a67]">
-                          Voir la fiche
-                          <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                </Reveal>
-              );
-            })}
+          <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {drinks.map((drink, index) => (
+              <DrinkCard key={drink.slug} drink={drink} index={index} />
+            ))}
           </div>
         </div>
       </section>
 
       {/* ═══════════ 02 · NOTRE MAISON ═══════════ */}
-      <section className="dossier dossier-deep relative overflow-hidden border-t border-[#1f1a14]/15">
-        <div className="shell grid items-center gap-16 py-20 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20 lg:py-28">
+      <section className="section-light relative overflow-hidden border-t border-[#3a2416]/10">
+        <div className="pattern-diamonds-dark pattern-fade absolute inset-0 opacity-50" />
+        <div className="shell relative grid items-center gap-16 py-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:py-32">
           <Reveal className="order-2 lg:order-1">
-            <figure className="relative">
-              <div className="duotone relative aspect-[5/6] overflow-hidden rounded-[4px] border border-[#1f1a14]/20 shadow-[0_30px_70px_rgba(31,26,20,0.22)]">
+            <div className="relative">
+              <div className="image-frame overflow-hidden rounded-[2.25rem] border border-[#3a2416]/10 shadow-[0_35px_90px_rgba(58,36,22,0.18)]">
                 <Image
                   src="/images/accessoires-calebasses.jpg"
                   alt="Calebasses artisanales de la maison WA FÀ-KÒ"
                   width={1200}
                   height={1300}
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center"
+                  className="aspect-[5/6] w-full object-cover object-center"
                 />
               </div>
-              <figcaption className="mt-4 flex items-center justify-between">
-                <span className="mono text-[0.66rem] uppercase tracking-[0.16em] text-[#1f1a14]/55">
-                  Fig. 07 — Calebasses de la maison
-                </span>
-                <span className="stamp">Pièce unique</span>
-              </figcaption>
-            </figure>
+              <div className="absolute -bottom-8 -right-4 max-w-[16rem] rounded-[1.75rem] border border-[#3a2416]/10 bg-white p-6 shadow-[0_25px_60px_rgba(58,36,22,0.18)] sm:-right-8">
+                <span className="font-display block text-5xl leading-none text-[#a3611f]/30">“</span>
+                <p className="font-display -mt-4 text-lg italic leading-snug text-[#26160c]">
+                  La tradition n’est pas un décor. C’est un geste que l’on partage.
+                </p>
+              </div>
+            </div>
           </Reveal>
 
           <Reveal className="order-1 lg:order-2">
-            <div className="flex items-end gap-6">
-              <span className="chapter-number">02</span>
-              <span className="eyebrow eyebrow-indigo">Notre maison</span>
-            </div>
-            <h2 className="display-title mt-6 text-[clamp(2.6rem,5.5vw,4.6rem)] text-[#1f1a14] text-balance">
+            <h2 className="display-title mt-6 text-[clamp(2.6rem,5.5vw,4.6rem)] text-[#26160c] text-balance">
               Un patrimoine vivant,{" "}
-              <span className="display-italic text-[#2b3a67]">à transmettre</span>
+              <span className="display-italic text-[#a3611f]">à transmettre</span>
             </h2>
-            <div className="lede-dark mt-8 max-w-xl space-y-6 leading-[1.9]">
+            <div className="lede-dark mt-8 max-w-xl space-y-6">
               <p>
                 WA FÀ-KÒ œuvre à la valorisation du patrimoine culturel béninois à travers les boissons
                 traditionnelles. La marque réunit dégustation, partage et savoir-faire dans une expérience
@@ -304,61 +276,54 @@ export default function HomePage() {
               </p>
             </div>
             <div className="mt-10 flex flex-wrap gap-3">
-              <Link href="/a-propos" className="btn btn-indigo">
+              <Link href="/a-propos" className="btn btn-dark">
                 Découvrir notre histoire <ArrowUpRight size={16} />
               </Link>
               <Link href="/prestations" className="btn btn-outline-dark">
                 <CalendarDays size={16} /> Nos prestations
               </Link>
             </div>
-            <div className="mt-12 grid max-w-xl gap-5 sm:grid-cols-2">
-              <p className="margin-note flex items-start gap-2.5">
-                <BookOpen size={15} className="mt-0.5 shrink-0 text-[#a24936]" />
-                <span>
-                  <strong className="text-[#1f1a14]">Mission.</strong> Valoriser les boissons
-                  traditionnelles béninoises.
-                </span>
-              </p>
-              <p className="margin-note flex items-start gap-2.5">
-                <MapPin size={15} className="mt-0.5 shrink-0 text-[#a24936]" />
-                <span>
-                  <strong className="text-[#1f1a14]">Ancrage.</strong> Cotonou, Bénin, au cœur de la
-                  convivialité.
-                </span>
-              </p>
+            <div className="mt-12 grid grid-cols-2 gap-4">
+              <div className="rounded-[1.5rem] border border-[#3a2416]/10 bg-white p-6">
+                <BookOpen size={22} className="text-[#a3611f]" />
+                <p className="mt-4 text-sm font-bold text-[#26160c]">Mission</p>
+                <p className="mt-2 text-xs leading-6 muted-dark">
+                  Valoriser les boissons traditionnelles béninoises.
+                </p>
+              </div>
+              <div className="rounded-[1.5rem] border border-[#3a2416]/10 bg-white p-6">
+                <MapPin size={22} className="text-[#a3611f]" />
+                <p className="mt-4 text-sm font-bold text-[#26160c]">Ancrage</p>
+                <p className="mt-2 text-xs leading-6 muted-dark">
+                  Cotonou, Bénin, au cœur de la convivialité.
+                </p>
+              </div>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* ═══════════ XWÉ FÀ — INSERT INDIGO ═══════════ */}
-      <section className="relative overflow-hidden bg-[#2b3a67] text-[#f5efe2]">
+      {/* ═══════════ XWÉ FÀ — COLLECTION D'EXPÉRIENCES ═══════════ */}
+      <section className="relative overflow-hidden border-t border-cream/10 bg-gradient-to-b from-ink via-cocoa/20 to-ink">
+        <div className="pattern-diamonds pattern-fade absolute inset-0 opacity-30" />
         <div className="shell relative py-20 lg:py-24">
           <Reveal>
-            <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
-                <div className="flex items-center gap-4">
-                  <span className="stamp border-[#f5efe2]/70 bg-transparent text-[#f5efe2]">
-                    Collection 2026
-                  </span>
-                  <span className="mono text-[0.62rem] uppercase tracking-[0.2em] text-[#f5efe2]/60">
-                    Hors-série
-                  </span>
-                </div>
-                <h2 className="display-title mt-6 text-[clamp(2.4rem,5vw,4.2rem)] text-[#f5efe2] text-balance leading-[1.02]">
-                  XWÉ FÀ, bien plus qu’un coffret,{" "}
-                  <span className="display-italic">une expérience à vivre</span>
+                <span className="eyebrow">Nouvelle collection</span>
+                <h2 className="display-title mt-5 text-[clamp(2.4rem,5vw,4rem)] text-cream text-balance leading-[1.05]">
+                  XWÉ FÀ, bien plus qu’un coffret, <span className="gold-text display-italic">une expérience à vivre</span>
                 </h2>
-                <p className="mt-6 max-w-xl text-base leading-[1.9] text-[#f5efe2]/80">
+                <p className="lede mt-6 max-w-xl leading-relaxed">
                   Des coffrets pensés pour les moments en solo, en couple, entre amis ou en groupe.
                   Coffret Solo, Coffret Couple, Coffret Groupe et Coffret Groupe Prestige.
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Link href="/xwe-fa" className="btn btn-paper">
+                <Link href="/xwe-fa" className="btn btn-gold">
                   Découvrir XWÉ FÀ <ArrowRight size={17} />
                 </Link>
-                <Link href="/xwe-fa/coffret-solo" className="btn btn-outline-paper">
+                <Link href="/xwe-fa/coffret-solo" className="btn btn-outline">
                   Coffret Solo
                 </Link>
               </div>
@@ -368,149 +333,63 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════ 03 · COFFRETS ═══════════ */}
-      <section className="dossier relative overflow-hidden py-20 lg:py-28">
-        <div className="shell">
-          <div className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:items-end">
-            <Reveal>
-              <div className="flex items-end gap-6">
-                <span className="chapter-number">03</span>
-                <div>
-                  <span className="eyebrow eyebrow-indigo">La sélection signature</span>
-                  <h2 className="display-title mt-4 text-[clamp(2.4rem,5.5vw,4.2rem)] text-[#1f1a14] text-balance">
-                    Nos coffrets <span className="display-italic text-[#2b3a67]">à offrir</span>
-                  </h2>
-                </div>
-              </div>
-              <p className="lede-dark mt-6 max-w-2xl leading-[1.9]">
-                Des compositions soigneusement imaginées pour offrir, recevoir et faire découvrir
-                l’univers WA FÀ-KÒ.
-              </p>
-            </Reveal>
-            <Reveal delay={0.12} className="space-y-5">
-              <p className="margin-note">
-                Chaque coffret est composé à la main et accompagné d’une carte expliquant l’origine des
-                boissons.
-              </p>
-              <Link href="/coffrets" className="btn btn-indigo w-fit">
+      <section className="relative overflow-hidden bg-ink">
+        <div className="pattern-diamonds pattern-fade absolute inset-0 opacity-30" />
+        <div className="shell relative py-24 lg:py-32">
+          <SectionHeading
+            title={<>Nos coffrets <span className="gold-text display-italic">à offrir</span></>}
+            description="Des compositions soigneusement imaginées pour offrir, recevoir et faire découvrir l’univers WA FÀ-KÒ."
+            action={
+              <Link href="/coffrets" className="btn btn-gold">
                 <Gift size={18} /> Tous les coffrets
               </Link>
-            </Reveal>
+            }
+          />
+          <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {giftBoxes.map((giftBox, index) => (
+              <BoxCard key={giftBox.slug} giftBox={giftBox} index={index} featured={index === 1} />
+            ))}
           </div>
-
-          <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {giftBoxes.map((giftBox, index) => {
-              const meta = coffretLots[giftBox.slug] ?? {
-                lot: `Lot N°1${index}0 — Cotonou`,
-                fig: `Fig. 0${index + 4}`,
-              };
-              return (
-                <Reveal key={giftBox.slug} delay={index * 0.08} className="h-full">
-                  <Link
-                    href={`/coffrets/${giftBox.slug}`}
-                    className="archive-card group h-full"
-                    aria-label={`Découvrir ${giftBox.name}`}
-                  >
-                    <div className="duotone relative aspect-[4/3] overflow-hidden">
-                      <Image
-                        src={giftBox.image}
-                        alt={giftBox.imageAlt}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover object-center"
-                      />
-                      <span className="tag absolute left-3 top-3">
-                        <Gift size={11} /> {giftBox.accent}
-                      </span>
-                      {meta.featured && (
-                        <span className="stamp stamp-solid absolute right-3 top-3">Signature</span>
-                      )}
-                    </div>
-                    <div className="flex flex-1 flex-col p-6">
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="stamp">{meta.lot}</span>
-                        <span className="mono text-[0.62rem] uppercase tracking-[0.14em] text-[#1f1a14]/45">
-                          {meta.fig}
-                        </span>
-                      </div>
-                      <p className="mono mt-5 text-[0.62rem] uppercase tracking-[0.18em] text-[#a24936]">
-                        {giftBox.subtitle}
-                      </p>
-                      <h3 className="font-display mt-2 text-[1.85rem] font-semibold leading-tight text-[#1f1a14]">
-                        {giftBox.name}
-                      </h3>
-                      <p className="mt-3 flex-1 text-sm leading-7 text-[#1f1a14]/70">
-                        {giftBox.shortDescription}
-                      </p>
-                      <div className="dossier-rule mt-6" />
-                      <div className="mt-4 flex items-center justify-between gap-3">
-                        <span className="mono text-[0.66rem] uppercase tracking-[0.12em] text-[#1f1a14]/55">
-                          {giftBox.priceLabel}
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#2b3a67]">
-                          Découvrir
-                          <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                </Reveal>
-              );
-            })}
-          </div>
-
           <Reveal delay={0.15}>
-            <div className="mt-12 grid max-w-3xl gap-5 sm:grid-cols-3">
-              <p className="margin-note flex items-start gap-2.5">
-                <Truck size={15} className="mt-0.5 shrink-0 text-[#a24936]" />
-                <span>Livraison à Cotonou</span>
-              </p>
-              <p className="margin-note flex items-start gap-2.5">
-                <HandHeart size={15} className="mt-0.5 shrink-0 text-[#a24936]" />
-                <span>Retrait sur rendez-vous</span>
-              </p>
-              <p className="margin-note flex items-start gap-2.5">
-                <BrandIcon name="whatsapp" size={15} className="mt-0.5 shrink-0 text-[#a24936]" />
-                <span>Confirmation WhatsApp</span>
-              </p>
+            <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
+              <span className="glass inline-flex items-center gap-2.5 rounded-full border border-cream/15 px-5 py-2.5 backdrop-blur-md">
+                <Truck size={15} className="text-gold" /> Livraison à Cotonou
+              </span>
+              <span className="glass inline-flex items-center gap-2.5 rounded-full border border-cream/15 px-5 py-2.5 backdrop-blur-md">
+                <HandHeart size={15} className="text-gold" /> Retrait sur rendez-vous
+              </span>
+              <span className="glass inline-flex items-center gap-2.5 rounded-full border border-cream/15 px-5 py-2.5 backdrop-blur-md">
+                <BrandIcon name="whatsapp" size={15} className="text-gold" /> Confirmation WhatsApp
+              </span>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* ═══════════ 04 · EN MOUVEMENT ═══════════ */}
-      <section className="dossier dossier-deep relative overflow-hidden border-t border-[#1f1a14]/15 py-20 lg:py-28">
-        <div className="shell">
+      {/* ═══════════ VIDÉO DE PRÉSENTATION ═══════════ */}
+      <section className="relative overflow-hidden border-t border-cream/10 bg-night/70">
+        <div className="pattern-diamonds pattern-fade absolute inset-0 opacity-30" />
+        <div className="shell relative z-10 py-24 lg:py-28">
           <Reveal>
             <div className="mx-auto max-w-4xl text-center">
-              <div className="flex items-end justify-center gap-6">
-                <span className="chapter-number">04</span>
-                <span className="eyebrow eyebrow-indigo">Présentation officielle</span>
-              </div>
-              <h2 className="display-title mt-6 text-[clamp(2.4rem,5vw,4rem)] text-[#1f1a14] text-balance">
-                Découvrez <span className="display-italic text-[#2b3a67]">WA FÀ-KÒ en mouvement</span>
+              <span className="eyebrow eyebrow-center">Présentation WA FÀ-KÒ</span>
+              <h2 className="display-title mt-6 text-[clamp(2.4rem,5vw,4rem)] text-cream text-balance">
+                Découvrez <span className="gold-text display-italic">WA FÀ-KÒ en mouvement</span>
               </h2>
-              <p className="lede-dark mx-auto mt-6 max-w-xl leading-[1.9]">
+              <p className="lede mx-auto mt-6 max-w-xl">
                 Notre maison, nos boissons traditionnelles, nos coffrets et l’art du partage à Cotonou.
               </p>
             </div>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <figure className="mx-auto mt-14 max-w-4xl">
-              <div className="overflow-hidden rounded-[4px] border border-[#1f1a14]/20 shadow-[0_30px_70px_rgba(31,26,20,0.22)]">
-                <VideoPlayer
-                  sources={videoSources as Array<{ src: string; type: string }>}
-                  overlayClassName="absolute inset-0 bg-gradient-to-t from-[#0e0a07]/70 via-transparent to-transparent"
-                  muted={false}
-                />
-              </div>
-              <figcaption className="mt-4 flex items-center justify-between">
-                <span className="mono text-[0.66rem] uppercase tracking-[0.16em] text-[#1f1a14]/55">
-                  Fig. 08 — Film de présentation, 2 min
-                </span>
-                <span className="stamp">Archives 2026</span>
-              </figcaption>
-            </figure>
+            <div className="hero-frame relative mx-auto mt-14 max-w-4xl overflow-hidden rounded-[2rem] border border-gold/25 shadow-[0_35px_90px_rgba(0,0,0,0.55)]">
+              <VideoPlayer
+                sources={videoSources as Array<{ src: string; type: string }>}
+                overlayClassName="absolute inset-0 bg-gradient-to-t from-[#0e0a07]/70 via-transparent to-transparent"
+                muted={false}
+              />
+            </div>
           </Reveal>
 
           <Reveal delay={0.15}>
@@ -518,9 +397,8 @@ export default function HomePage() {
               <WhatsAppLink
                 message={buildGeneralMessage("la vidéo de présentation WA FÀ-KÒ")}
                 label="Partager cette vidéo"
-                className="btn btn-indigo"
               />
-              <Link href="/a-propos" className="btn btn-outline-dark">
+              <Link href="/a-propos" className="btn btn-outline">
                 En savoir plus <ArrowRight size={16} />
               </Link>
             </div>
@@ -528,49 +406,35 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ═══════════ 05 · GALERIE ═══════════ */}
-      <section className="dossier relative overflow-hidden py-20 lg:py-28">
-        <div className="shell">
-          <div className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:items-end">
-            <Reveal>
-              <div className="flex items-end gap-6">
-                <span className="chapter-number">05</span>
-                <div>
-                  <span className="eyebrow eyebrow-indigo">En images</span>
-                  <h2 className="display-title mt-4 text-[clamp(2.4rem,5.5vw,4.2rem)] text-[#1f1a14] text-balance">
-                    Des moments qui{" "}
-                    <span className="display-italic text-[#2b3a67]">se partagent</span>
-                  </h2>
-                </div>
-              </div>
-              <p className="lede-dark mt-6 max-w-2xl leading-[1.9]">
-                Calebasses, terre cuite, coffrets et tables de fête : un aperçu de l’univers WA FÀ-KÒ.
-              </p>
-            </Reveal>
-            <Reveal delay={0.12}>
-              <Link href="/galerie" className="btn btn-outline-dark w-fit">
+      {/* ═══════════ GALERIE ═══════════ */}
+      <section className="relative overflow-hidden border-t border-cream/10 bg-ink">
+        <div className="shell py-24 lg:py-28">
+          <SectionHeading
+            eyebrow="En images"
+            title={<>Des moments qui <span className="gold-text display-italic">se partagent</span></>}
+            description="Calebasses, terre cuite, coffrets et tables de fête : un aperçu de l’univers WA FÀ-KÒ."
+            action={
+              <Link href="/galerie" className="btn btn-outline">
                 Toute la galerie <ArrowRight size={16} />
               </Link>
-            </Reveal>
-          </div>
-
-          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            }
+          />
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {moments.map((moment, index) => (
               <Reveal key={moment.title} delay={index * 0.07}>
-                <figure className="group">
-                  <div className="duotone relative aspect-[4/5] overflow-hidden rounded-[4px] border border-[#1f1a14]/20">
-                    <Image
-                      src={moment.image}
-                      alt={moment.title}
-                      fill
-                      sizes="(max-width: 768px) 50vw, 25vw"
-                      className="object-cover object-center"
-                    />
-                    <span className="tag absolute left-3 top-3">{moment.label}</span>
-                  </div>
-                  <figcaption className="mt-3 flex items-center justify-between">
-                    <span className="font-display text-lg text-[#1f1a14]">{moment.title}</span>
-                    <span className="mono text-[0.62rem] text-[#1f1a14]/45">Fig. 0{index + 9}</span>
+                <figure className="image-frame image-shade card-hover group relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-cream/10">
+                  <Image
+                    src={moment.image}
+                    alt={moment.title}
+                    fill
+                    sizes="(max-width: 768px) 50vw, 25vw"
+                    className="object-cover object-center"
+                  />
+                  <figcaption className="absolute inset-0 z-20 flex flex-col justify-end p-6 bg-gradient-to-t from-[#0e0a07]/90 via-[#0e0a07]/30 to-transparent">
+                    <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.2em] text-gold">
+                      {moment.label}
+                    </p>
+                    <p className="font-display mt-1.5 text-xl text-cream">{moment.title}</p>
                   </figcaption>
                 </figure>
               </Reveal>
@@ -579,27 +443,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ═══════════ 06 · PRESTATIONS ═══════════ */}
-      <section className="dossier dossier-deep relative overflow-hidden border-t border-[#1f1a14]/15 py-20 lg:py-28">
-        <div className="shell">
-          <Reveal>
-            <div className="flex items-end gap-6">
-              <span className="chapter-number">06</span>
-              <div>
-                <span className="eyebrow eyebrow-indigo">Au-delà de la dégustation</span>
-                <h2 className="display-title mt-4 text-[clamp(2.4rem,5.5vw,4.2rem)] text-[#1f1a14] text-balance">
-                  Des prestations qui{" "}
-                  <span className="display-italic text-[#2b3a67]">rassemblent</span>
-                </h2>
-              </div>
-            </div>
-            <p className="lede-dark mt-6 max-w-2xl leading-[1.9]">
-              Buffets, baptêmes, communions, anniversaires et cérémonies : WA FÀ-KÒ accompagne vos
-              événements avec ses boissons et ses accessoires traditionnels.
-            </p>
-          </Reveal>
-
-          <div className="mt-16 grid gap-8 md:grid-cols-3">
+      {/* ═══════════ PRESTATIONS ═══════════ */}
+      <section className="relative overflow-hidden border-t border-cream/10 bg-night/60">
+        <div className="pattern-diamonds absolute inset-0 opacity-40" />
+        <div className="shell relative py-24 lg:py-28">
+          <SectionHeading
+            eyebrow="Au-delà de la dégustation"
+            title={<>Des prestations qui <span className="gold-text display-italic">rassemblent</span></>}
+            description="Buffets, baptêmes, communions, anniversaires et cérémonies : WA FÀ-KÒ accompagne vos événements avec ses boissons et ses accessoires traditionnels."
+            align="center"
+          />
+          <div className="mt-14 grid gap-8 md:grid-cols-3">
             {[
               {
                 icon: CalendarDays,
@@ -626,23 +480,13 @@ export default function HomePage() {
               const Icon = service.icon;
               return (
                 <Reveal key={service.title} delay={index * 0.07} className="h-full">
-                  <article className="archive-card flex h-full flex-col p-8">
-                    <div className="flex items-center justify-between">
-                      <span className="grid h-14 w-14 place-items-center rounded-[4px] border border-[#2b3a67]/30 bg-[#2b3a67]/8 text-[#2b3a67]">
-                        <Icon size={22} />
-                      </span>
-                      <span className="mono text-[0.62rem] uppercase tracking-[0.14em] text-[#1f1a14]/45">
-                        § 0{index + 1}
-                      </span>
-                    </div>
-                    <h3 className="font-display mt-7 text-2xl font-semibold text-[#1f1a14]">
-                      {service.title}
-                    </h3>
-                    <p className="mt-4 flex-1 text-sm leading-7 text-[#1f1a14]/70">{service.text}</p>
-                    <Link
-                      href={service.href}
-                      className="link-line link-line-dark mt-6"
-                    >
+                  <article className="card-dark card-hover card-shine flex h-full flex-col p-8">
+                    <span className="grid h-14 w-14 place-items-center rounded-[1.5rem] border border-gold/25 bg-gold/10 text-gold">
+                      <Icon size={24} />
+                    </span>
+                    <h3 className="font-display mt-7 text-2xl font-semibold text-cream">{service.title}</h3>
+                    <p className="mt-4 flex-1 text-sm leading-7 text-cream/65">{service.text}</p>
+                    <Link href={service.href} className="link-line mt-auto">
                       {service.label} <ArrowRight size={15} />
                     </Link>
                   </article>
@@ -653,14 +497,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ═══════════ TÉMOIGNAGES — insert sombre ═══════════ */}
+      {/* ═══════════ TÉMOIGNAGES ═══════════ */}
       <Testimonials />
 
-      {/* ═══════════ CTA FINAL — insert sombre ═══════════ */}
-      <section className="relative overflow-hidden bg-[#120d09] py-24 lg:py-28">
+      {/* ═══════════ CTA IMMERSIF ═══════════ */}
+      <section className="relative overflow-hidden bg-ink py-24 lg:py-28">
         <div className="shell">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[4px] border border-gold/30 shadow-[0_35px_90px_rgba(0,0,0,0.55)]">
+            <div className="hero-frame relative overflow-hidden rounded-[2.25rem] border border-gold/30 shadow-[0_35px_90px_rgba(0,0,0,0.55)]">
               <Image
                 src="/images/coffret-celebration.jpg"
                 alt="Coffret Célébration WA FÀ-KÒ pour vos événements"
@@ -672,12 +516,7 @@ export default function HomePage() {
               <div className="grain absolute inset-0" />
               <div className="relative grid gap-12 p-10 md:p-16 lg:grid-cols-[1.25fr_0.9fr] lg:items-center">
                 <div>
-                  <div className="flex items-center gap-4">
-                    <span className="eyebrow">Parlons de votre projet</span>
-                    <span className="mono text-[0.62rem] uppercase tracking-[0.2em] text-cream/50">
-                      Contact — {brand.city}
-                    </span>
-                  </div>
+                  <span className="eyebrow">Parlons de votre projet</span>
                   <h2 className="display-title mt-6 text-[clamp(2.4rem,5.5vw,4.4rem)] text-cream text-balance leading-[1.05]">
                     La tradition, <span className="gold-text display-italic">partagée avec vous</span>
                   </h2>
@@ -695,7 +534,7 @@ export default function HomePage() {
                     </Link>
                   </div>
                 </div>
-                <div className="glass rounded-[4px] border border-cream/15 p-7 backdrop-blur-lg">
+                <div className="glass rounded-[2rem] border border-cream/15 p-7 backdrop-blur-lg">
                   <p className="field-label mb-3">Contact direct</p>
                   <a
                     href={brand.phoneHref}
