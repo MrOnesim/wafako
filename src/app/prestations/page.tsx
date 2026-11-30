@@ -114,7 +114,7 @@ export default function PrestationsPage() {
             Vos événements, <span className="gold-text display-italic">notre savoir-faire</span>
           </>
         }
-        description="WA FÀ-KÒ accompagne les moments de vie avec des boissons traditionnelles, des coffrets composés et des accessoires en location. Un devis sur mesure pour chaque manifestation."
+        description="Nous donnons vie à vos événements à travers des prestations de buffets traditionnels, des boissons authentiques et des assortiments d'amuse-bouches. Nous mettons notre savoir-faire au service de vos réceptions pour faire de chaque rencontre un véritable moment de plaisir et de partage."
         image="/images/coffret-celebration.jpg"
         imageAlt="Prestation événementielle WA FÀ-KÒ avec boissons et calebasses"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "Prestations" }]}
@@ -214,8 +214,7 @@ export default function PrestationsPage() {
                 </div>
               </div>
               <p className="lede-dark mt-6 max-w-2xl leading-[1.9]">
-                De la convivialité essentielle à l’immersion totale : nos buffets font vivre vos invités
-                au rythme de nos traditions, saveurs, boissons, présentation et service compris.
+                Nous donnons vie à vos événements à travers des prestations de buffets traditionnels, des boissons authentiques et des assortiments d&apos;amuse-bouches. Nous mettons notre savoir-faire au service de vos réceptions pour faire de chaque rencontre un véritable moment de plaisir et de partage.
               </p>
             </Reveal>
             <Reveal delay={0.12}>

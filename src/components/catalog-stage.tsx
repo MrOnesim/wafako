@@ -88,15 +88,14 @@ function CatalogIntro({
     <div className="relative">
       <span className="eyebrow">La collection WA FÀ-KÒ</span>
       <h2 className="display-title mt-5 text-[clamp(2.6rem,4.8vw,4.5rem)] leading-[1.03] text-cream text-balance">
-        Trois boissons.
+        Elle fait dialoguer
         <br />
-        Quatre coffrets.
+        authenticité et modernité
         <br />
-        <span className="gold-text shimmer-text display-italic">Une tradition.</span>
+        <span className="gold-text shimmer-text display-italic">dans un univers où chaque détail a son importance.</span>
       </h2>
       <p className="lede mt-6 max-w-xl">
-        Du goût du quotidien à l’art de recevoir : faites défiler pour découvrir nos boissons et les quatre
-        coffrets XWÉ FÀ.
+        Parce que chaque moment mérite une expérience particulière, WEFA se décline en quatre formules :
       </p>
 
       {isInteractive ? (

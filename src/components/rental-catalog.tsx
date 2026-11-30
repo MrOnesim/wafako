@@ -120,7 +120,6 @@ export function RentalCatalog({ accessories }: { accessories: Accessory[] }) {
                   ))}
                 </ul>
                 <div className="mt-auto pt-6 border-t border-cream/10">
-                  <p className="text-xs font-bold uppercase tracking-wider text-gold/85 mb-4">{accessory.tariff}</p>
                   <button
                     type="button"
                     onClick={() => openRequest(accessory)}

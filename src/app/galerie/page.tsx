@@ -32,7 +32,7 @@ export default function GaleriePage() {
             La galerie des <span className="gold-text display-italic">moments partagés</span>
           </>
         }
-        description="Boissons, coffrets, accessoires artisanaux et instants de célébration : parcourez l’univers WA FÀ-KÒ, filtrez par thème et cliquez pour agrandir."
+        description="Inspirée de la richesse de notre patrimoine, cette collection célèbre les saveurs, les rencontres et les moments de partage."
         image="/images/coffret-celebration.jpg"
         imageAlt="Coffret Célébration WA FÀ-KÒ entouré de calebasses"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "Galerie" }]}

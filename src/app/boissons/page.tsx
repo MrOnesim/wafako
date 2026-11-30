@@ -33,7 +33,7 @@ export default function BoissonsPage() {
             Nos boissons, <span className="gold-text display-italic">mémoire et plaisir</span>
           </>
         }
-        description="Découvrez les profils des trois boissons WA FÀ-KÒ et demandez à l’équipe les informations nécessaires avant votre commande."
+        description="Inspirée de la richesse de notre patrimoine, cette collection célèbre les saveurs, les rencontres et les moments de partage."
         image="/images/Tchakpalo.jpeg"
         imageAlt="Boisson traditionnelle Tchakpalo vivi dans un récipient en terre cuite"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "Nos boissons" }]}

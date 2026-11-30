@@ -159,7 +159,7 @@ export const accessories: Accessory[] = [
     shortDescription: "Des récipients naturels qui donnent au service son geste et sa présence.",
     description:
       "Calebasses polies, coupelles et grands bols sélectionnés pour les buffets, dégustations et mises en scène traditionnelles. Chaque pièce apporte une matière vivante et authentique à votre événement.",
-    tariff: "Tarif de location sur devis",
+    tariff: "3500 F : Une calebasse + petit support + couvercle + cuillère.",
     image: "/images/accessoires-calebasses.jpg",
     imageAlt: "Collection de calebasses artisanales sur une table sombre",
     conditions: [
@@ -174,7 +174,7 @@ export const accessories: Accessory[] = [
     shortDescription: "La fraîcheur de l’argile et le charme d’un service façonné à la main.",
     description:
       "Petits verres, gobelets et pichets en terre cuite pour servir les boissons traditionnelles avec élégance. Un ensemble idéal pour une table d’honneur ou un coin dégustation.",
-    tariff: "Tarif de location sur devis",
+    tariff: "200 F : Gobelet en terre cuite, assiette en terre cuite, petite calebasse à boire, éventail.",
     image: "/images/accessoires-terre-cuite.jpg",
     imageAlt: "Verres et pichets en terre cuite disposés sur une étoffe ocre",
     conditions: [
@@ -189,7 +189,7 @@ export const accessories: Accessory[] = [
     shortDescription: "Plateaux, raffia et éléments de mise en scène pour un buffet mémorable.",
     description:
       "Un ensemble coordonné de plateaux, nappages et accessoires pour composer un espace de dégustation à l’identité WA FÀ-KÒ, en cohérence avec vos boissons et votre événement.",
-    tariff: "Tarif de location sur devis",
+    tariff: "500 F : Panier pour amuse-bouche, petit bol pour amuse-bouche, petite marmite en terre cuite, grande assiette en terre cuite, petit cropote.",
     image: "/images/coffret-celebration.jpg",
     imageAlt: "Composition de présentation traditionnelle avec calebasses et boissons",
     conditions: [
@@ -239,6 +239,23 @@ export const services: Service[] = [
   },
 ];
 
+export const rentalTariffs = [
+  "200 F : Gobelet en terre cuite, assiette en terre cuite, petite calebasse à boire, éventail.",
+  "500 F : Panier pour amuse-bouche, petit bol pour amuse-bouche, petite marmite en terre cuite, grande assiette en terre cuite, petit cropote.",
+  "1 000 F : Bol pour amuse-bouche, marmite en terre cuite, grand cropote, plateau simple.",
+  "1 500 F : Grands plateaux, girafe pour servir à boire.",
+  "2 500 F : Grand bol pour amuse-bouche, grande marmite.",
+  "3 500 F : Grosse marmite.",
+  "3500 F : Une calebasse + petit support + couvercle + cuillère.",
+  "5000 F: Une grande calebasse + grand support + couvercle + cuillère.",
+] as const;
+
+export const rentalTariffNote =
+  "Les tarifs indiqués sont les prix de location par pièce, sauf pour les ensembles précisés.";
+
+export const rentalComboNote =
+  "Pour vos événements, nous pouvons également vous proposer des combos adaptés à vos besoins et à votre budget.";
+
 export function findDrink(slug: string) {
   return drinks.find((drink) => drink.slug === slug);
 }
@@ -273,18 +290,17 @@ export type XweFaCoffret = {
 export const xweFaCoffrets: XweFaCoffret[] = [
   {
     slug: "coffret-solo",
-    name: "Coffret Solo",
-    subtitle: "Votre instant à vous",
+    name: "Dǒ ayi do — Solo",
+    subtitle: "L'instant rien qu'à soi",
     shortDescription:
-      "Une pause qui sort de l’ordinaire. Boissons traditionnelles et accessoires pour un moment de dégustation unique, rien qu’à soi.",
+      "Parce qu'il est important de s'accorder du temps, Dǒ ayi do invite à ralentir, à se retrouver et à savourer un moment de plaisir en toute simplicité.",
     description:
-      "Pensé pour celles et ceux qui aiment savourer les petits plaisirs de la vie, le coffret Solo réunit l’univers de nos boissons traditionnelles et des accessoires soigneusement sélectionnés pour créer un moment de dégustation unique. Pour un dîner en tête-à-tête avec soi-même, une soirée tranquille à la maison ou simplement une envie de se faire plaisir, le coffret Solo apporte une touche d’authenticité et d’élégance à votre instant.",
-    story:
-      "Un coffret pour ralentir, savourer et profiter pleinement de l’instant présent. Le coffret Solo est né de l’envie de redonner à nos traditions la place qu’elles méritent dans nos moments les plus personnels.",
+      "Parce qu'il est important de s'accorder du temps, Dǒ ayi do invite à ralentir, à se retrouver et à savourer un moment de plaisir en toute simplicité. Une expérience pensée pour une personne, pour profiter pleinement de l'instant présent.",
+    story: "Une autre façon de célébrer ce qui fait notre richesse.",
     priceLabel: "Prix sur confirmation",
     image: "/images/coffret-decouverte.jpg",
     gallery: ["/images/coffret-decouverte.jpg", "/images/Atan.jpeg", "/images/accessoires-calebasses.jpg"],
-    imageAlt: "Coffret Solo XWÉ FÀ — dégustation personnelle",
+    imageAlt: "Dǒ ayi do — Solo XWÉ FÀ — dégustation personnelle",
     accent: "Solo",
     contents: [
       { name: "Atan tchéké", quantity: "1 bouteille", detail: "La boisson douce de la sélection." },
@@ -298,19 +314,19 @@ export const xweFaCoffrets: XweFaCoffret[] = [
   },
   {
     slug: "coffret-couple",
-    name: "Coffret Couple",
-    subtitle: "Votre moment à deux",
+    name: "Webɔ webɔ — Duo",
+    subtitle: "Le plaisir d'être à deux",
     shortDescription:
-      "Pour vos instants de complicité, dîners romantiques et escapades. Boissons traditionnelles, calebasses et accessoires pour une expérience authentique et pleine de charme.",
+      "Il y a des moments qui prennent une autre dimension lorsqu'ils sont partagés avec une personne spéciale.",
     description:
-      "Et si vous transformiez un simple moment à deux en un souvenir précieux ? Le coffret Couple de XWÉ FÀ a été imaginé pour accompagner vos instants de complicité, vos dîners romantiques, vos escapades et ces petites surprises qui font plaisir. Avec ses boissons traditionnelles, ses calebasses et ses accessoires, il vous invite à partager une expérience différente, authentique et pleine de charme.",
+      "Il y a des moments qui prennent une autre dimension lorsqu'ils sont partagés avec une personne spéciale. Webɔ webɔ célèbre la complicité, les liens et ces instants précieux à vivre à deux, entre amis ou en amoureux.",
     story:
-      "Pour surprendre votre partenaire, célébrer votre histoire ou simplement profiter d’un moment loin du quotidien, choisissez un coffret qui célèbre le plaisir d’être ensemble. Deux personnes, une belle attention et un moment à partager.",
+      "WEFA porte une vision : celle de traditions vivantes, qui continuent de nous rassembler et de nous ressembler.",
     priceLabel: "Prix sur confirmation",
     image: "/images/coffret-heritage.jpg",
     gallery: ["/images/coffret-heritage.jpg", "/images/Tchakpalo.jpeg", "/images/accessoires-terre-cuite.jpg"],
-    imageAlt: "Coffret Couple XWÉ FÀ — moment à deux",
-    accent: "Couple",
+    imageAlt: "Webɔ webɔ — Duo XWÉ FÀ — moment à deux",
+    accent: "Duo",
     contents: [
       { name: "Sélection de boissons traditionnelles", quantity: "2 bouteilles", detail: "Sélection définie selon les boissons disponibles au moment de la commande." },
       { name: "Calebasses de dégustation", quantity: "2 pièces", detail: "Pour un service partagé, en tête-à-tête." },
@@ -323,18 +339,18 @@ export const xweFaCoffrets: XweFaCoffret[] = [
   },
   {
     slug: "coffret-groupe",
-    name: "Coffret Groupe",
-    subtitle: "Le plaisir de partager",
+    name: "Vivo tín sá — Groupe",
+    subtitle: "Le bonheur d'être ensemble",
     shortDescription:
-      "Pour vos retrouvailles entre amis, vos sorties et vos moments de détente. Boissons traditionnelles, calebasses et accessoires pour la convivialité.",
+      "Les meilleurs souvenirs naissent souvent autour des moments partagés.",
     description:
-      "Les meilleurs moments sont souvent ceux que l’on partage. Le coffret Groupe est conçu pour accompagner vos retrouvailles entre amis, vos sorties, vos moments de détente et toutes ces occasions où l’on aime se réunir autour de quelque chose de bon. Il associe nos boissons traditionnelles à des calebasses et des accessoires qui invitent à la découverte et à la convivialité. À la plage, après une activité sportive ou lors d’un rassemblement entre proches, il apporte une touche originale à vos moments partagés.",
+      "Les meilleurs souvenirs naissent souvent autour des moments partagés. Vivo tín sá est une invitation à se retrouver à cinq, à échanger, à rire et à profiter ensemble de beaux instants de convivialité.",
     story:
-      "Plus qu’un coffret, c’est une invitation à se retrouver, à faire découvrir nos traditions et à créer ensemble de beaux souvenirs. Le coffret Groupe célèbre le plaisir d’offrir et la richesse de nos traditions.",
+      "Inspirée de la richesse de notre patrimoine, cette collection célèbre les saveurs, les rencontres et les moments de partage.",
     priceLabel: "Prix sur confirmation",
     image: "/images/coffret-celebration.jpg",
     gallery: ["/images/coffret-celebration.jpg", "/images/gallery-evenement-1.jpg", "/images/accessoires-calebasses.jpg"],
-    imageAlt: "Coffret Groupe XWÉ FÀ — partage entre amis",
+    imageAlt: "Vivo tín sá — Groupe XWÉ FÀ — partage entre amis",
     accent: "Groupe",
     contents: [
       { name: "Sélection de boissons traditionnelles", quantity: "3 bouteilles", detail: "Sélection définie selon les boissons disponibles au moment de la commande." },
@@ -348,18 +364,17 @@ export const xweFaCoffrets: XweFaCoffret[] = [
   },
   {
     slug: "coffret-groupe-prestige",
-    name: "Coffret Groupe Prestige",
-    subtitle: "Recevoir avec distinction",
-    shortDescription:
-      "Pour les occasions où chaque détail compte. Boissons, calebasses et accessoires pour une réception élégante jusqu’à 10 personnes.",
+    name: "Jǒnɔyítɛn — Prestige",
+    subtitle: "L'art de recevoir avec distinction",
+    shortDescription: "Recevoir est tout un art.",
     description:
-      "Pour les occasions où chaque détail compte, découvrez le coffret Groupe Prestige. Pensé pour les réceptions et les moments de partage jusqu’à dix personnes, il apporte une touche d’élégance et d’authenticité à vos dîners privés, rencontres entre collaborateurs et réceptions entre invités de marque. Ses boissons traditionnelles, ses calebasses et ses accessoires sont réunis pour vous permettre de proposer une expérience qui valorise notre patrimoine tout en soignant l’art de recevoir.",
+      "Recevoir est tout un art. Jǒnɔyítɛn célèbre l'hospitalité, l'élégance et le plaisir de faire plaisir. Une expérience pensée pour accueillir et partager des moments privilégiés avec jusqu'à dix personnes.",
     story:
-      "Que vous organisiez un dîner traditionnel chic, une réception privée ou un moment spécial avec vos partenaires, le coffret Groupe Prestige vous aide à créer une ambiance distinctive et à offrir à vos invités une découverte qui sort de l’ordinaire. Recevez autrement. Partagez notre patrimoine. Laissez une impression mémorable.",
+      "Elle fait dialoguer authenticité et modernité dans un univers où chaque détail a son importance.",
     priceLabel: "Prix sur confirmation",
     image: "/images/coffret-heritage.jpg",
     gallery: ["/images/coffret-heritage.jpg", "/images/gallery-detail-2.jpg", "/images/accessoires-terre-cuite.jpg"],
-    imageAlt: "Coffret Groupe Prestige XWÉ FÀ — réception élégante",
+    imageAlt: "Jǒnɔyítɛn — Prestige XWÉ FÀ — réception élégante",
     accent: "Prestige",
     contents: [
       { name: "Sélection de boissons traditionnelles", quantity: "5 bouteilles", detail: "Sélection définie selon les boissons disponibles au moment de la commande." },

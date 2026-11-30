@@ -9,7 +9,12 @@ import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { VideoPlayer } from "@/components/video-player";
 import { WhatsAppLink } from "@/components/whatsapp-link";
-import { accessories } from "@/data/catalog";
+import {
+  accessories,
+  rentalComboNote,
+  rentalTariffNote,
+  rentalTariffs,
+} from "@/data/catalog";
 import { buildGeneralMessage } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
@@ -35,13 +40,13 @@ export default function LocationPage() {
             Les accessoires qui donnent <span className="gold-text display-italic">l’âme de la fête</span>
           </>
         }
-        description="Calebasses, verres en terre cuite, plateaux et éléments de présentation : composez un service traditionnel et élégant pour votre événement à Cotonou."
+        description="Les tarifs indiqués sont les prix de location par pièce, sauf pour les ensembles précisés."
         image="/images/accessoires-calebasses.jpg"
         imageAlt="Calebasses traditionnelles proposées à la location par WA FÀ-KÒ"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "Location" }]}
         stats={[
           { value: "03", label: "Univers" },
-          { value: "Sur devis", label: "Tarifs" },
+          { value: "200 F", label: "Par pièce" },
           { value: "Cotonou", label: "Bénin" },
         ]}
         actions={
@@ -93,22 +98,36 @@ export default function LocationPage() {
         </div>
       </section>
 
-      <section className="section-light relative overflow-hidden border-t border-cocoa/10 pb-28">
+      <section id="tarifs" className="section-light relative overflow-hidden border-t border-cocoa/10 pb-28 scroll-mt-24">
         <div className="pattern-diamonds-dark pattern-fade absolute inset-0 opacity-50" />
-        <div className="shell">
-          <Reveal className="panel-light flex flex-col items-start gap-6 p-8 lg:p-12 md:flex-row md:items-center md:justify-between relative overflow-hidden">
-            <div className="max-w-3xl relative z-10">
-              <span className="eyebrow eyebrow-dark">Une offre sur mesure</span>
-              <h2 className="font-display mt-5 text-[clamp(2rem,4vw,3rem)] leading-tight text-heading">
-                Les tarifs et les disponibilités sont confirmés avec WA FÀ-KÒ.
-              </h2>
-              <p className="mt-4 text-sm leading-7 text-cocoa/70">
-                Chaque événement a ses quantités, sa durée et son lieu. Votre demande détaillée permet à l’équipe
-                de vous répondre avec un devis et des conditions adaptées.
-              </p>
-            </div>
-            <div className="flex h-18 w-18 shrink-0 items-center justify-center rounded-[2rem] border border-amber/25 bg-amber/8 text-amber relative z-10">
-              <ShieldCheck size={30} />
+        <div className="shell relative">
+          <Reveal>
+            <span className="eyebrow eyebrow-dark">Location · Tarifs</span>
+            <h2 className="font-display mt-5 text-[clamp(2rem,4vw,3rem)] leading-tight text-heading">
+              TARIFS DE LOCATION – WA FÀ-KÔ
+            </h2>
+            <p className="lede-dark mt-5 max-w-3xl leading-relaxed">Voici nos tarifs de location de matériel :</p>
+          </Reveal>
+
+          <div className="mt-12 grid gap-4 md:grid-cols-2">
+            {rentalTariffs.map((tariff, index) => (
+              <Reveal key={tariff} delay={index * 0.05} className="h-full">
+                <div className="card-light h-full p-6">
+                  <p className="text-sm leading-7 text-cocoa/75">{tariff}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal delay={0.1}>
+            <div className="panel-light mt-10 flex flex-col gap-6 p-8 lg:flex-row lg:items-center lg:justify-between lg:p-12">
+              <div className="max-w-3xl space-y-4 text-sm leading-7 text-cocoa/75">
+                <p>{rentalTariffNote}</p>
+                <p>{rentalComboNote}</p>
+              </div>
+              <div className="flex h-18 w-18 shrink-0 items-center justify-center rounded-[2rem] border border-amber/25 bg-amber/8 text-amber">
+                <ShieldCheck size={30} />
+              </div>
             </div>
           </Reveal>
         </div>

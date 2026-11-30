@@ -14,11 +14,11 @@ import { buildGeneralMessage } from "@/lib/whatsapp";
 export const metadata: Metadata = {
   title: "XWÉ FÀ — Collection d'expériences",
   description:
-    "Quatre coffrets WA FÀ-KÒ pour découvrir les boissons traditionnelles béninoises : Solo, Couple, Groupe et Groupe Prestige.",
+    "WEFA est une invitation à redécouvrir la beauté de nos traditions et le plaisir de les faire vivre au quotidien.",
   alternates: { canonical: "/xwe-fa" },
   openGraph: {
     title: "XWÉ FÀ — Collection d'expériences | WA FÀ-KÒ",
-    description: "Quatre coffrets de boissons traditionnelles béninoises, à découvrir ou à offrir.",
+    description: "Une autre façon de célébrer ce qui fait notre richesse.",
     url: "/xwe-fa",
     images: ["/images/coffret-heritage.jpg"],
   },
@@ -28,18 +28,18 @@ export default function XweFaPage() {
   return (
     <>
       <PageHero
-        eyebrow="XWÉ FÀ · Coffrets"
+        eyebrow="XWÉ FÀ · WEFA"
         title={
           <>
             Des coffrets inspirés des <span className="gold-text display-italic">traditions béninoises</span>
           </>
         }
-        description="Quatre formats — Solo, Couple, Groupe et Groupe Prestige — réunissent des boissons traditionnelles et des objets artisanaux à découvrir ou à offrir."
+        description="WEFA est une invitation à redécouvrir la beauté de nos traditions et le plaisir de les faire vivre au quotidien."
         image="/images/xwe-fa.jpeg"
         imageAlt="Collection XWÉ FÀ — coffrets d'expériences WA FÀ-KÒ"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "XWÉ FÀ" }]}
         stats={[
-          { value: "04", label: "Coffrets d'expérience" },
+          { value: "04", label: "Formules WEFA" },
           { value: "01 à 10", label: "Personnes" },
           { value: "Cotonou", label: "Bénin" },
         ]}
@@ -52,7 +52,7 @@ export default function XweFaPage() {
           </>
         }
       />
-      <MarqueeBand items={["XWÉ FÀ", "Coffret Solo", "Coffret Couple", "Coffret Groupe", "Coffret Groupe Prestige", "Nos traditions en mouvement", "Cotonou · Bénin"]} />
+      <MarqueeBand items={["WEFA", "Dǒ ayi do", "Webɔ webɔ", "Vivo tín sá", "Jǒnɔyítɛn", "Nos traditions en mouvement", "Cotonou · Bénin"]} />
 
       {/* ═══════════ MANIFESTE ═══════════ */}
       <section className="section-space relative overflow-hidden">
@@ -62,8 +62,7 @@ export default function XweFaPage() {
             <div className="max-w-3xl">
               <span className="eyebrow">XWÉ FÀ, manifeste</span>
               <h2 className="display-title mt-6 text-[clamp(2.4rem,5vw,4rem)] text-cream text-balance leading-[1.05]">
-                Et si nous faisions de nos traditions une{" "}
-                <span className="gold-text display-italic">expérience inoubliable</span> ?
+                Une autre façon de <span className="gold-text display-italic">célébrer ce qui fait notre richesse.</span>
               </h2>
             </div>
           </Reveal>
@@ -72,18 +71,14 @@ export default function XweFaPage() {
             <Reveal>
               <div className="panel p-8 lg:p-10">
                 <p className="lede leading-relaxed">
-                  Il y a des moments qui méritent mieux que l’ordinaire. Un dîner que l’on prépare avec amour.
-                  Une escapade à deux que l’on attend avec impatience. Des amis que l’on réunit pour rire, échanger
-                  et refaire le monde. Des personnes qui comptent, à qui l’on souhaite offrir bien plus qu’un cadeau.
+                  Inspirée de la richesse de notre patrimoine, cette collection célèbre les saveurs, les rencontres et les moments de partage.
                 </p>
               </div>
             </Reveal>
             <Reveal delay={0.1}>
               <div className="panel p-8 lg:p-10">
                 <p className="lede leading-relaxed">
-                  Et si, au cœur de ces moments, nous redonnions à nos traditions la place qu’elles méritent ?
-                  C’est de cette envie qu’est née XWÉ FÀ, une collection d’expériences imaginée par WA FÀ-KÒ pour
-                  faire vivre notre patrimoine autrement.
+                  Elle fait dialoguer authenticité et modernité dans un univers où chaque détail a son importance.
                 </p>
               </div>
             </Reveal>
@@ -92,13 +87,10 @@ export default function XweFaPage() {
           <Reveal delay={0.15}>
             <div className="mt-12 max-w-3xl">
               <p className="lede leading-relaxed">
-                Imaginez un coffret soigneusement présenté, que l’on découvre avec curiosité. Des boissons traditionnelles
-                qui éveillent les souvenirs et invitent à la découverte. Des calebasses et des objets qui portent une
-                part de notre savoir-faire. Des détails pensés pour transformer une simple occasion en un moment qui a du sens.
+                WEFA porte une vision : celle de traditions vivantes, qui continuent de nous rassembler et de nous ressembler.
               </p>
               <p className="lede mt-6 leading-relaxed">
-                XWÉ FÀ, c’est le plaisir de se préparer un instant rien qu’à soi, de surprendre la personne que l’on aime,
-                de retrouver ses amis autour d’une belle expérience ou de recevoir ses invités avec distinction.
+                Les meilleurs souvenirs naissent souvent autour des moments partagés.
               </p>
             </div>
           </Reveal>
@@ -111,8 +103,8 @@ export default function XweFaPage() {
         <div className="shell relative">
           <SectionHeading
             eyebrow="La collection XWÉ FÀ"
-            title={<>Quatre coffrets pour <span className="gold-text display-italic">différents moments</span></>}
-            description="Du Coffret Solo au Groupe Prestige, choisissez le format qui vous convient. La composition et les modalités se précisent avec l’équipe avant confirmation."
+            title={<>Parce que chaque moment mérite une expérience particulière, <span className="gold-text display-italic">WEFA se décline en quatre formules :</span></>}
+            description="WEFA est une invitation à redécouvrir la beauté de nos traditions et le plaisir de les faire vivre au quotidien."
             action={
               <Link href="/xwe-fa/coffret-solo" className="btn btn-gold">
                 <Gift size={18} /> Découvrir la collection
@@ -148,16 +140,16 @@ export default function XweFaPage() {
             <div className="max-w-3xl">
               <span className="eyebrow">Au-delà des produits</span>
               <h2 className="display-title mt-6 text-[clamp(2.4rem,5vw,4rem)] text-cream text-balance">
-                Ce n’est pas seulement ce que l’on trouve dans le coffret. C’est <span className="gold-text display-italic">ce que l’on en fait</span>.
+                Elle fait dialoguer <span className="gold-text display-italic">authenticité et modernité dans un univers où chaque détail a son importance.</span>
               </h2>
             </div>
           </Reveal>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { title: "Les conversations", text: "Qui commencent autour de la dégustation." },
-              { title: "Les sourires", text: "Qui se partagent en découvrant nos traditions." },
-              { title: "Les souvenirs", text: "Qui se créent et se transmettent." },
-              { title: "La fierté", text: "De faire découvrir notre patrimoine autrement." },
+              { title: "Dǒ ayi do", text: "L'instant rien qu'à soi" },
+              { title: "Webɔ webɔ", text: "Le plaisir d'être à deux" },
+              { title: "Vivo tín sá", text: "Le bonheur d'être ensemble" },
+              { title: "Jǒnɔyítɛn", text: "L'art de recevoir avec distinction" },
             ].map((item, index) => (
               <Reveal key={item.title} delay={index * 0.07} className="h-full">
                 <div className="card-dark card-hover card-shine flex h-full flex-col p-7">
@@ -171,9 +163,7 @@ export default function XweFaPage() {
           <Reveal delay={0.15}>
             <div className="mt-12 max-w-3xl">
               <p className="lede leading-relaxed">
-                Parce que nos traditions ne sont pas seulement des souvenirs du passé. Elles ont aussi leur place
-                dans nos plus beaux moments d’aujourd’hui. Avec XWÉ FÀ, offrez plus qu’un coffret. Offrez une
-                expérience à découvrir, un moment à partager et un patrimoine à faire vivre.
+                WEFA porte une vision : celle de traditions vivantes, qui continuent de nous rassembler et de nous ressembler.
               </p>
             </div>
           </Reveal>
@@ -198,11 +188,10 @@ export default function XweFaPage() {
                 <div>
                   <span className="eyebrow">Coffrets XWÉ FÀ</span>
                   <h2 className="display-title mt-6 text-[clamp(2.4rem,5.5vw,4.4rem)] text-cream text-balance leading-[1.05]">
-                    Quatre coffrets pour <span className="gold-text display-italic">vos moments à partager</span>
+                    Une autre façon de <span className="gold-text display-italic">célébrer ce qui fait notre richesse.</span>
                   </h2>
                   <p className="lede mt-7 max-w-xl leading-relaxed">
-                    Un dîner traditionnel chic, une réception privée ou un moment spécial avec vos partenaires :
-                    XWÉ FÀ vous aide à créer une ambiance distinctive.
+                    Parce que chaque moment mérite une expérience particulière, WEFA se décline en quatre formules :
                   </p>
                   <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
                     <WhatsAppLink
@@ -219,19 +208,19 @@ export default function XweFaPage() {
                   <ul className="space-y-4 text-sm leading-7 text-cream/75">
                     <li className="flex items-start gap-3">
                       <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-gold" />
-                      <span><strong className="text-cream">Coffret Solo</strong>, votre instant à vous</span>
+                      <span><strong className="text-cream">Dǒ ayi do — Solo</strong>, L&apos;instant rien qu&apos;à soi</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-gold" />
-                      <span><strong className="text-cream">Coffret Couple</strong>, votre moment à deux</span>
+                      <span><strong className="text-cream">Webɔ webɔ — Duo</strong>, Le plaisir d&apos;être à deux</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-gold" />
-                      <span><strong className="text-cream">Coffret Groupe</strong>, le plaisir de partager</span>
+                      <span><strong className="text-cream">Vivo tín sá — Groupe</strong>, Le bonheur d&apos;être ensemble</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-gold" />
-                      <span><strong className="text-cream">Coffret Groupe Prestige</strong>, recevoir avec distinction</span>
+                      <span><strong className="text-cream">Jǒnɔyítɛn — Prestige</strong>, L&apos;art de recevoir avec distinction</span>
                     </li>
                   </ul>
                 </div>

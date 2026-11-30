@@ -59,7 +59,7 @@ export default function AProposPage() {
             La tradition dans <span className="gold-text display-italic">chaque dégustation</span>
           </>
         }
-        description="WA FÀ-KÒ valorise le patrimoine culturel béninois à travers les boissons traditionnelles, les coffrets, les prestations et la location d’accessoires. Découvrez notre histoire et contactez-nous."
+        description="WEFA porte une vision : celle de traditions vivantes, qui continuent de nous rassembler et de nous ressembler."
         image="/images/hero-image.jpg"
         imageAlt="Univers traditionnel et chaleureux des boissons WA FÀ-KÒ"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "À propos & contact" }]}
@@ -87,14 +87,10 @@ export default function AProposPage() {
             </h2>
             <div className="lede-dark mt-8 max-w-xl space-y-6">
               <p>
-                WA FÀ-KÒ est une marque installée à Cotonou qui place les boissons traditionnelles béninoises au cœur
-                de son projet. Elle les présente comme un patrimoine vivant : des recettes, des gestes de service et
-                des moments de convivialité à faire découvrir.
+                WEFA est une invitation à redécouvrir la beauté de nos traditions et le plaisir de les faire vivre au quotidien.
               </p>
               <p>
-                Autour d’Atan tchéké, de Tchakpalo vivi et de Tchoukoutou boss, la maison développe une offre
-                complète : commercialisation de boissons, coffrets composés, livraison, prestations événementielles
-                et location d’accessoires traditionnels.
+                Inspirée de la richesse de notre patrimoine, cette collection célèbre les saveurs, les rencontres et les moments de partage.
               </p>
             </div>
           </Reveal>
@@ -104,17 +100,17 @@ export default function AProposPage() {
               {
                 icon: BookOpen,
                 title: "Notre mission",
-                text: "Valoriser les boissons traditionnelles béninoises et les rendre accessibles dans une expérience contemporaine.",
+                text: "Elle fait dialoguer authenticité et modernité dans un univers où chaque détail a son importance.",
               },
               {
                 icon: Users,
                 title: "Notre vision",
-                text: "Faire de WA FÀ-KÒ une référence durable du patrimoine gustatif et de la convivialité au Bénin.",
+                text: "WEFA porte une vision : celle de traditions vivantes, qui continuent de nous rassembler et de nous ressembler.",
               },
               {
                 icon: HeartHandshake,
                 title: "Notre engagement",
-                text: "Respecter les traditions, privilégier le partage et confirmer au client des informations fiables.",
+                text: "Une autre façon de célébrer ce qui fait notre richesse.",
               },
               {
                 icon: MapPin,
@@ -157,7 +153,7 @@ export default function AProposPage() {
           <SectionHeading
             eyebrow="Nos prestations"
             title={<>Vos événements, <span className="text-amber">notre savoir-faire</span></>}
-            description="WA FÀ-KÒ accompagne les moments de vie avec des boissons, des accessoires et une présentation adaptée à chaque manifestation."
+            description="Nous donnons vie à vos événements à travers des prestations de buffets traditionnels, des boissons authentiques et des assortiments d'amuse-bouches. Nous mettons notre savoir-faire au service de vos réceptions pour faire de chaque rencontre un véritable moment de plaisir et de partage."
           />
           <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service, index) => {
