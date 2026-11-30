@@ -5,9 +5,9 @@
 | Projet | Site vitrine et catalogue en ligne de WA FÀ-KÒ |
 | Commanditaire | WA FÀ-KÒ, entreprise béninoise de boissons traditionnelles (Cotonou, Bénin) |
 | Objet | Définir les objectifs, contenus, fonctionnalités, contraintes et critères de recette du site |
-| Version | 3.3 — 30 novembre 2026 |
+| Version | 3.4 — 30 novembre 2026 |
 | Statut | Document de référence (site déjà déployé en production) |
-| Dernière révision | Rendu plus imposant : hero fixe, titres surdimensionnés, bande manifeste inversée, chiffres architecturaux, tarifs en tableau typographique et CTA final isolé |
+| Dernière révision | Suppression des signes visuels et rédactionnels évoquant une génération automatique : traits décoratifs devant les titres, séparateurs `·`, bloc CTA dupliqué, libellés génériques, avis fictifs et état « 0 avis » |
 | Lieu de diffusion | https://wa-fa-ko-website.vercel.app |
 
 ---
@@ -534,3 +534,4 @@ Pour le prestataire : nom, date et signature ...................................
 | 3.1 | 30 novembre 2026 | Refonte de la section catalogue : scène éditoriale épinglée (7 créations), index cliquable, copie corrigée, repli mobile et reduced-motion |
 | 3.2 | 30 novembre 2026 | Remplacement de la copie marketing visible par les phrases exactes transmises : collection WEFA sur `/xwe-fa` et fiches, citation buffets sur `/prestations`, tarifs de location complets sur `/location`, harmonisation des pages accueil, boissons, galerie et à propos ; slugs, redirections et prix boissons inchangés |
 | 3.3 | 30 novembre 2026 | Rendu plus imposant : hero fixe en parallaxe (fin du diaporama), titres surdimensionnés, bande manifeste inversée or/encre sur `/xwe-fa`, chiffres architecturaux derrière les titres (`04`, `03`, `01 à 10`), tarifs de location en tableau typographique, respiration accrue entre les sections, animation unique par écran et CTA final isolé |
+| 3.4 | 30 novembre 2026 | Retrait de tous les signes perçus comme générés automatiquement : traits dorés `::before`/`::after` devant les sur-titres et variantes associées, séparateurs `·` dans les libellés, doublon de CTA sur `/galerie`, phrases marketing répétées, libellés modèles (« Formule 01 », « Comment ça marche », etc.), symbole `₣` remplacé par `03`, avis de démonstration supprimés de l'API et de la base, état vide explicite à la place de « 0 avis · Cotonou » et de la note « — ». Les phrases source validées, les slugs, les redirections 308 et les prix boissons restent inchangés |
