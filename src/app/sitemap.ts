@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { drinks, giftBoxes, xweFaCoffrets } from "@/data/catalog";
+import { drinks, xweFaCoffrets } from "@/data/catalog";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://wa-fa-ko-website.vercel.app";
 
@@ -9,8 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     { path: "", priority: 1, changeFrequency: "weekly" },
     { path: "/boissons", priority: 0.9, changeFrequency: "weekly" },
-    { path: "/coffrets", priority: 1, changeFrequency: "weekly" },
-    { path: "/xwe-fa", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/xwe-fa", priority: 1, changeFrequency: "weekly" },
     { path: "/prestations", priority: 0.8, changeFrequency: "monthly" },
     { path: "/location", priority: 0.8, changeFrequency: "monthly" },
     { path: "/galerie", priority: 0.7, changeFrequency: "monthly" },
@@ -31,12 +30,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.7,
-    })),
-    ...giftBoxes.map((giftBox) => ({
-      url: `${siteUrl}/coffrets/${giftBox.slug}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.9,
     })),
     ...xweFaCoffrets.map((coffret) => ({
       url: `${siteUrl}/xwe-fa/${coffret.slug}`,

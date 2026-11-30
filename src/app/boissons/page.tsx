@@ -45,7 +45,7 @@ export default function BoissonsPage() {
         actions={
           <>
             <WhatsAppLink message={buildGeneralMessage("le catalogue des boissons")} label="Commander une boisson" />
-            <Link href="/coffrets" className="btn btn-outline">Découvrir les coffrets <ArrowRight size={16} /></Link>
+            <Link href="/xwe-fa" className="btn btn-outline">Découvrir les coffrets <ArrowRight size={16} /></Link>
           </>
         }
       />
@@ -65,7 +65,7 @@ export default function BoissonsPage() {
               </p>
             </Reveal>
             <Reveal delay={0.1} className="shrink-0">
-              <Link href="/coffrets" className="btn btn-outline-dark">
+              <Link href="/xwe-fa" className="btn btn-outline-dark">
                 Découvrir les coffrets <ArrowRight size={16} />
               </Link>
             </Reveal>
@@ -217,7 +217,7 @@ export default function BoissonsPage() {
               </h2>
               <p className="lede mt-4 max-w-xl">Nos coffrets réunissent plusieurs boissons et accessoires dans une composition soignée.</p>
             </div>
-            <Link href="/coffrets" className="btn btn-gold">
+            <Link href="/xwe-fa" className="btn btn-gold">
               <Gift size={18} /> Voir les coffrets
             </Link>
           </Reveal>

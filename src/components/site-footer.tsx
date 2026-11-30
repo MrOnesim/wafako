@@ -34,7 +34,7 @@ export function SiteFooter() {
             >
               <WhatsAppIcon size={17} /> Commander sur WhatsApp
             </a>
-            <Link href="/coffrets" className="btn btn-outline">
+            <Link href="/xwe-fa" className="btn btn-outline">
               Voir les coffrets <ArrowRight size={16} />
             </Link>
           </div>

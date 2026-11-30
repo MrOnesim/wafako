@@ -5,9 +5,9 @@
 | Projet | Site vitrine et catalogue en ligne de WA FÀ-KÒ |
 | Commanditaire | WA FÀ-KÒ, entreprise béninoise de boissons traditionnelles (Cotonou, Bénin) |
 | Objet | Définir les objectifs, contenus, fonctionnalités, contraintes et critères de recette du site |
-| Version | 2.3 — 24 novembre 2026 |
+| Version | 3.0 — 30 novembre 2026 |
 | Statut | Document de référence (site déjà déployé en production) |
-| Dernière révision | Accueil restauré au design d'origine ; clauses contractuelles et validation ; palette assainie et contrastes corrigés |
+| Dernière révision | Refonte complète de l'accueil (noir/or + animations fortes), commande directe avec Fedapay, retrait de l'espace « coffrets » autonome au profit de XWÉ FÀ seul |
 | Lieu de diffusion | https://wa-fa-ko-website.vercel.app |
 
 ---
@@ -37,10 +37,10 @@ Le présent cahier des charges a pour but de servir de **référentiel complet**
 | Objectif | Indicateur de réussite |
 |---|---|
 | Être trouvé sur Google sur le nom de marque et les requêtes métier | Présence dans les résultats pour « wafako », « boissons traditionnelles Cotonou », « coffret cadeau Bénin », etc. ; score SEO Lighthouse 100 |
-| Présenter l'offre de manière claire et premium | 20 pages publiées, catalogue et tarifs consultables sans demande préalable |
+| Présenter l'offre de manière claire et premium | 16 pages publiées, catalogue et tarifs consultables sans demande préalable |
 | Générer des prises de contact qualifiées | Boutons WhatsApp sur chaque page, messages pré-remplis selon le produit/formule, formulaire de contact |
 | Servir de support commercial pour les prestations | 3 formules buffet détaillées (contenu, tarif, conditions) avec réservation WhatsApp directe |
-| Refléter l'identité culturelle de la marque | Accueil noir/or premium conservé ; inserts éditoriaux « Le Dossier » limités aux pages Tarifs et Prestations |
+| Refléter l'identité culturelle de la marque | Accueil noir/or premium et animé (parallaxe, révélations mot à mot, rail horizontal, récit collant) ; coffrets réunis sur XWÉ FÀ seul ; inserts « Le Dossier » limités aux pages Tarifs et Prestations |
 | Être accessible et rapide sur mobile | Responsive 320 px → 1920 px, accessibilité Lighthouse ≥ 95, vidéos compressées à prévoir |
 
 ### 2.3 Cibles
@@ -57,7 +57,8 @@ Le présent cahier des charges a pour but de servir de **référentiel complet**
 ### 3.1 Périmètre principal — site vitrine
 
 - Site public responsive, en **français**, sans espace client obligatoire pour consulter les contenus.
-- Présentation de l'entreprise, des 3 boissons, des 3 coffrets classiques, des 4 coffrets XWÉ FÀ, des 3 formules buffet, de la location d'accessoires, de la galerie et des témoignages.
+- Présentation de l'entreprise, des 3 boissons, des 4 coffrets XWÉ FÀ (seul espace coffrets du site), des 3 formules buffet, de la location d'accessoires, de la galerie et des témoignages.
+- Commande directe : ajout au panier depuis les fiches boissons et XWÉ FÀ, sous-total exact pour les boissons, tunnel de commande unifié, paiement en ligne via Fedapay (carte bancaire et mobile money) ou confirmation WhatsApp.
 - Tarifs affichés publiquement (détail, grossistes, formules buffet).
 - Prise de contact : WhatsApp ( lien direct avec message pré-rempli ), téléphone, e-mail, formulaire.
 - Référencement naturel : métadonnées, données structurées, sitemap, robots.txt, Search Console.
@@ -65,30 +66,26 @@ Le présent cahier des charges a pour but de servir de **référentiel complet**
 
 ### 3.2 Modules annexes déjà livrés (hors cœur vitrine)
 
-Panier persistant (localStorage), comptes clients et administrateurs (NextAuth), tableau de bord admin, export CSV des commandes, génération de factures PDF, rappels automatiques par cron, intégrations Stripe / SMTP / Twilio / WhatsApp Business (clés en attente pour la plupart). Ces modules restent accessibles mais ne doivent pas nuire à la simplicité perçue du site vitrine (notamment : **aucun bouton panier dans la barre de navigation**).
+Panier persistant (localStorage) avec sous-total et gestion des articles sur devis, comptes clients et administrateurs (NextAuth), tableau de bord admin, export CSV des commandes, génération de factures PDF, rappels automatiques par cron, intégrations Fedapay / SMTP / Twilio / WhatsApp Business (clés en attente). Le Stripe initial reste en place mais n'est plus proposé au public. Ces modules ne doivent pas nuire à la simplicité perçue du site vitrine (notamment : **aucun bouton panier dans la barre de navigation**).
 
 ### 3.3 Hors périmètre / à réserver
 
-- Paiement en ligne réellement actif (nécessite les clés Stripe définitives et la validation des produits).
+- Paiement en ligne réellement actif (nécessite la clé secrète Fedapay définitive et le compte marchand validé ; mode sandbox par défaut tant que `FEDAPAY_ENV` n'est pas `live`).
 - CRM, facturation récurrente, espace revendeur dédié.
 - Application mobile, multilingue, moteur de recherche interne avancé.
 - Achat d'images ou de photos Google Maps (interdit par les conditions d'utilisation) : les visuels doivent être fournis par l'entreprise.
 
 ---
 
-## 4. Arborescence du site (20 URLs indexables)
+## 4. Arborescence du site (16 URLs indexables)
 
 ```
-/                            Accueil — design noir/or d'origine (restauré)
+/                            Accueil — refonte noir/or, animations fortes et commande directe
 /boissons                    Catalogue + tarifs détail et grossistes
 /boissons/atan-tcheke        Fiche Atan tchéké
 /boissons/tchakpalo-vivi     Fiche Tchakpalo vivi
 /boissons/tchoukoutou-boss   Fiche Tchoukoutou boss
-/coffrets                    Coffrets classiques (3)
-/coffrets/coffret-decouverte
-/coffrets/coffret-heritage
-/coffrets/coffret-celebration
-/xwe-fa                      Collection XWÉ FÀ (manifeste + 4 coffrets)
+/xwe-fa                      Collection XWÉ FÀ (seul espace coffrets : manifeste + 4 coffrets)
 /xwe-fa/coffret-solo
 /xwe-fa/coffret-couple       (nouveauté)
 /xwe-fa/coffret-groupe
@@ -102,6 +99,8 @@ Panier persistant (localStorage), comptes clients et administrateurs (NextAuth),
 ```
 
 Pages fonctionnelles complémentaires (non indexées prioritaires) : `/commande`, `/panier`, `/connexion`, `/inscription`, `/compte`, `/paiement/succes`, routes API (auth, commandes, cron, newsletter).
+
+Anciennes URLs `/coffrets`, `/coffrets/coffret-decouverte`, `/coffrets/coffret-heritage` et `/coffrets/coffret-celebration` : **redirection permanente (308)** vers `/xwe-fa` et les coffrets XWÉ FÀ équivalents. Aucun contenu dupliqué n'est conservé.
 
 ---
 
@@ -152,13 +151,9 @@ Trois boissons, avec photographie dédiée, fiche détaillée, profil gustatif, 
 
 > Une quatrième boisson, **Adoyo Kabo**, apparaît dans les formules buffet sans figurer au catalogue public. À publier ou non selon la décision du commanditaire.
 
-### 5.3 Coffrets classiques (collection générale)
+### 5.3 Anciens coffrets classiques — collection retirée
 
-| Coffret | Positionnement | Contenu indicatif |
-|---|---|---|
-| Coffret Découverte | L'essentiel | 2 boissons + 1 calebasse, présentation raffia |
-| Coffret Héritage | Le plus complet | 3 boissons + 2 verres en terre cuite + panier raffia |
-| Coffret Célébration | Pour recevoir | 4 boissons + 6 calebasses + plateau de présentation |
+Les trois anciens coffrets (« Découverte », « Héritage », « Célébration ») ne constituent plus un espace distinct : leurs visuels sont réutilisés dans XWÉ FÀ et les URL historiques redirigent vers `/xwe-fa`. Toute la communication commerciale sur les coffrets passe désormais par la collection XWÉ FÀ, afin d'éviter la duplication de contenu.
 
 ### 5.4 Collection XWÉ FÀ — « Bien plus qu'un coffret, une expérience à vivre »
 
@@ -303,21 +298,23 @@ Règle : ne jamais descendre sous **60 % d'opacité** pour un texte crème sur f
 | Typographie corps | Manrope (400–800), variable `--font-sans` |
 | Icônes | Lucide React + SVG officiels des marques ; aucun emoji |
 | Vidéos | Lecture au clic uniquement, jamais d'autoplay, cadrage sans coupe de tête |
-| Décoration | Sobriété : pas de gold shimmer, pas de débordement graphique |
+| Décoration | Reflets dorés animés (`shimmer-text`) réservés aux titres clés ; pas de débordement graphique, pas d'emoji |
 
 ### 7.2 Rythme des sections (accueil)
 
-1. Hero plein écran — diaporama d'images (`hero-image.jpg`) + titre et appels à l'action
+1. Hero plein écran — diaporama d'images, titre révélé mot à mot, carte flottante en 3D et compteurs animés
 2. Bandeau défilant — noms des boissons et des services
-3. **01 · Boissons** — trois cartes produits (section claire lin)
-4. **02 · Notre maison** — histoire, mission et valeurs (section claire)
-5. Insert **XWÉ FÀ** — collection de quatre coffrets (dégradé encre/cacao)
-6. **03 · Coffrets** — trois coffrets classiques (encre)
-7. Vidéo de présentation — lecteur contrôlé (nuit)
-8. Galerie — visuels de l'univers WA FÀ-KÒ (encre)
-9. Prestations — services événementiels (nuit)
-10. Témoignages — insert sombre
-11. CTA final / contact — visuel coffret et coordonnées (encre)
+3. Bande de signature — tradition, XWÉ FÀ, événements, livraison
+4. **Rail horizontal épinglé** — cinq cartes (3 boissons + 2 coffrets XWÉ FÀ) défilant au scroll, avec indication de progression
+5. Ligne marquee inversée — signature « La tradition dans chaque dégustation »
+6. **Récit collant** — trois chapitres (le geste, la matière, le partage) avec images en fondu au scroll ; cartes empilées sur mobile
+7. **XWÉ FÀ en parallaxe** — grand visuel en mouvement, titre animé et accès à la collection
+8. Galerie — cartes inclinées au survol (TiltCard)
+9. Vidéo de présentation — lecteur contrôlé, aucun autoplay
+10. **Commande directe** — trois étapes, moyens de paiement Fedapay (carte, MTN Moov, Celtiis) et WhatsApp, accès au panier
+11. Prestations — services événementiels (nuit)
+12. Témoignages — insert sombre
+13. CTA final / contact — visuel en parallaxe et coordonnées (encre)
 
 ### 7.3 Inserts « Le Dossier » — pages secondaires uniquement
 
@@ -347,8 +344,9 @@ Règle : l'or n'est jamais utilisé dans ces inserts papier ; il reste réservé
 | Novembre 2026 | Design « Le Dossier » appliqué à l'accueil (commit `3a26a99`) | Essai non retenu |
 | 24 novembre 2026 | Accueil restauré à son design noir/or d'origine (commit `ccf2f46`) | **Version retenue** |
 | 24 novembre 2026 | « Le Dossier » conservé sur les seules pages Tarifs et Prestations | **Version retenue** |
+| 30 novembre 2026 | Refonte complète de l'accueil : noir/or conservé, motions fortes (parallaxe, rail horizontal, récit collant, titres mot à mot, TiltCard), commande directe et Fedapay | **Version retenue** |
 
-Toute évolution future de l'accueil doit partir du design noir/or, sauf validation écrite contraire du commanditaire.
+Toute évolution future de l'accueil doit partir du design noir/or animé, sauf validation écrite contraire du commanditaire. Le style « Le Dossier » reste interdit sur l'accueil.
 
 ### 7.5 Assainissement de la palette — actions réalisées
 
@@ -375,20 +373,20 @@ Règle pour toute évolution : ajouter d'abord la teinte à la charte (section 7
 |---|---|
 | Framework | Next.js 16.2.6 (App Router, Turbopack), React 19.2.6, TypeScript 5.9 |
 | Styles | Tailwind CSS 4.1 + CSS custom (`globals.css`), polices `next/font` (Fraunces, Manrope) |
-| Animations | Framer Motion 14 (révélations, crossfade hero) avec respect de `prefers-reduced-motion` |
+| Animations | Framer Motion 14 (révélations mot à mot, crossfade hero, parallaxe `useScroll`, rail horizontal épinglé, récit collant, compteurs, TiltCard) avec respect de `prefers-reduced-motion` et repli mobile |
 | Icônes | Lucide React + SVG officiels des marques |
 | Base de données | PostgreSQL Neon (Drizzle ORM), schéma pushé |
 | Authentification | NextAuth v5 bêta, bcrypt |
-| Paiement / notifications | Stripe, Nodemailer (SMTP), Twilio, WhatsApp Business (clés à fournir) |
+| Paiement / notifications | Fedapay (carte + mobile money, API REST + callback serveur), Nodemailer (SMTP), Twilio, WhatsApp Business (clés à fournir) ; ancien Stripe conservé hors parcours public |
 | Hébergement | Vercel (déploiement production, `vercel.json` avec cron quotidien `0 8 * * *`) |
 | Images | Uniquement des fichiers locaux dans `public/images/` ; optimisation Next Image (AVIF/WebP), cache 1 an |
 | Sécurité | En-têtes `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS ; rate limit mémoire 60 req/min/IP ; `.env` exclu de Git |
-| SEO | `Organization`, `WebSite` (SearchAction), `Store` en JSON-LD ; **aucun `Product` sans prix valide** ; sitemap 20 URLs ; robots.txt ; vérification GSC (fichier + meta) |
+| SEO | `Organization`, `WebSite` (SearchAction), `Store` en JSON-LD ; **aucun `Product` sans prix valide** ; sitemap 16 URLs ; redirects 308 des anciennes URLs `/coffrets` ; robots.txt ; vérification GSC (fichier + meta) |
 | Qualité | `npm run build`, `npm run lint`, `npm run typecheck` sans erreur ; Lighthouse SEO 100 / Best Practices 100 / Accessibilité ≥ 95 |
 
 ### 8.1 Variables d'environnement attendues
 
-`DATABASE_URL`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `NEXT_PUBLIC_SITE_URL`, `STRIPE_SECRET_KEY`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `ADMIN_EMAIL`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`, `SMS_API_URL`, `SMS_API_KEY`, `SMS_FROM`, `WHATSAPP_BUSINESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_VERIFY_TOKEN`, `CRON_SECRET`, `REMINDER_DAYS_AFTER`.
+`DATABASE_URL`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `NEXT_PUBLIC_SITE_URL`, `FEDAPAY_SECRET_KEY`, `FEDAPAY_ENV` (`sandbox` par défaut, `live` en production), `STRIPE_SECRET_KEY` (legacy), `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `ADMIN_EMAIL`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`, `SMS_API_URL`, `SMS_API_KEY`, `SMS_FROM`, `WHATSAPP_BUSINESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_VERIFY_TOKEN`, `CRON_SECRET`, `REMINDER_DAYS_AFTER`.
 
 ---
 
@@ -397,7 +395,7 @@ Règle pour toute évolution : ajouter d'abord la teinte à la charte (section 7
 Le site est considéré conforme lorsque :
 
 1. Toutes les URLs de l'arborescence répondent en **HTTP 200** (vérifié en production).
-2. Le sitemap contient **20 URLs**, dont `/xwe-fa/coffret-couple`, et est soumis dans Google Search Console.
+2. Le sitemap contient **16 URLs**, dont `/xwe-fa/coffret-couple`, et aucune URL `/coffrets` ; les anciennes URLs `/coffrets*` répondent en **308** vers `/xwe-fa*`. Le sitemap est soumis dans Google Search Console.
 3. Le build de production passe sur Vercel (le bug transitoire Turbopack/`next/font/google` peut nécessiter un second essai).
 4. Les tarifs détail et grossistes et les 3 formules buffet sont visibles sans authentification.
 5. Aucune vidéo ne démarre automatiquement ; les boutons Lecture/Pause fonctionnent ; les têtes ne sont pas coupées.
@@ -407,6 +405,9 @@ Le site est considéré conforme lorsque :
 9. Lighthouse : SEO 100, Best Practices 100, Accessibilité ≥ 95.
 10. Les données structurées ne contiennent que des types valides (pas de `Product` incomplet).
 11. Les boutons WhatsApp ouvrent une conversation pré-remplie avec le bon message (produit, formule, demande générale).
+12. Le panier affiche un sous-total exact pour les boissons, garde les coffrets XWÉ FÀ « sur devis », et le tunnel `/commande` propose Fedapay ou la confirmation WhatsApp sans prix caché.
+13. Les animations fortes restent lisibles et performantes : `prefers-reduced-motion` désactive les mouvements, le rail et le récit collant deviennent des cartes empilées sous 768 px, aucune vidéo ne démarre seule.
+14. Les anciennes URLs `/coffrets` ne génèrent plus de contenu dupliqué : navigation, pied de page, fiches produits et sitemap ne contiennent aucun lien interne vers ces routes.
 
 ---
 
@@ -415,7 +416,7 @@ Le site est considéré conforme lorsque :
 | Phase | Livrable |
 |---|---|
 | 1. Cadrage | Validation de ce cahier, de l'orthographe du nom, de l'adresse et des visuels |
-| 2. Design | Accueil noir/or validé (design historique) + inserts « Le Dossier » sur Tarifs/Prestations, maquettes desktop/mobile, composants |
+| 2. Design | Accueil noir/or refondu et animé (parallaxe, rail horizontal, récit collant, commande directe) + inserts « Le Dossier » sur Tarifs/Prestations, maquettes desktop/mobile, composants |
 | 3. Intégration | Pages vitrine, catalogue, tarifs, XWÉ FÀ, prestations, galerie, location |
 | 4. Contenus | Textes définitifs, photos, vidéos, traduction des sous-titres si besoin |
 | 5. SEO & technique | Métadonnées, JSON-LD, sitemap, GSC, sécurité, performance |
@@ -434,7 +435,8 @@ Le site est considéré conforme lorsque :
 | Photos supplémentaires (produits, événements, équipe) — **jamais de photos Google Maps** | Commanditaire | Qualité visuelle |
 | Compression des vidéos (~12 Mo) en 720p | Prestataire | Temps de chargement |
 | Placeholders flous sur les images | Prestataire | Perception de vitesse |
-| Clés réelles Stripe / SMTP / Twilio / WhatsApp Business | Commanditaire | Activation des modules transactionnels |
+| Clé secrète Fedapay réelle + compte marchand activé (`FEDAPAY_ENV=live`) | Commanditaire | Activation du paiement en ligne réel (sinon sandbox) |
+| Clés réelles SMTP / Twilio / WhatsApp Business | Commanditaire | Activation des notifications transactionnelles |
 | Création du 1ᵉʳ utilisateur `role="admin"` dans Neon | Commanditaire / Prestataire | Accès au back-office |
 | Rich snippets `Product`/`Offer` avec les vrais prix | Prestataire | Affichage des prix dans Google (à faire valider après recette des erreurs GSC précédentes) |
 | Relecture juridique des mentions légales et de la politique de confidentialité | Commanditaire | Conformité |
@@ -449,10 +451,10 @@ Le site est considéré conforme lorsque :
 | Livrable | Prestataire | Commanditaire |
 |---|---|---|
 | Cadrage et contenus | Conseiller, structurer, rédiger les textes manquants | Fournir les textes officiels, les photos, valider l'orthographe du nom et l'adresse |
-| Design | Produire les maquettes et composants | Valider l'accueil noir/or et les inserts papier avant intégration |
-| Intégration des 20 pages | Développer, tester sur mobile et desktop | Relire les contenus et signaler les écarts |
-| Hébergement et domaine | Configurer Vercel, le cron et les variables d'environnement | Fournir l'accès au projet Vercel, le nom de domaine et les accès DNS |
-| Services tiers (Stripe, SMTP, Twilio, WhatsApp) | Intégrer les clés | Fournir les clés définitives et valider les comptes marchands |
+| Design | Produire les maquettes et composants | Valider l'accueil noir/or animé et les inserts papier avant intégration |
+| Intégration des 16 pages | Développer, tester sur mobile et desktop | Relire les contenus et signaler les écarts |
+| Hébergement et domaine | Configurer Vercel, le cron et les variables d'environnement (dont Fedapay) | Fournir l'accès au projet Vercel, le nom de domaine et les accès DNS |
+| Services tiers (Fedapay, SMTP, Twilio, WhatsApp) | Intégrer les clés et le callback | Fournir les clés définitives et valider les comptes marchands |
 | Référencement | Métadonnées, JSON-LD, sitemap, robots.txt, GSC | Valider la propriété GSC et soumettre le sitemap |
 | Recette et mise en ligne | Fournir la checklist, corriger les anomalies, déployer | Exécuter la recette, signer la validation, demander l'indexation |
 
@@ -483,9 +485,10 @@ Le code source, la charte graphique et les contenus livrés appartiennent au com
 
 | Livrable | Date de remise | Date de validation | Nom / fonction | Signature | Commentaires |
 |---|---|---|---|---|---|
-| Cahier des charges v2.1 | | | | | |
-| Accueil noir/or restauré | | | | | |
-| Pages catalogue, tarifs, XWÉ FÀ | | | | | |
+| Cahier des charges v3.0 | | | | | |
+| Accueil noir/or refondu et animé | | | | | |
+| Panier, commande directe et Fedapay | | | | | |
+| Pages catalogue, tarifs, XWÉ FÀ (coffrets unifiés) | | | | | |
 | Formules buffet et location | | | | | |
 | SEO, sitemap, Search Console | | | | | |
 | Recette finale et mise en ligne | | | | | |
@@ -513,7 +516,8 @@ Pour le prestataire : nom, date et signature ...................................
 
 - Textes et descriptions transmis par le commanditaire (collection XWÉ FÀ, tarifs boissons, formules buffet et conditions NB).
 - Catalogue de données de l'application : `src/data/catalog.ts`, `src/data/gallery.ts`.
-- Direction artistique : `src/app/globals.css` (palette noir/or + bloc « LE DOSSIER »), `src/app/page.tsx` (accueil noir/or restauré), `src/app/boissons/page.tsx` et `src/app/prestations/page.tsx` (inserts « Le Dossier »).
+- Direction artistique : `src/app/globals.css` (palette noir/or + bloc « LE DOSSIER »), `src/components/motion-kit.tsx` (animations réutilisables), `src/app/page.tsx` (accueil noir/or animé), `src/app/boissons/page.tsx` et `src/app/prestations/page.tsx` (inserts « Le Dossier »).
+- Configuration des paiements : `src/lib/fedapay.ts`, `src/app/api/payment/fedapay/`, `docs/FEDAPAY.md`.
 - Configuration de production : `next.config.ts`, `vercel.json`, `src/app/sitemap.ts`, `middleware.ts`, `src/app/layout.tsx`.
 
 ## Annexe C — Historique des versions
@@ -525,3 +529,4 @@ Pour le prestataire : nom, date et signature ...................................
 | 2.1 | 24 novembre 2026 | Correction après décision du commanditaire : accueil noir/or restauré, « Le Dossier » limité à `/boissons` et `/prestations`, ajout des responsabilités, garantie, maintenance, validation et signature |
 | 2.2 | 24 novembre 2026 | Audit couleur : palette complète (tokens, rôles, usages), contrastes WCAG mesurés, règle d'opacité, plan d'assainissement des 38 valeurs hexadécimales constatées |
 | 2.3 | 24 novembre 2026 | Application de l'assainissement : tokens fonctionnels, suppression des couleurs en dur, contraste ambre corrigé, `color-scheme` adapté aux sections claires, `themeColor` aligné |
+| 3.0 | 30 novembre 2026 | Refonte complète de l'accueil noir/or (parallaxe, rail horizontal, récit collant, titres animés, TiltCard), commande directe et paiement Fedapay, suppression de l'espace `/coffrets` au profit de XWÉ FÀ seul avec redirections 308, documentation mise à jour |

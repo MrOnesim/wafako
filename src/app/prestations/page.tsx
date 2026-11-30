@@ -126,7 +126,7 @@ export default function PrestationsPage() {
         actions={
           <>
             <WhatsAppLink message={buildGeneralMessage("une prestation événementielle")} label="Demander un devis" />
-            <Link href="/coffrets" className="btn btn-outline">
+            <Link href="/xwe-fa" className="btn btn-outline">
               <Gift size={16} /> Voir les coffrets
             </Link>
           </>

@@ -4,6 +4,15 @@ import { eq, count, sql } from "drizzle-orm";
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import {
+  CheckCircle2,
+  Clock3,
+  Download,
+  FileSpreadsheet,
+  ShoppingBag,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 
 export default async function AdminDashboardPage() {
   const session = await auth();
@@ -39,10 +48,10 @@ export default async function AdminDashboardPage() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard title="Commandes totales" value={totalOrders[0].count} icon="📦" color="text-gold" />
-        <StatCard title="Clients" value={totalUsers[0].count} icon="👥" color="text-cream" />
-        <StatCard title="En attente" value={pendingOrders[0].count} icon="⏳" color="text-goldlight" />
-        <StatCard title="Confirmées" value={confirmedOrders[0].count} icon="✅" color="text-gold" />
+        <StatCard title="Commandes totales" value={totalOrders[0].count} icon={ShoppingBag} color="text-gold" />
+        <StatCard title="Clients" value={totalUsers[0].count} icon={Users} color="text-cream" />
+        <StatCard title="En attente" value={pendingOrders[0].count} icon={Clock3} color="text-goldlight" />
+        <StatCard title="Confirmées" value={confirmedOrders[0].count} icon={CheckCircle2} color="text-gold" />
       </div>
 
       <div className="bg-night/40 border border-cream/10 rounded-[2rem] p-6">
@@ -54,7 +63,7 @@ export default async function AdminDashboardPage() {
             rel="noopener noreferrer"
             className="px-5 py-2.5 rounded-xl border border-gold/30 bg-gold/6 text-gold text-sm font-bold hover:bg-gold hover:text-ink transition-colors flex items-center gap-2"
           >
-            📊 Exporter les commandes (CSV)
+            <FileSpreadsheet size={16} /> Exporter les commandes (CSV)
           </a>
           <a
             href="/api/export/users"
@@ -62,7 +71,7 @@ export default async function AdminDashboardPage() {
             rel="noopener noreferrer"
             className="px-5 py-2.5 rounded-xl border border-cream/20 text-cream text-sm font-bold hover:border-gold hover:text-gold transition-colors flex items-center gap-2"
           >
-            👥 Exporter les clients (CSV)
+            <Download size={16} /> Exporter les clients (CSV)
           </a>
         </div>
       </div>
@@ -104,7 +113,7 @@ export default async function AdminDashboardPage() {
   );
 }
 
-function StatCard({ title, value, icon, color }: { title: string; value: number; icon: string; color: string }) {
+function StatCard({ title, value, icon: Icon, color }: { title: string; value: number; icon: LucideIcon; color: string }) {
   return (
     <div className="p-5 rounded-[2rem] border border-cream/10 bg-night/60">
       <div className="flex items-center justify-between">
@@ -112,7 +121,7 @@ function StatCard({ title, value, icon, color }: { title: string; value: number;
           <p className="text-cream/50 text-xs font-bold uppercase tracking-wider">{title}</p>
           <p className="font-display text-2xl font-bold text-cream mt-1">{value}</p>
         </div>
-        <div className="text-2xl">{icon}</div>
+        <div className={color}><Icon size={28} strokeWidth={1.6} /></div>
       </div>
     </div>
   );

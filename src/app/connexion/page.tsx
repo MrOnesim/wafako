@@ -81,7 +81,7 @@ export default function SignInPage() {
             </button>
           </form>
           <p className="mt-6 text-center text-sm text-cream/60">
-            Vous n'avez pas encore de compte ?{" "}
+            Vous n’avez pas encore de compte ?{" "}
             <Link href="/inscription" className="text-gold font-bold underline underline-offset-4">
               Créez votre compte
             </Link>

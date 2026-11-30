@@ -267,7 +267,7 @@ export default function AProposPage() {
                   {brand.deliveryArea} Les frais de livraison sont communiqués selon le quartier ; le retrait se fait
                   sur rendez-vous à Cotonou.
                 </p>
-                <Link href="/coffrets" className="link-line mt-6 block">
+                <Link href="/xwe-fa" className="link-line mt-6 block">
                   <Gift size={15} /> Composer ma commande
                 </Link>
               </div>

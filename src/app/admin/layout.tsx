@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { usePathname } from "next/navigation";
+import { LayoutDashboard, LogOut, ShoppingBag, Users, type LucideIcon } from "lucide-react";
 
-const adminNav = [
-  { href: "/admin", label: "Tableau de bord", icon: "📊" },
-  { href: "/admin/orders", label: "Commandes", icon: "📦" },
-  { href: "/admin/users", label: "Clients", icon: "👥" },
+const adminNav: Array<{ href: string; label: string; icon: LucideIcon }> = [
+  { href: "/admin", label: "Tableau de bord", icon: LayoutDashboard },
+  { href: "/admin/orders", label: "Commandes", icon: ShoppingBag },
+  { href: "/admin/users", label: "Clients", icon: Users },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -33,7 +34,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     : "text-cream/60 hover:text-gold hover:bg-gold/5"
                 }`}
               >
-                <span>{item.icon}</span>
+                <item.icon size={18} />
                 <span className="font-semibold text-sm">{item.label}</span>
               </Link>
             );
@@ -43,7 +44,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               href="/api/auth/signout?callbackUrl=/"
               className="flex items-center gap-3 px-4 py-3 rounded-xl text-cream/60 hover:text-gold transition-colors"
             >
-              🚪 Déconnexion
+              <LogOut size={18} /> Déconnexion
             </Link>
           </div>
         </div>

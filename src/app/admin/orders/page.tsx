@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import { BellRing, FileText, PackageOpen, Smartphone } from "lucide-react";
 
 type Order = {
   id: number;
@@ -112,7 +113,7 @@ export default function AdminOrdersPage() {
           onClick={sendBulkReminder}
           className="px-4 py-2 rounded-xl border border-gold/30 bg-gold/6 text-gold text-xs font-bold hover:bg-gold hover:text-ink transition-colors"
         >
-          📱 Relancer toutes les en attente
+          <BellRing size={15} /> Relancer toutes les en attente
         </button>
       </div>
 
@@ -156,14 +157,14 @@ export default function AdminOrdersPage() {
                       rel="noopener noreferrer"
                       className="flex items-center gap-1 px-3 py-1.5 rounded-xl border border-gold/30 bg-gold/6 text-gold text-xs font-bold hover:bg-gold hover:text-ink transition-colors"
                     >
-                      📄 Facture
+                      <FileText size={14} /> Facture
                     </a>
                     <button
                       onClick={() => sendReminder(order.id)}
                       disabled={order.status !== "pending"}
                       className="flex items-center gap-1 px-3 py-1.5 rounded-xl border border-gold/30 bg-gold/6 text-gold text-xs font-bold hover:bg-gold hover:text-ink transition-colors opacity-70"
                     >
-                      📱 Relancer
+                      <Smartphone size={14} /> Relancer
                     </button>
                     <Link
                       href={`/compte?order=${order.id}`}
@@ -181,7 +182,7 @@ export default function AdminOrdersPage() {
 
       {orders.length === 0 && (
         <div className="text-center py-20 text-cream/60">
-          <div className="text-4xl mb-4">📦</div>
+          <div className="mb-4 text-gold"><PackageOpen size={48} strokeWidth={1.2} /></div>
           <h3 className="font-display text-xl font-semibold text-cream">Aucune commande</h3>
           <p className="text-sm mt-2">Les commandes apparaissent ici dès qu’un client passe commande.</p>
         </div>

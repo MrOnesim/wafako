@@ -2,7 +2,9 @@ import { auth } from "@/auth";
 import { db } from "@/db";
 import { orderRequests } from "@/db/schema";
 import { eq } from "drizzle-orm";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { FileText, Gift, MessageCircle, PackageOpen, ShoppingBag } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { brand } from "@/data/catalog";
 
@@ -44,13 +46,13 @@ export default async function ComptePage() {
 
           {orders.length === 0 ? (
             <div className="mt-10 flex flex-col items-center justify-center text-center">
-              <div className="text-gold text-6xl mb-6">📦</div>
+              <div className="mb-6 text-gold"><PackageOpen size={56} strokeWidth={1.2} /></div>
               <h3 className="font-display text-2xl font-semibold text-cream">Aucune commande pour l’instant</h3>
               <p className="mt-3 text-cream/65">Découvrez nos boissons et coffrets pour passer votre première commande.</p>
               <div className="mt-8">
-                <a href="/" className="btn btn-gold">
+                <Link href="/boissons" className="btn btn-gold">
                   Découvrir le catalogue
-                </a>
+                </Link>
               </div>
             </div>
           ) : (
@@ -61,8 +63,9 @@ export default async function ComptePage() {
                   className="card-dark p-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
                 >
                   <div>
-                    <span className="badge mb-2">
-                      {order.itemType === "coffret" ? "🎁" : "🍹"}
+                    <span className="badge mb-2 inline-flex items-center gap-2">
+                      {order.itemType === "coffret" ? <Gift size={14} /> : <ShoppingBag size={14} />}
+                      {order.itemType === "coffret" ? "Coffret XWÉ FÀ" : "Boisson"}
                     </span>
                     <h3 className="font-display text-xl font-semibold text-cream">{order.itemName}</h3>
                     <p className="mt-1 text-sm text-cream/60">
@@ -82,7 +85,7 @@ export default async function ComptePage() {
                       rel="noopener noreferrer"
                       className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gold/30 bg-gold/6 text-gold text-xs font-bold hover:bg-gold hover:text-ink transition-colors"
                     >
-                      📄 Facture
+                      <FileText size={14} /> Facture
                     </a>
                     <span className="font-display text-lg text-gold">{order.createdAt.toLocaleDateString("fr-FR")}</span>
                   </div>
@@ -106,7 +109,7 @@ export default async function ComptePage() {
               rel="noopener noreferrer"
               className="btn btn-gold"
             >
-              💬 Nous écrire sur WhatsApp
+              <MessageCircle size={17} /> Nous écrire sur WhatsApp
             </a>
           </div>
         </div>

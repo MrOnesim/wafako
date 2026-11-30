@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AddToCart } from "@/components/add-to-cart";
 import { BoxCard } from "@/components/box-card";
 import { Gallery } from "@/components/gallery";
 import { OrderForm } from "@/components/order-form";
@@ -101,7 +102,14 @@ export default async function XweFaDetailPage({ params }: PageProps) {
               </div>
             </div>
 
-            <a href="#commande" className="btn btn-gold mt-9">Découvrir et commander</a>
+            <div className="mt-9 grid gap-3 sm:grid-cols-2">
+              <a href="#commande" className="btn btn-gold">Découvrir et commander</a>
+              <AddToCart itemType="coffret" item={coffret} label="Ajouter au panier" />
+            </div>
+            <p className="mt-3 text-xs leading-6 text-cream/55">
+              Le prix des coffrets XWÉ FÀ est confirmé par WA FÀ-KÒ avant règlement. Le panier regroupe vos
+              coffrets avec vos boissons pour une commande unique.
+            </p>
           </Reveal>
         </div>
       </section>
@@ -226,7 +234,7 @@ export default async function XweFaDetailPage({ params }: PageProps) {
         <div className="shell">
           <h2 className="font-display text-3xl font-semibold text-cream">Explorer les autres coffrets XWÉ FÀ</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {others.map((item, index) => <BoxCard key={item.slug} giftBox={item as any} index={index} />)}
+            {others.map((item, index) => <BoxCard key={item.slug} giftBox={item} index={index} />)}
           </div>
         </div>
       </section>

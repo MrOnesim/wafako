@@ -194,6 +194,11 @@ textarea {
   100% { background-position: 200% center; }
 }
 
+/* Fait circuler le reflet doré sur les titres mis en avant. */
+.shimmer-text {
+  animation: gold-shimmer 8s linear infinite;
+}
+
 /* ---------- Eyebrow ---------- */
 .eyebrow {
   display: inline-flex;

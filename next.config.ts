@@ -9,6 +9,26 @@ const nextConfig: NextConfig = {
     dangerouslyAllowSVG: false,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
+  async redirects() {
+    return [
+      { source: "/coffrets", destination: "/xwe-fa", permanent: true },
+      {
+        source: "/coffrets/coffret-decouverte",
+        destination: "/xwe-fa/coffret-solo",
+        permanent: true,
+      },
+      {
+        source: "/coffrets/coffret-heritage",
+        destination: "/xwe-fa/coffret-couple",
+        permanent: true,
+      },
+      {
+        source: "/coffrets/coffret-celebration",
+        destination: "/xwe-fa/coffret-groupe-prestige",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

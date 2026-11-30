@@ -46,7 +46,7 @@ export default function GaleriePage() {
             <a href="#explorer" className="btn btn-gold">
               <Camera size={16} /> Explorer la galerie
             </a>
-            <Link href="/coffrets" className="btn btn-outline">
+            <Link href="/xwe-fa" className="btn btn-outline">
               Commander un coffret <ArrowRight size={16} />
             </Link>
           </>

@@ -1,94 +1,83 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
+import { ShoppingBag } from "lucide-react";
 import { AddToCart } from "@/components/add-to-cart";
 import { OrderForm } from "@/components/order-form";
-import type { Drink } from "@/data/catalog";
-import type { GiftBox } from "@/data/catalog";
+import { drinkFormatOptions, type Drink } from "@/data/catalog";
 
 export function OrderSectionDrink({ drink }: { drink: Drink }) {
+  const [format, setFormat] = useState<string>(drinkFormatOptions[0].id);
+  const selected = drinkFormatOptions.find((option) => option.id === format) ?? drinkFormatOptions[0];
+  const amount = new Intl.NumberFormat("fr-FR").format(selected.priceXof);
+
   return (
     <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
       <div>
-        <span className="eyebrow">Votre demande</span>
+        <span className="eyebrow">Commande directe</span>
         <h2 className="display-title mt-5 text-[clamp(2.4rem,5vw,4rem)] text-cream text-balance">
-          Une commande <span className="text-gold">simple et confirmée</span>
+          Choisissez votre format, <span className="text-gold">on s’occupe du reste</span>
         </h2>
         <p className="lede mt-5">
-          Indiquez la quantité, choisissez la livraison ou le retrait, puis transmettez votre demande structurée
-          à WA FÀ-KÒ. L’équipe confirme le prix, la disponibilité et les modalités avant la commande.
+          Sélectionnez un format, ajoutez au panier et réglez en ligne avec Fedapay, ou envoyez votre demande
+          structurée à WA FÀ-KÒ. Le prix affiché est le prix appliqué.
         </p>
+
         <div className="panel mt-8 p-6">
-          <h3 className="font-display text-xl text-cream">Ce que confirme l’équipe</h3>
-          <ul className="mt-4 space-y-3 text-sm leading-6 text-cream/65">
-            <li>• Le prix et les formats définitifs</li>
-            <li>• Les disponibilités de la boisson sélectionnée</li>
-            <li>• Le montant de la livraison selon votre quartier</li>
-            <li>• Le lieu et l’horaire en cas de retrait</li>
-          </ul>
+          <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.22em] text-gold">
+            Formats disponibles
+          </p>
+          <div className="mt-4 grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Format de la boisson">
+            {drinkFormatOptions.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                role="radio"
+                aria-checked={format === option.id}
+                onClick={() => setFormat(option.id)}
+                className={`rounded-xl border px-4 py-3 text-left text-sm transition-colors ${
+                  format === option.id
+                    ? "border-gold bg-gold/12 text-cream"
+                    : "border-cream/15 bg-cream/5 text-cream/70 hover:border-gold/50"
+                }`}
+              >
+                <span className="block font-semibold">{option.label}</span>
+                <span className="mt-1 block text-xs text-gold">
+                  {new Intl.NumberFormat("fr-FR").format(option.priceXof)} FCFA
+                </span>
+              </button>
+            ))}
+          </div>
+          <p className="mt-5 text-xs leading-6 text-cream/55">
+            Livraison à Cotonou et environs calculée selon le quartier et confirmée avant expédition.
+          </p>
         </div>
       </div>
+
       <div>
         <OrderForm
           itemType="boisson"
           itemSlug={drink.slug}
           itemName={drink.name}
-          priceLabel={drink.priceLabel}
+          priceLabel={`${amount} FCFA · ${selected.label}`}
           deliveryNote="Frais de livraison communiqués par WA FÀ-KÒ selon votre quartier à Cotonou, avant confirmation."
         />
         <div className="mt-6 rounded-2xl border border-gold/25 bg-gold/6 p-5">
-          <div className="flex items-start gap-3 mb-3">
-            <span className="mt-0.5 shrink-0 text-gold">🚚</span>
+          <div className="mb-3 flex items-start gap-3">
+            <ShoppingBag size={18} className="mt-0.5 shrink-0 text-gold" />
             <span className="text-sm text-cream/80">
-              Ou ajoutez à votre panier pour composer une commande groupée.
+              Ou composez une commande groupée avec paiement en ligne sécurisé.
             </span>
           </div>
-          <AddToCart itemType="boisson" item={drink} />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function OrderSectionBox({ giftBox }: { giftBox: GiftBox }) {
-  return (
-    <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-      <div>
-        <span className="eyebrow">Prise de commande</span>
-        <h2 className="display-title mt-5 text-[clamp(2.4rem,5vw,4rem)] text-cream text-balance">
-          Votre demande, <span className="text-gold">prête à envoyer</span>
-        </h2>
-        <p className="lede mt-5">
-          Renseignez vos informations puis cliquez sur « Commander sur WhatsApp ». Une conversation préremplie
-          s’ouvre avec tous les éléments nécessaires à WA FÀ-KÒ pour confirmer votre commande.
-        </p>
-        <div className="panel mt-8 p-6">
-          <h3 className="font-display text-xl text-cream">Étapes de commande</h3>
-          <ol className="mt-4 space-y-3 text-sm leading-6 text-cream/65">
-            <li>1. Vous consultez la composition et le prix affiché.</li>
-            <li>2. Vous choisissez livraison ou retrait.</li>
-            <li>3. Vous renseignez vos coordonnées et précisions.</li>
-            <li>4. Vous envoyez la demande structurée sur WhatsApp.</li>
-            <li>5. WA FÀ-KÒ confirme disponibilité et modalités.</li>
-          </ol>
-        </div>
-      </div>
-      <div>
-        <OrderForm
-          itemType="coffret"
-          itemSlug={giftBox.slug}
-          itemName={giftBox.name}
-          priceLabel={giftBox.priceLabel}
-          deliveryNote={giftBox.deliveryNote}
-        />
-        <div className="mt-6 rounded-2xl border border-gold/25 bg-gold/6 p-5">
-          <div className="flex items-start gap-3 mb-3">
-            <span className="mt-0.5 shrink-0 text-gold">🎁</span>
-            <span className="text-sm text-cream/80">
-              Ajoutez ce coffret à votre panier pour le combiner avec d’autres articles.
-            </span>
-          </div>
-          <AddToCart itemType="coffret" item={giftBox} />
+          <AddToCart
+            itemType="boisson"
+            item={drink}
+            formatId={selected.id}
+            formatLabel={selected.label}
+            priceXof={selected.priceXof}
+            label="Ajouter au panier"
+          />
         </div>
       </div>
     </div>
@@ -102,7 +91,8 @@ export function CartButton({ label = "Voir mon panier", className }: { label?: s
       className={`btn btn-outline flex items-center gap-2 text-sm ${className || ""}`}
       aria-label={label}
     >
-      🛒 {label}
+      <ShoppingBag size={16} />
+      {label}
     </Link>
   );
 }

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import { Users } from "lucide-react";
 
 type User = {
   id: number;
@@ -75,7 +76,7 @@ export default function AdminUsersPage() {
 
       {users.length === 0 && (
         <div className="text-center py-20 text-cream/60">
-          <div className="text-4xl mb-4">👥</div>
+          <div className="mb-4 text-gold"><Users size={48} strokeWidth={1.2} /></div>
           <h3 className="font-display text-xl font-semibold text-cream">Aucun client</h3>
           <p className="text-sm mt-2">Les comptes clients apparaissent ici dès qu’un utilisateur s’inscrit.</p>
         </div>

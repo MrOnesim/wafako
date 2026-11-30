@@ -8,10 +8,13 @@ export function CustomCursor() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    let cancelled = false;
     // Only show on desktop
-    if (typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches) {
-      setIsVisible(true);
-    }
+    queueMicrotask(() => {
+      if (!cancelled && window.matchMedia("(pointer: fine)").matches) {
+        setIsVisible(true);
+      }
+    });
 
     const handleMouseMove = (e: MouseEvent) => {
       setPosition({ x: e.clientX, y: e.clientY });
@@ -33,6 +36,7 @@ export function CustomCursor() {
     window.addEventListener("mouseover", handleMouseOver);
 
     return () => {
+      cancelled = true;
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseover", handleMouseOver);
     };

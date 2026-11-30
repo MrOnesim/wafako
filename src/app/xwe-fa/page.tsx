@@ -209,7 +209,7 @@ export default function XweFaPage() {
                       message={buildGeneralMessage("la collection XWÉ FÀ")}
                       label="Demander un devis"
                     />
-                    <Link href="/coffrets" className="btn btn-outline">
+                    <Link href="#collection" className="btn btn-outline">
                       <Gift size={18} /> Voir nos coffrets
                     </Link>
                   </div>

@@ -61,5 +61,7 @@ export const orderRequests = pgTable("order_requests", {
   userId: integer("user_id"),
   status: text("status").notNull().default("pending"),
   totalAmount: text("total_amount"),
+  paymentRef: text("payment_ref"),
+  paymentStatus: text("payment_status"),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });

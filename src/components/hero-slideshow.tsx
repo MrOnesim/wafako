@@ -30,11 +30,17 @@ export function HeroSlideshow({
   const [reduceMotion, setReduceMotion] = useState(false);
 
   useEffect(() => {
+    let cancelled = false;
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduceMotion(mq.matches);
     const handler = (e: MediaQueryListEvent) => setReduceMotion(e.matches);
+    queueMicrotask(() => {
+      if (!cancelled) setReduceMotion(mq.matches);
+    });
     mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
+    return () => {
+      cancelled = true;
+      mq.removeEventListener("change", handler);
+    };
   }, []);
 
   useEffect(() => {

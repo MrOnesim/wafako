@@ -17,7 +17,6 @@ export const brand = {
 export const navigation = [
   { href: "/", label: "Accueil" },
   { href: "/boissons", label: "Nos boissons" },
-  { href: "/coffrets", label: "Nos coffrets" },
   { href: "/xwe-fa", label: "XWÉ FÀ" },
   {
     label: "Services",
@@ -140,110 +139,7 @@ export type BoxContent = {
   detail: string;
 };
 
-export type GiftBox = {
-  slug: string;
-  name: string;
-  subtitle: string;
-  shortDescription: string;
-  description: string;
-  story: string;
-  priceLabel: string;
-  image: string;
-  gallery: string[];
-  imageAlt: string;
-  accent: string;
-  contents: BoxContent[];
-  occasions: string[];
-  deliveryNote: string;
-};
-
-export const giftBoxes: GiftBox[] = [
-  {
-    slug: "coffret-decouverte",
-    name: "Coffret Découverte",
-    subtitle: "Une première rencontre avec la tradition",
-    shortDescription: "Une sélection essentielle pour découvrir deux expressions des boissons WA FÀ-KÒ.",
-    description:
-      "Le Coffret Découverte réunit une première sélection de boissons traditionnelles et un accessoire de dégustation. Une composition simple et élégante, idéale pour offrir ou pour initier ses proches à l’univers de la marque.",
-    story:
-      "Pensé comme une invitation, ce coffret met l’accent sur le geste du partage : ouvrir, servir, goûter, puis raconter. Les références exactes des boissons sont confirmées par WA FÀ-KÒ avant expédition.",
-    priceLabel: "Prix sur confirmation",
-    image: "/images/coffret-decouverte.jpg",
-    gallery: [
-      "/images/coffret-decouverte.jpg",
-      "/images/Atan.jpeg",
-      "/images/accessoires-calebasses.jpg",
-    ],
-    imageAlt: "Coffret Découverte WA FÀ-KÒ avec boissons et accessoire traditionnel",
-    accent: "L’essentiel",
-    contents: [
-      { name: "Atan tchéké", quantity: "1 bouteille", detail: "Boisson traditionnelle béninoise." },
-      { name: "Tchakpalo vivi", quantity: "1 bouteille", detail: "Boisson traditionnelle béninoise." },
-      { name: "Calebasse de dégustation", quantity: "1 pièce", detail: "Accessoire artisanal inclus dans la composition." },
-      { name: "Présentation raffinée", quantity: "1 coffret", detail: "Calage en raffia et finitions aux couleurs de la marque." },
-    ],
-    occasions: ["Cadeau d’affaires", "Première découverte", "Visite à Cotonou", "Attention personnelle"],
-    deliveryNote:
-      "Frais de livraison calculés selon le quartier à Cotonou et communiqués par WA FÀ-KÒ avant confirmation. Le retrait s’organise sur rendez-vous.",
-  },
-  {
-    slug: "coffret-heritage",
-    name: "Coffret Héritage",
-    subtitle: "Trois saveurs, un même patrimoine",
-    shortDescription: "Une composition plus complète qui réunit les boissons emblématiques et les gestes de service.",
-    description:
-      "Le Coffret Héritage rassemble les trois boissons phares du catalogue, des accessoires en terre cuite et une présentation en raffia. Il raconte la diversité des saveurs traditionnelles dans un ensemble généreux et soigné.",
-    story:
-      "Ce coffret rend hommage à la transmission : les recettes, les matières, les récipients et le plaisir de servir. Il est conçu pour les cadeaux importants et les tables où l’on prend le temps de partager.",
-    priceLabel: "Prix sur confirmation",
-    image: "/images/coffret-heritage.jpg",
-    gallery: [
-      "/images/coffret-heritage.jpg",
-      "/images/Tchoukoutou.jpeg",
-      "/images/accessoires-terre-cuite.jpg",
-    ],
-    imageAlt: "Coffret Héritage en raffia avec trois boissons et tasses en terre cuite",
-    accent: "Le plus complet",
-    contents: [
-      { name: "Atan tchéké", quantity: "1 bouteille", detail: "La note douce de la sélection." },
-      { name: "Tchakpalo vivi", quantity: "1 bouteille", detail: "La note vive et rafraîchissante." },
-      { name: "Tchoukoutou boss", quantity: "1 bouteille", detail: "La note profonde et céréalière." },
-      { name: "Verres en terre cuite", quantity: "2 pièces", detail: "Accessoires artisanaux pour le service." },
-      { name: "Panier en raffia", quantity: "1 pièce", detail: "Présentation premium et réutilisable." },
-    ],
-    occasions: ["Cadeau de fin d’année", "Anniversaire", "Réception familiale", "Hommage culturel"],
-    deliveryNote:
-      "Frais de livraison calculés selon le quartier à Cotonou et communiqués par WA FÀ-KÒ avant confirmation. Le retrait s’organise sur rendez-vous.",
-  },
-  {
-    slug: "coffret-celebration",
-    name: "Coffret Célébration",
-    subtitle: "La tradition au cœur de la fête",
-    shortDescription: "Un format généreux imaginé pour les grandes tablées et les événements marquants.",
-    description:
-      "Le Coffret Célébration accompagne les moments où l’on se rassemble. Il associe une sélection élargie de boissons, plusieurs calebasses et des éléments de présentation pour créer un véritable point de rencontre autour de la dégustation.",
-    story:
-      "Baptêmes, communions, anniversaires et cérémonies : ce coffret transpose l’esprit des prestations WA FÀ-KÒ dans un ensemble à offrir ou à commander pour son propre événement.",
-    priceLabel: "Prix sur confirmation",
-    image: "/images/coffret-celebration.jpg",
-    gallery: [
-      "/images/coffret-celebration.jpg",
-      "/images/hero-image.jpg",
-      "/images/accessoires-calebasses.jpg",
-    ],
-    imageAlt: "Coffret Célébration avec boissons traditionnelles et calebasses",
-    accent: "Pour recevoir",
-    contents: [
-      { name: "Sélection de boissons traditionnelles", quantity: "4 bouteilles", detail: "Sélection définie selon les boissons disponibles au moment de la commande." },
-      { name: "Calebasses de service", quantity: "6 pièces", detail: "Pour une dégustation partagée." },
-      { name: "Plateau de présentation", quantity: "1 pièce", detail: "Mise en scène traditionnelle et contemporaine." },
-      { name: "Finitions en raffia et tissu ocre", quantity: "1 ensemble", detail: "Habillage soigné du coffret." },
-    ],
-    occasions: ["Baptême", "Communion", "Anniversaire", "Buffet", "Cérémonie"],
-    deliveryNote:
-      "Frais de livraison calculés selon le quartier et le volume de la commande, communiqués par WA FÀ-KÒ avant confirmation. Le retrait s’organise sur rendez-vous.",
-  },
-];
+export type GiftBox = XweFaCoffret;
 
 export type Accessory = {
   slug: string;
@@ -347,10 +243,6 @@ export function findDrink(slug: string) {
   return drinks.find((drink) => drink.slug === slug);
 }
 
-export function findGiftBox(slug: string) {
-  return giftBoxes.find((giftBox) => giftBox.slug === slug);
-}
-
 export function findAccessory(slug: string) {
   return accessories.find((accessory) => accessory.slug === slug);
 }
@@ -367,6 +259,8 @@ export type XweFaCoffret = {
   description: string;
   story: string;
   priceLabel: string;
+  /** Montant FCFA quand le prix est confirmé ; absent tant que WA FÀ-KÒ communique un devis. */
+  priceXof?: number;
   image: string;
   gallery: string[];
   imageAlt: string;
@@ -500,6 +394,52 @@ export const drinkPricing: PriceRow[] = [
   { format: "5 litres avec bidon recyclé", price: "7 500 F" },
   { format: "5 litres avec bidon neuf", price: "8 500 F" },
 ];
+
+/** Formats commandables en ligne, avec leur montant exact en FCFA. */
+export const drinkFormatOptions = [
+  { id: "1l", label: "1 litre", priceXof: 2000 },
+  { id: "3l", label: "3 litres", priceXof: 5000 },
+  { id: "5l-recycle", label: "5 litres — bidon recyclé", priceXof: 7500 },
+  { id: "5l-neuf", label: "5 litres — bidon neuf", priceXof: 8500 },
+] as const;
+
+/**
+ * Prix unitaire serveur d'un article du catalogue. Retourne null tant que le
+ * prix n'est pas confirmé (coffrets XWÉ FÀ) : ces articles restent sur devis.
+ */
+export function resolveItemPriceXof(
+  itemType: "boisson" | "coffret",
+  slug: string,
+  format?: string,
+): number | null {
+  if (itemType === "boisson") {
+    if (!findDrink(slug)) return null;
+    const selected = drinkFormatOptions.find(
+      (option) => option.id === format || option.label === format,
+    );
+    return selected?.priceXof ?? drinkFormatOptions[0].priceXof;
+  }
+
+  const coffret = findXweFaCoffret(slug);
+  return coffret?.priceXof ?? null;
+}
+
+/** Libellé affiché et transmis à Fedapay pour un article du catalogue. */
+export function resolveItemLabel(
+  itemType: "boisson" | "coffret",
+  slug: string,
+  format?: string,
+): string {
+  if (itemType === "boisson") {
+    const drink = findDrink(slug);
+    const selected = drinkFormatOptions.find(
+      (option) => option.id === format || option.label === format,
+    );
+    return `${drink?.name ?? slug}${selected ? ` — ${selected.label}` : ""}`;
+  }
+
+  return findXweFaCoffret(slug)?.name ?? slug;
+}
 
 export const drinkPricingNote =
   "Tarifs valables pour Atan Tchéké, Tchakpalo Vîvî et Tchoukoutou BOSS. WA FÀ-KÒ, la référence en boissons traditionnelles.";
