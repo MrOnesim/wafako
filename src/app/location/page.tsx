@@ -109,14 +109,18 @@ export default function LocationPage() {
             <p className="lede-dark mt-5 max-w-3xl leading-relaxed">Voici nos tarifs de location de matériel :</p>
           </Reveal>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
-            {rentalTariffs.map((tariff, index) => (
-              <Reveal key={tariff} delay={index * 0.05} className="h-full">
-                <div className="card-light h-full p-6">
-                  <p className="text-sm leading-7 text-cocoa/75">{tariff}</p>
-                </div>
-              </Reveal>
-            ))}
+          <div className="tariff-table mt-12">
+            {rentalTariffs.map((tariff, index) => {
+              const [rawPrice, ...labelParts] = tariff.split(":");
+              return (
+                <Reveal key={tariff} delay={index * 0.04}>
+                  <div className="tariff-row">
+                    <span className="tariff-price">{rawPrice.trim()}</span>
+                    <span className="tariff-label">{labelParts.join(":").trim()}</span>
+                  </div>
+                </Reveal>
+              );
+            })}
           </div>
 
           <Reveal delay={0.1}>

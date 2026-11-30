@@ -149,11 +149,11 @@ textarea {
 }
 
 .section-space {
-  padding-block: clamp(5rem, 9vw, 9.5rem);
+  padding-block: clamp(5.5rem, 10vw, 11rem);
 }
 
 .section-space-sm {
-  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  padding-block: clamp(4rem, 7vw, 7rem);
 }
 
 .font-display {
@@ -163,8 +163,8 @@ textarea {
 .display-title {
   font-family: var(--font-display);
   font-weight: 700;
-  line-height: 1.03;
-  letter-spacing: -0.035em;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
 }
 
 .display-italic {
@@ -581,8 +581,8 @@ textarea {
 /* ---------- Hero overlay ---------- */
 .hero-overlay {
   background:
-    linear-gradient(90deg, rgba(14, 10, 7, 0.97) 0%, rgba(14, 10, 7, 0.85) 34%, rgba(14, 10, 7, 0.35) 72%, rgba(14, 10, 7, 0.65) 100%),
-    linear-gradient(0deg, rgba(14, 10, 7, 0.92) 0%, transparent 45%);
+    linear-gradient(90deg, rgba(14, 10, 7, 0.98) 0%, rgba(14, 10, 7, 0.9) 28%, rgba(14, 10, 7, 0.52) 62%, rgba(14, 10, 7, 0.72) 100%),
+    linear-gradient(0deg, rgba(14, 10, 7, 0.96) 0%, rgba(14, 10, 7, 0.12) 42%, rgba(14, 10, 7, 0.45) 100%);
 }
 
 /* ---------- Hero frame ---------- */
@@ -916,6 +916,95 @@ textarea {
 
 .big-number-dark {
   -webkit-text-stroke: 1.5px rgba(58, 36, 22, 0.2);
+}
+
+/* Numéro architectural : présent mais silencieux derrière les titres. */
+.big-number-architecture {
+  position: absolute;
+  top: -0.18em;
+  right: 0;
+  z-index: 0;
+  pointer-events: none;
+  font-size: clamp(8rem, 18vw, 17rem);
+  -webkit-text-stroke: 1px rgba(223, 160, 75, 0.16);
+  opacity: 0.65;
+}
+
+.big-number-architecture-dark {
+  -webkit-text-stroke: 1px rgba(58, 36, 22, 0.12);
+}
+
+.big-number-architecture-wide {
+  font-size: clamp(4rem, 9vw, 9rem);
+  white-space: nowrap;
+}
+
+/* Bande manifeste inversée : or plein, encre noire. */
+.manifesto-band {
+  background: linear-gradient(120deg, var(--color-goldlight) 0%, var(--color-gold) 48%, var(--color-goldlight) 100%);
+  color: var(--color-ink);
+}
+
+.manifesto-band .eyebrow-dark::before,
+.manifesto-band .eyebrow-dark::after {
+  background: rgba(14, 10, 7, 0.55);
+}
+
+.manifesto-band .display-title {
+  color: var(--color-ink);
+}
+
+.manifesto-band .lede-dark {
+  color: rgba(14, 10, 7, 0.82);
+}
+
+.manifesto-band .panel-light {
+  background: rgba(245, 239, 226, 0.18);
+  border-color: rgba(14, 10, 7, 0.18);
+}
+
+.manifesto-band .text-amber-deep {
+  color: var(--color-ink);
+}
+
+/* Tarifs éditoriaux : le prix porte la hiérarchie. */
+.tariff-table {
+  border-top: 1px solid rgba(58, 36, 22, 0.2);
+}
+
+.tariff-row {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid rgba(58, 36, 22, 0.16);
+}
+
+@media (max-width: 640px) {
+  .tariff-row {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+}
+
+.tariff-price {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--color-amber-deep, #8A5620);
+}
+
+.tariff-label {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-cocoa);
+}
+
+/* Reflet plus discret : un seul éclat par écran. */
+.shimmer-text {
+  animation: gold-shimmer 14s linear infinite;
 }
 
 /* ---------- Accessibility ---------- */

@@ -5,12 +5,10 @@ import {
   CalendarDays,
   CreditCard,
   Gift,
-  HandHeart,
   Leaf,
   MapPin,
   MessageCircle,
   PackageOpen,
-  Phone,
   ShieldCheck,
   ShoppingBag,
   Smartphone,
@@ -19,16 +17,8 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { CatalogStage, type CatalogStageItem } from "@/components/catalog-stage";
-import { HeroSlideshow } from "@/components/hero-slideshow";
 import { MarqueeBand } from "@/components/marquee-band";
-import {
-  CountUp,
-  MarqueeLine,
-  ParallaxImage,
-  ScrollRevealText,
-  StickyStory,
-  TiltCard,
-} from "@/components/motion-kit";
+import { ParallaxImage, ScrollRevealText, StickyStory } from "@/components/motion-kit";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { Testimonials } from "@/components/testimonials";
@@ -214,16 +204,17 @@ export default function HomePage() {
 
       {/* ═══════════ HERO IMMERSIF ═══════════ */}
       <section className="relative isolate flex min-h-[calc(100svh-4.75rem)] items-center overflow-hidden">
-        <HeroSlideshow
-          images={[
-            "/images/hero-image.jpg",
-            "/images/Atan.jpeg",
-            "/images/Tchakpalo.jpeg",
-            "/images/Tchoukoutou.jpeg",
-            "/images/xwe-fa.jpeg",
-            "/images/gallery-evenement-1.jpg",
-          ]}
-        />
+        <div className="absolute inset-0">
+          <ParallaxImage
+            src="/images/hero-image.jpg"
+            alt="Univers WA FÀ-KÒ — boissons traditionnelles à Cotonou"
+            className="h-full w-full"
+            sizes="100vw"
+            speed={0.12}
+            priority
+            overlayClassName="hero-overlay"
+          />
+        </div>
         <div className="hero-vignette pointer-events-none absolute inset-0 z-[1]" />
         <div className="pointer-events-none absolute bottom-0 left-0 z-[1] h-40 w-full bg-gradient-to-t from-ink to-transparent" />
 
@@ -238,12 +229,12 @@ export default function HomePage() {
               </div>
             </Reveal>
 
-            <h1 className="display-title mt-8 text-[clamp(2.9rem,7vw,6.4rem)] leading-[0.98] text-cream">
+            <h1 className="display-title mt-8 text-[clamp(3.5rem,10vw,9rem)] leading-[0.95] text-cream">
               <ScrollRevealText as="span" text="WEFA est une invitation" className="block" />
               <ScrollRevealText
                 as="span"
                 text="à redécouvrir la beauté de nos traditions"
-                className="shimmer-text gold-text display-italic block"
+                className="gold-text display-italic block"
                 delay={0.12}
               />
               <ScrollRevealText
@@ -279,8 +270,8 @@ export default function HomePage() {
             </Reveal>
           </div>
 
-          {/* Carte flottante animée au survol */}
-          <TiltCard className="hidden lg:block">
+          {/* Carte d’identité — statique, sans effet de survol */}
+          <div className="hidden lg:block">
             <div className="glass relative mx-auto max-w-sm overflow-hidden rounded-[2.25rem] border border-cream/12 p-7 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
               <div className="mb-6 flex items-center gap-4">
                 <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-[1.5rem] border border-gold/30 shadow-[0_0_40px_rgba(223,160,75,0.3)]">
@@ -302,15 +293,15 @@ export default function HomePage() {
               <div className="tribal-rule my-6" />
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div className="rounded-2xl border border-cream/10 bg-night/60 p-4">
-                  <p className="font-display text-2xl font-bold text-gold"><CountUp value={3} /></p>
+                  <p className="font-display text-2xl font-bold text-gold">3</p>
                   <p className="mt-1 text-[0.6rem] font-bold uppercase tracking-wider text-cream/60">Saveurs</p>
                 </div>
                 <div className="rounded-2xl border border-cream/10 bg-night/60 p-4">
-                  <p className="font-display text-2xl font-bold text-gold"><CountUp value={4} /></p>
+                  <p className="font-display text-2xl font-bold text-gold">4</p>
                   <p className="mt-1 text-[0.6rem] font-bold uppercase tracking-wider text-cream/60">Coffrets XWÉ FÀ</p>
                 </div>
                 <div className="rounded-2xl border border-cream/10 bg-night/60 p-4">
-                  <p className="font-display text-2xl font-bold text-gold"><CountUp value={1} /></p>
+                  <p className="font-display text-2xl font-bold text-gold">1</p>
                   <p className="mt-1 text-[0.6rem] font-bold uppercase tracking-wider text-cream/60">Maison</p>
                 </div>
               </div>
@@ -321,7 +312,7 @@ export default function HomePage() {
                 </span>
               </div>
             </div>
-          </TiltCard>
+          </div>
         </div>
       </section>
 
@@ -366,8 +357,6 @@ export default function HomePage() {
       {/* ═══════════ CATALOGUE — SCÈNE ÉDITORIALE PILOTÉE AU SCROLL ═══════════ */}
       <CatalogStage items={catalogItems} />
 
-      <MarqueeLine text="La tradition dans chaque dégustation" reverse />
-
       {/* ═══════════ RÉCIT EN SCROLL COLLANT ═══════════ */}
       <div className="bg-ink">
         <div className="shell pt-20 text-center lg:pt-28">
@@ -381,6 +370,7 @@ export default function HomePage() {
 
       {/* ═══════════ XWÉ FÀ — IMAGE EN PARALLAXE ═══════════ */}
       <section className="relative isolate flex min-h-[85vh] items-center overflow-hidden border-y border-gold/20">
+        <div className="big-number-architecture pointer-events-none absolute right-[6%] top-8 hidden lg:block" aria-hidden="true">04</div>
         <div className="absolute inset-0">
           <ParallaxImage
             src="/images/xwe-fa.jpeg"
@@ -401,7 +391,7 @@ export default function HomePage() {
               <ScrollRevealText
                 as="span"
                 text="célébrer ce qui fait notre richesse."
-                className="gold-text shimmer-text display-italic block"
+                className="gold-text display-italic block"
                 delay={0.15}
               />
             </h2>
@@ -420,10 +410,9 @@ export default function HomePage() {
             </Reveal>
           </div>
         </div>
-        <div className="big-number pointer-events-none absolute bottom-2 right-6 z-[1] hidden lg:block">04</div>
       </section>
 
-      {/* ═══════════ GALERIE — CARTES INCLINÉES ═══════════ */}
+      {/* ═══════════ GALERIE ═══════════ */}
       <section className="section-space relative overflow-hidden bg-ink">
         <div className="pattern-diamonds pattern-fade pointer-events-none absolute inset-0 opacity-25" />
         <div className="shell relative">
@@ -440,23 +429,21 @@ export default function HomePage() {
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {moments.map((moment, index) => (
               <Reveal key={moment.title} delay={index * 0.08}>
-                <TiltCard>
-                  <figure className="image-frame image-shade card-hover group relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-cream/10">
-                    <Image
-                      src={moment.image}
-                      alt={moment.title}
-                      fill
-                      sizes="(max-width: 768px) 50vw, 25vw"
-                      className="object-cover object-center"
-                    />
-                    <figcaption className="absolute inset-0 z-20 flex flex-col justify-end bg-gradient-to-t from-ink/92 via-ink/25 to-transparent p-6">
-                      <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.2em] text-gold">
-                        {moment.label}
-                      </p>
-                      <p className="font-display mt-1.5 text-xl text-cream">{moment.title}</p>
-                    </figcaption>
-                  </figure>
-                </TiltCard>
+                <figure className="image-frame image-shade card-hover group relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-cream/10">
+                  <Image
+                    src={moment.image}
+                    alt={moment.title}
+                    fill
+                    sizes="(max-width: 768px) 50vw, 25vw"
+                    className="object-cover object-center"
+                  />
+                  <figcaption className="absolute inset-0 z-20 flex flex-col justify-end bg-gradient-to-t from-ink/92 via-ink/25 to-transparent p-6">
+                    <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.2em] text-gold">
+                      {moment.label}
+                    </p>
+                    <p className="font-display mt-1.5 text-xl text-cream">{moment.title}</p>
+                  </figcaption>
+                </figure>
               </Reveal>
             ))}
           </div>
@@ -618,8 +605,8 @@ export default function HomePage() {
 
       <Testimonials />
 
-      {/* ═══════════ CTA FINAL ═══════════ */}
-      <section className="relative isolate overflow-hidden bg-ink py-24 lg:py-32">
+      {/* ═══════════ CTA FINAL — SIGNATURE ═══════════ */}
+      <section className="relative isolate overflow-hidden bg-ink py-28 lg:py-40">
         <div className="shell">
           <div className="hero-frame relative overflow-hidden rounded-[2.25rem] border border-gold/30 shadow-[0_35px_90px_rgba(0,0,0,0.55)]">
             <div className="absolute inset-0">
@@ -629,48 +616,20 @@ export default function HomePage() {
                 className="h-full w-full"
                 sizes="100vw"
                 speed={0.14}
-                overlayClassName="bg-gradient-to-r from-ink/98 via-ink/88 to-ink/65"
+                overlayClassName="bg-gradient-to-r from-ink/98 via-ink/92 to-ink/80"
               />
             </div>
             <div className="grain pointer-events-none absolute inset-0" />
-            <div className="relative grid gap-12 p-10 md:p-16 lg:grid-cols-[1.25fr_0.9fr] lg:items-center">
-              <div>
-                <span className="eyebrow">Parlons de votre projet</span>
-                <h2 className="display-title mt-6 text-[clamp(2.4rem,5.5vw,4.4rem)] text-cream text-balance leading-[1.05]">
-                  La tradition, <span className="gold-text shimmer-text display-italic">partagée avec vous</span>
-                </h2>
-                <p className="lede mt-7 max-w-xl leading-relaxed">
-                  WEFA porte une vision : celle de traditions vivantes, qui continuent de nous rassembler et de nous ressembler.
-                </p>
-                <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <WhatsAppLink
-                    message={buildGeneralMessage("vos boissons, coffrets XWÉ FÀ et prestations")}
-                    label="Nous écrire sur WhatsApp"
-                  />
-                  <Link href="/a-propos#contact" className="btn btn-outline inline-flex items-center gap-2">
-                    <MessageCircle size={18} /> Utiliser le formulaire
-                  </Link>
-                </div>
-              </div>
-              <div className="glass rounded-[2rem] border border-cream/15 p-7 backdrop-blur-lg">
-                <p className="field-label mb-3">Contact direct</p>
-                <a
-                  href={brand.phoneHref}
-                  className="mb-6 flex items-center gap-3 text-cream transition-colors hover:text-gold"
-                >
-                  <span className="grid h-12 w-12 place-items-center rounded-full border border-gold/30 bg-gold/10 text-gold">
-                    <Phone size={18} />
-                  </span>
-                  <span className="font-display text-2xl">{brand.phoneDisplay}</span>
-                </a>
-                <div className="tribal-rule my-6" />
-                <p className="text-sm leading-7 text-cream/70">
-                  {brand.city} · livraison et retrait organisés avec l’équipe, selon vos besoins.
-                </p>
-                <div className="mt-6 space-y-2 text-sm text-cream/85">
-                  <p className="flex items-center gap-2"><HandHeart size={16} className="text-gold" /> Retrait sur rendez-vous</p>
-                  <p className="flex items-center gap-2"><ShieldCheck size={16} className="text-gold" /> Paiement sécurisé Fedapay</p>
-                </div>
+            <div className="relative mx-auto max-w-4xl px-8 py-24 text-center md:px-16 md:py-32">
+              <span className="eyebrow eyebrow-center">Parlons de votre projet</span>
+              <h2 className="display-title mt-8 text-[clamp(3rem,8vw,7rem)] text-cream text-balance">
+                La tradition, <span className="gold-text display-italic">partagée avec vous</span>
+              </h2>
+              <div className="mt-12 flex justify-center">
+                <WhatsAppLink
+                  message={buildGeneralMessage("vos boissons, coffrets XWÉ FÀ et prestations")}
+                  label="Nous écrire sur WhatsApp"
+                />
               </div>
             </div>
           </div>

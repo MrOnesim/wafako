@@ -128,7 +128,7 @@ function CatalogIntro({
           </div>
           <p className="mt-9 flex items-center gap-2 text-[0.66rem] font-bold uppercase tracking-[0.18em] text-cream/45">
             <MousePointer2 size={15} className="text-gold" /> Défilez pour explorer
-            <ChevronDown size={14} className="animate-bounce text-gold" />
+            <ChevronDown size={14} className="text-gold" />
           </p>
         </>
       ) : null}

@@ -201,11 +201,11 @@ export default function PrestationsPage() {
 
       {/* ═══════════ FORMULES BUFFET — LE DOSSIER ═══════════ */}
       <section id="formules" className="dossier relative overflow-hidden py-20 lg:py-28">
-        <div className="shell">
+        <div className="big-number-architecture big-number-architecture-dark pointer-events-none absolute right-[6%] top-6 hidden lg:block" aria-hidden="true">03</div>
+        <div className="shell relative">
           <div className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:items-end">
             <Reveal>
               <div className="flex items-end gap-6">
-                <span className="chapter-number">✦</span>
                 <div>
                   <span className="eyebrow eyebrow-indigo">Buffets traditionnels</span>
                   <h2 className="display-title mt-4 text-[clamp(2.4rem,5.5vw,4.2rem)] text-ink-soft text-balance">

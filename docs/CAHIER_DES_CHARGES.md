@@ -5,9 +5,9 @@
 | Projet | Site vitrine et catalogue en ligne de WA FÀ-KÒ |
 | Commanditaire | WA FÀ-KÒ, entreprise béninoise de boissons traditionnelles (Cotonou, Bénin) |
 | Objet | Définir les objectifs, contenus, fonctionnalités, contraintes et critères de recette du site |
-| Version | 3.0 — 30 novembre 2026 |
+| Version | 3.3 — 30 novembre 2026 |
 | Statut | Document de référence (site déjà déployé en production) |
-| Dernière révision | Refonte complète de l'accueil (noir/or + animations fortes), commande directe avec Fedapay, retrait de l'espace « coffrets » autonome au profit de XWÉ FÀ seul |
+| Dernière révision | Rendu plus imposant : hero fixe, titres surdimensionnés, bande manifeste inversée, chiffres architecturaux, tarifs en tableau typographique et CTA final isolé |
 | Lieu de diffusion | https://wa-fa-ko-website.vercel.app |
 
 ---
@@ -533,3 +533,4 @@ Pour le prestataire : nom, date et signature ...................................
 | 3.0 | 30 novembre 2026 | Refonte complète de l'accueil noir/or (parallaxe, catalogue piloté au scroll, récit collant, titres animés, TiltCard), commande directe et paiement Fedapay, suppression de l'espace `/coffrets` au profit de XWÉ FÀ seul avec redirections 308, documentation mise à jour |
 | 3.1 | 30 novembre 2026 | Refonte de la section catalogue : scène éditoriale épinglée (7 créations), index cliquable, copie corrigée, repli mobile et reduced-motion |
 | 3.2 | 30 novembre 2026 | Remplacement de la copie marketing visible par les phrases exactes transmises : collection WEFA sur `/xwe-fa` et fiches, citation buffets sur `/prestations`, tarifs de location complets sur `/location`, harmonisation des pages accueil, boissons, galerie et à propos ; slugs, redirections et prix boissons inchangés |
+| 3.3 | 30 novembre 2026 | Rendu plus imposant : hero fixe en parallaxe (fin du diaporama), titres surdimensionnés, bande manifeste inversée or/encre sur `/xwe-fa`, chiffres architecturaux derrière les titres (`04`, `03`, `01 à 10`), tarifs de location en tableau typographique, respiration accrue entre les sections, animation unique par écran et CTA final isolé |

@@ -61,8 +61,16 @@ export default async function XweFaDetailPage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="section-space">
-        <div className="shell grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <section className="section-space relative">
+        {coffret.slug === "coffret-groupe-prestige" && (
+          <div
+            className="big-number-architecture big-number-architecture-wide pointer-events-none absolute right-[5%] top-6 hidden lg:block"
+            aria-hidden="true"
+          >
+            01 à 10
+          </div>
+        )}
+        <div className="shell relative grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <Reveal>
             <Gallery images={coffret.gallery} alt={coffret.name} />
           </Reveal>

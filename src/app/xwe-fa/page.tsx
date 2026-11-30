@@ -54,30 +54,29 @@ export default function XweFaPage() {
       />
       <MarqueeBand items={["WEFA", "Dǒ ayi do", "Webɔ webɔ", "Vivo tín sá", "Jǒnɔyítɛn", "Nos traditions en mouvement", "Cotonou · Bénin"]} />
 
-      {/* ═══════════ MANIFESTE ═══════════ */}
-      <section className="section-space relative overflow-hidden">
-        <div className="pattern-diamonds pattern-fade absolute inset-0 opacity-30" />
+      {/* ═══════════ MANIFESTE — BANDE INVERSÉE ═══════════ */}
+      <section className="manifesto-band relative overflow-hidden py-28 lg:py-36">
         <div className="shell relative">
           <Reveal>
-            <div className="max-w-3xl">
-              <span className="eyebrow">XWÉ FÀ, manifeste</span>
-              <h2 className="display-title mt-6 text-[clamp(2.4rem,5vw,4rem)] text-cream text-balance leading-[1.05]">
-                Une autre façon de <span className="gold-text display-italic">célébrer ce qui fait notre richesse.</span>
+            <div className="relative max-w-4xl">
+              <span className="eyebrow eyebrow-dark">XWÉ FÀ, manifeste</span>
+              <h2 className="display-title mt-8 text-[clamp(3rem,7vw,6rem)] text-balance">
+                Une autre façon de <span className="display-italic">célébrer ce qui fait notre richesse.</span>
               </h2>
             </div>
           </Reveal>
 
-          <div className="mt-12 grid gap-8 lg:grid-cols-2">
+          <div className="mt-16 grid gap-8 lg:grid-cols-2">
             <Reveal>
-              <div className="panel p-8 lg:p-10">
-                <p className="lede leading-relaxed">
+              <div className="panel-light p-8 lg:p-10">
+                <p className="lede-dark leading-relaxed">
                   Inspirée de la richesse de notre patrimoine, cette collection célèbre les saveurs, les rencontres et les moments de partage.
                 </p>
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <div className="panel p-8 lg:p-10">
-                <p className="lede leading-relaxed">
+              <div className="panel-light p-8 lg:p-10">
+                <p className="lede-dark leading-relaxed">
                   Elle fait dialoguer authenticité et modernité dans un univers où chaque détail a son importance.
                 </p>
               </div>
@@ -85,11 +84,11 @@ export default function XweFaPage() {
           </div>
 
           <Reveal delay={0.15}>
-            <div className="mt-12 max-w-3xl">
-              <p className="lede leading-relaxed">
+            <div className="mt-16 max-w-3xl">
+              <p className="lede-dark leading-relaxed">
                 WEFA porte une vision : celle de traditions vivantes, qui continuent de nous rassembler et de nous ressembler.
               </p>
-              <p className="lede mt-6 leading-relaxed">
+              <p className="lede-dark mt-6 leading-relaxed">
                 Les meilleurs souvenirs naissent souvent autour des moments partagés.
               </p>
             </div>
@@ -100,6 +99,7 @@ export default function XweFaPage() {
       {/* ═══════════ COLLECTION ═══════════ */}
       <section id="collection" className="section-space relative overflow-hidden bg-ink">
         <div className="pattern-diamonds pattern-fade absolute inset-0 opacity-30" />
+        <div className="big-number-architecture pointer-events-none absolute right-[6%] top-10 hidden lg:block" aria-hidden="true">04</div>
         <div className="shell relative">
           <SectionHeading
             eyebrow="La collection XWÉ FÀ"
