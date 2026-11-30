@@ -346,7 +346,7 @@ export const xweFaCoffrets: XweFaCoffret[] = [
     description:
       "Les meilleurs souvenirs naissent souvent autour des moments partagés. Vivo tín sá est une invitation à se retrouver à cinq, à échanger, à rire et à profiter ensemble de beaux instants de convivialité.",
     story:
-      "Inspirée de la richesse de notre patrimoine, cette collection célèbre les saveurs, les rencontres et les moments de partage.",
+      "Vivo tín sá rassemble les amis autour des saveurs traditionnelles et du plaisir d’être ensemble.",
     priceLabel: "Prix sur confirmation",
     image: "/images/coffret-celebration.jpg",
     gallery: ["/images/coffret-celebration.jpg", "/images/gallery-evenement-1.jpg", "/images/accessoires-calebasses.jpg"],

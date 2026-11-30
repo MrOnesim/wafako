@@ -28,7 +28,7 @@ export default function XweFaPage() {
   return (
     <>
       <PageHero
-        eyebrow="XWÉ FÀ · WEFA"
+        eyebrow="XWÉ FÀ"
         title={
           <>
             Des coffrets inspirés des <span className="gold-text display-italic">traditions béninoises</span>
@@ -70,7 +70,7 @@ export default function XweFaPage() {
             <Reveal>
               <div className="panel-light p-8 lg:p-10">
                 <p className="lede-dark leading-relaxed">
-                  Inspirée de la richesse de notre patrimoine, cette collection célèbre les saveurs, les rencontres et les moments de partage.
+                  Quatre formules pour quatre façons de profiter des boissons traditionnelles WA FÀ-KÒ.
                 </p>
               </div>
             </Reveal>

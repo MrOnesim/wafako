@@ -26,13 +26,13 @@ export default function GaleriePage() {
   return (
     <>
       <PageHero
-        eyebrow="En images · Cotonou"
+        eyebrow="Galerie photo"
         title={
           <>
             La galerie des <span className="gold-text display-italic">moments partagés</span>
           </>
         }
-        description="Inspirée de la richesse de notre patrimoine, cette collection célèbre les saveurs, les rencontres et les moments de partage."
+        description="Boissons, coffrets et accessoires traditionnels photographiés à Cotonou."
         image="/images/coffret-celebration.jpg"
         imageAlt="Coffret Célébration WA FÀ-KÒ entouré de calebasses"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "Galerie" }]}
@@ -64,8 +64,8 @@ export default function GaleriePage() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-10 text-center text-xs leading-6 text-cream/45">
-              Photographies de la maison WA FÀ-KÒ et visuels d’ambiance événementielle (crédits indiqués
-              sous chaque image). Vos propres photos d’événements seront ajoutées après vos célébrations.
+              Photographies de la maison WA FÀ-KÒ et visuels d’ambiance événementielle. Les crédits
+              sont indiqués sous chaque image.
             </p>
           </Reveal>
         </div>
@@ -85,26 +85,6 @@ export default function GaleriePage() {
               </p>
             </div>
             <Link href="/a-propos#prestations" className="btn btn-dark">
-              Voir les prestations <ArrowRight size={16} />
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section-space-sm relative overflow-hidden border-t border-cream/10 bg-night/60">
-        <div className="pattern-diamonds pattern-fade absolute inset-0 opacity-35" />
-        <div className="shell relative z-10">
-          <Reveal className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-            <div className="max-w-2xl">
-              <span className="eyebrow">Votre événement mérite ce décor</span>
-              <h2 className="display-title mt-5 text-[clamp(2.2rem,4.5vw,3.6rem)] text-cream">
-                Créons votre prochain moment
-              </h2>
-              <p className="lede mt-4 max-w-xl">
-                Prestations, location d’accessoires et coffrets : WA FÀ-KÒ habille vos célébrations.
-              </p>
-            </div>
-            <Link href="/a-propos#prestations" className="btn btn-gold">
               Voir les prestations <ArrowRight size={16} />
             </Link>
           </Reveal>

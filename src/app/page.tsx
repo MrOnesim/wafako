@@ -146,7 +146,7 @@ const catalogItems: CatalogStageItem[] = [
 const storyChapters = [
   {
     id: "geste",
-    eyebrow: "Chapitre 01 · Le geste",
+    eyebrow: "Le geste",
     title: "Des recettes qui se transmettent",
     text: "Derrière chaque dégustation, il y a un geste appris, répété et transmis. WA FÀ-KÒ le porte avec fierté, à Cotonou et au-delà.",
     image: "/images/gallery-boisson-1.jpg",
@@ -154,7 +154,7 @@ const storyChapters = [
   },
   {
     id: "matiere",
-    eyebrow: "Chapitre 02 · La matière",
+    eyebrow: "La matière",
     title: "L’artisanat au service du partage",
     text: "Calebasses, terre cuite et présentations soignées : les accessoires font partie intégrante de l’expérience, pas un simple décor.",
     image: "/images/accessoires-terre-cuite.jpg",
@@ -162,7 +162,7 @@ const storyChapters = [
   },
   {
     id: "partage",
-    eyebrow: "Chapitre 03 · Le partage",
+    eyebrow: "Le partage",
     title: "Une table, une histoire, un souvenir",
     text: "Anniversaires, cérémonies, dîners entre amis : nos boissons et nos coffrets donnent une place à la tradition dans vos grands moments.",
     image: "/images/gallery-evenement-1.jpg",
@@ -224,7 +224,7 @@ export default function HomePage() {
               <div className="glass inline-flex items-center gap-3 rounded-full py-2 pl-3 pr-5 backdrop-blur-md">
                 <span className="h-2.5 w-2.5 rounded-full bg-gold" />
                 <span className="text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-cream/85">
-                  Cotonou · Bénin · Depuis toujours
+                  Cotonou · Bénin
                 </span>
               </div>
             </Reveal>
@@ -247,7 +247,7 @@ export default function HomePage() {
 
             <Reveal delay={0.28}>
               <p className="lede mt-8 max-w-xl leading-relaxed">
-                Inspirée de la richesse de notre patrimoine, cette collection célèbre les saveurs, les rencontres et les moments de partage.
+                Atan tchéké, Tchakpalo vivi et Tchoukoutou boss : trois boissons traditionnelles à découvrir et à offrir.
               </p>
             </Reveal>
 
@@ -340,7 +340,7 @@ export default function HomePage() {
               <span className="feature-icon"><CalendarDays size={18} /></span>
               <div>
                 <p className="feature-label">Événements</p>
-                <h2>Une expérience sur mesure</h2>
+                <h2>Buffets et cérémonies</h2>
               </div>
             </div>
             <div className="feature-card">
@@ -360,7 +360,7 @@ export default function HomePage() {
       {/* ═══════════ RÉCIT EN SCROLL COLLANT ═══════════ */}
       <div className="bg-ink">
         <div className="shell pt-20 text-center lg:pt-28">
-          <span className="eyebrow eyebrow-center">Notre maison</span>
+          <span className="eyebrow eyebrow-center">Notre histoire</span>
           <h2 className="display-title mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,5.5vw,4.6rem)] text-cream text-balance">
             Un patrimoine vivant, <span className="display-italic text-gold">à transmettre</span>
           </h2>
@@ -417,7 +417,7 @@ export default function HomePage() {
         <div className="pattern-diamonds pattern-fade pointer-events-none absolute inset-0 opacity-25" />
         <div className="shell relative">
           <SectionHeading
-            eyebrow="En images"
+            eyebrow="Galerie photo"
             title={<>Des moments qui <span className="gold-text display-italic">se partagent</span></>}
             description="Calebasses, terre cuite, coffrets et tables de fête : un aperçu de l’univers WA FÀ-KÒ."
             action={
@@ -556,7 +556,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Au-delà de la dégustation"
             title={<>Des prestations qui <span className="gold-text display-italic">rassemblent</span></>}
-            description="Nous donnons vie à vos événements à travers des prestations de buffets traditionnels, des boissons authentiques et des assortiments d'amuse-bouches. Nous mettons notre savoir-faire au service de vos réceptions pour faire de chaque rencontre un véritable moment de plaisir et de partage."
+            description="Buffets traditionnels, boissons et accessoires pour vos anniversaires, baptêmes et cérémonies à Cotonou."
             align="center"
           />
           <div className="mt-14 grid gap-8 md:grid-cols-3">

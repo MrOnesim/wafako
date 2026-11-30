@@ -27,13 +27,13 @@ export default function BoissonsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Catalogue · Cotonou"
+        eyebrow="Nos boissons"
         title={
           <>
             Nos boissons, <span className="gold-text display-italic">mémoire et plaisir</span>
           </>
         }
-        description="Inspirée de la richesse de notre patrimoine, cette collection célèbre les saveurs, les rencontres et les moments de partage."
+        description="Atan tchéké, Tchakpalo vivi et Tchoukoutou boss : trois recettes traditionnelles du Bénin."
         image="/images/Tchakpalo.jpeg"
         imageAlt="Boisson traditionnelle Tchakpalo vivi dans un récipient en terre cuite"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "Nos boissons" }]}
@@ -112,7 +112,7 @@ export default function BoissonsPage() {
           <div className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:items-end">
             <Reveal>
               <div className="flex items-end gap-6">
-                <span className="chapter-number">₣</span>
+                <span className="chapter-number">03</span>
                 <div>
                   <span className="eyebrow eyebrow-indigo">Tarifs officiels</span>
                   <h2 className="display-title mt-4 text-[clamp(2.4rem,5.5vw,4.2rem)] text-ink-soft text-balance">
@@ -211,7 +211,7 @@ export default function BoissonsPage() {
         <div className="shell">
           <Reveal className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
             <div>
-              <span className="eyebrow">Une envie de découverte ?</span>
+              <span className="eyebrow">Les coffrets XWÉ FÀ</span>
               <h2 className="display-title mt-5 text-[clamp(2.2rem,4.5vw,3.6rem)] text-cream">
                 Offrez l’expérience complète
               </h2>

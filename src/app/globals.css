@@ -203,7 +203,6 @@ textarea {
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
   color: var(--color-gold);
   font-size: 0.7rem;
   font-weight: 800;
@@ -211,34 +210,13 @@ textarea {
   text-transform: uppercase;
 }
 
-.eyebrow::before {
-  content: "";
-  width: 2.25rem;
-  height: 1px;
-  flex: none;
-  background: linear-gradient(90deg, transparent, var(--color-gold));
-}
-
 .eyebrow-center {
   justify-content: center;
-}
-.eyebrow-center::after {
-  content: "";
-  width: 2.25rem;
-  height: 1px;
-  flex: none;
-  background: linear-gradient(90deg, var(--color-gold), transparent);
 }
 
 /* Eyebrow pour sections claires — texte conforme AA */
 .eyebrow-dark {
   color: var(--color-amber-deep);
-}
-.eyebrow-dark::before {
-  background: linear-gradient(90deg, transparent, var(--color-amber-deep));
-}
-.eyebrow-dark::after {
-  background: linear-gradient(90deg, var(--color-amber-deep), transparent);
 }
 
 /* ---------- Textes ---------- */
@@ -945,11 +923,6 @@ textarea {
   color: var(--color-ink);
 }
 
-.manifesto-band .eyebrow-dark::before,
-.manifesto-band .eyebrow-dark::after {
-  background: rgba(14, 10, 7, 0.55);
-}
-
 .manifesto-band .display-title {
   color: var(--color-ink);
 }
@@ -1216,12 +1189,6 @@ textarea {
 /* Eyebrow indigo sur papier */
 .eyebrow-indigo {
   color: var(--vodun-indigo);
-}
-.eyebrow-indigo::before {
-  background: linear-gradient(90deg, transparent, var(--vodun-indigo));
-}
-.eyebrow-indigo::after {
-  background: linear-gradient(90deg, var(--vodun-indigo), transparent);
 }
 
 /* Boutons papier */

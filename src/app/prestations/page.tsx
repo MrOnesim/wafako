@@ -108,7 +108,7 @@ export default function PrestationsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Prestations · Cotonou"
+        eyebrow="Prestations"
         title={
           <>
             Vos événements, <span className="gold-text display-italic">notre savoir-faire</span>
@@ -214,13 +214,13 @@ export default function PrestationsPage() {
                 </div>
               </div>
               <p className="lede-dark mt-6 max-w-2xl leading-[1.9]">
-                Nous donnons vie à vos événements à travers des prestations de buffets traditionnels, des boissons authentiques et des assortiments d&apos;amuse-bouches. Nous mettons notre savoir-faire au service de vos réceptions pour faire de chaque rencontre un véritable moment de plaisir et de partage.
+                Trois formules de buffet, ajustables selon le nombre d’invités et le type d’événement.
               </p>
             </Reveal>
             <Reveal delay={0.12}>
               <p className="margin-note">
-                Notes de la maison — chaque buffet est entièrement ajustable selon vos envies, le nombre
-                d’invités et le type d’événement.
+                Chaque buffet est entièrement ajustable selon vos envies, le nombre d’invités et le type
+                d’événement.
               </p>
             </Reveal>
           </div>
@@ -233,7 +233,7 @@ export default function PrestationsPage() {
                     {/* Identité & tarif */}
                     <div>
                       <div className="flex flex-wrap items-center gap-3">
-                        <span className="tag">Formule 0{index + 1}</span>
+                        <span className="tag">{formula.name}</span>
                         {formula.featured && <span className="stamp stamp-solid">Signature</span>}
                         <span className="stamp">{formula.pricePerPerson} / personne</span>
                       </div>
@@ -332,11 +332,11 @@ export default function PrestationsPage() {
             ))}
           </div>
 
-          {/* NB — À savoir */}
+          {/* À savoir */}
           <Reveal delay={0.1}>
             <div className="archive-card mt-12 p-8 lg:p-10">
               <div className="flex items-center gap-3">
-                <span className="stamp">NB — À savoir</span>
+                <span className="stamp">À savoir</span>
                 <span className="mono text-[0.62rem] uppercase tracking-[0.16em] text-ink-soft/45">
                   Conditions des formules
                 </span>
@@ -355,7 +355,7 @@ export default function PrestationsPage() {
         <div className="pattern-diamonds absolute inset-0 opacity-45" />
         <div className="shell relative">
           <SectionHeading
-            eyebrow="Comment ça marche"
+            eyebrow="Notre déroulé"
             title={<>Votre événement <span className="text-gold">en quatre étapes</span></>}
             align="center"
           />
@@ -407,7 +407,7 @@ export default function PrestationsPage() {
                   </div>
                 </div>
                 <div className="glass rounded-[2rem] p-7 backdrop-blur-lg border border-cream/15">
-                  <p className="field-label mb-3">Ce que nous confirmons avec vous</p>
+                  <p className="field-label mb-3">Détails à valider ensemble</p>
                   <ul className="space-y-4 text-sm leading-7 text-cream/75">
                     <li className="flex items-start gap-3">
                       <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-gold" />

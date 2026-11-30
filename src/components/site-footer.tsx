@@ -20,7 +20,7 @@ export function SiteFooter() {
         {/* CTA band */}
         <div className="flex flex-col items-start justify-between gap-6 border-b border-cream/10 py-12 md:flex-row md:items-center">
           <div>
-            <p className="eyebrow">Prêt à partager la tradition ?</p>
+            <p className="eyebrow">Commandes et coffrets</p>
             <h2 className="font-display mt-4 text-[clamp(1.8rem,3.5vw,2.6rem)] font-semibold leading-tight text-cream">
               Commandez vos boissons et coffrets dès aujourd’hui.
             </h2>
@@ -146,9 +146,7 @@ export function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {brand.name}. Tous droits réservés.
           </p>
-          <p className="inline-flex items-center gap-1.5">
-            Conçu à Cotonou {brand.signature}
-          </p>
+          <p>Conçu à Cotonou</p>
         </div>
       </div>
 

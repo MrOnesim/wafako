@@ -34,7 +34,7 @@ export default function LocationPage() {
   return (
     <>
       <PageHero
-        eyebrow="Location · Événements"
+        eyebrow="Location"
         title={
           <>
             Les accessoires qui donnent <span className="gold-text display-italic">l’âme de la fête</span>
@@ -102,7 +102,7 @@ export default function LocationPage() {
         <div className="pattern-diamonds-dark pattern-fade absolute inset-0 opacity-50" />
         <div className="shell relative">
           <Reveal>
-            <span className="eyebrow eyebrow-dark">Location · Tarifs</span>
+            <span className="eyebrow eyebrow-dark">Tarifs de location</span>
             <h2 className="font-display mt-5 text-[clamp(2rem,4vw,3rem)] leading-tight text-heading">
               TARIFS DE LOCATION – WA FÀ-KÔ
             </h2>
@@ -154,7 +154,7 @@ export default function LocationPage() {
         <div className="pattern-diamonds-dark pattern-fade absolute inset-0 opacity-50" />
         <div className="shell relative">
           <SectionHeading
-            eyebrow="Comment ça marche"
+            eyebrow="Notre déroulé"
             title={<>Une demande <span className="text-amber">en trois étapes</span></>}
             align="center"
           />
@@ -198,7 +198,7 @@ export default function LocationPage() {
         <div className="shell relative">
           <Reveal className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
             <div>
-              <span className="eyebrow eyebrow-dark">Un accompagnement complet ?</span>
+              <span className="eyebrow eyebrow-dark">Ensemble avec nos prestations</span>
               <h2 className="display-title mt-5 text-[clamp(2.2rem,4.5vw,3.6rem)] text-heading">
                 Boissons, coffrets et prestations
               </h2>

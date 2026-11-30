@@ -169,7 +169,7 @@ export default async function XweFaDetailPage({ params }: PageProps) {
       <section className="section-space-sm">
         <div className="shell">
           <Reveal className="text-center">
-            <span className="eyebrow justify-center">À votre rythme</span>
+            <span className="eyebrow eyebrow-center">Livraison ou retrait</span>
             <h2 className="display-title mt-5 text-[clamp(2rem,4vw,3.5rem)] text-cream">Choisissez votre mode de réception</h2>
           </Reveal>
           <div className="mt-9 grid gap-5 md:grid-cols-2">
@@ -216,13 +216,13 @@ export default async function XweFaDetailPage({ params }: PageProps) {
               s’ouvre avec tous les éléments nécessaires à WA FÀ-KÒ pour confirmer votre commande.
             </p>
             <div className="panel mt-8 p-6">
-              <h3 className="font-display text-xl text-cream">Exemple de parcours</h3>
+              <h3 className="font-display text-xl text-cream">Comment envoyer votre demande</h3>
               <ol className="mt-4 space-y-3 text-sm leading-6 text-cream/65">
-                <li>1. Vous consultez la composition et le prix affiché.</li>
-                <li>2. Vous choisissez livraison ou retrait.</li>
-                <li>3. Vous renseignez vos coordonnées et précisions.</li>
-                <li>4. Vous envoyez la demande structurée sur WhatsApp.</li>
-                <li>5. WA FÀ-KÒ confirme disponibilité et modalités.</li>
+                <li>Vous consultez la composition du coffret.</li>
+                <li>Vous choisissez livraison ou retrait.</li>
+                <li>Vous renseignez vos coordonnées et précisions.</li>
+                <li>Vous envoyez la demande structurée sur WhatsApp.</li>
+                <li>WA FÀ-KÒ confirme disponibilité et modalités.</li>
               </ol>
             </div>
           </Reveal>

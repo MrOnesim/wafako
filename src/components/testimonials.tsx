@@ -114,25 +114,27 @@ export function Testimonials() {
         <SectionHeading
           eyebrow="Ils partagent WA FÀ-KÒ"
           title={<>Des avis qui <span className="gold-text display-italic">donnent envie</span></>}
-          description="Anniversaires, baptêmes, buffets et coffrets offerts : découvrez les retours de Cotonou et laissez le vôtre."
+          description="Anniversaires, baptêmes, buffets et coffrets offerts : les retours de celles et ceux qui ont célébré avec nous."
           align="center"
         />
 
-        <Reveal delay={0.1}>
-          <div className="mt-8 flex items-center justify-center gap-4">
-            <div className="glass flex items-center gap-3 rounded-full px-5 py-3">
-              <span className="font-display text-3xl text-gold">
-                {averageRating === null ? "—" : averageRating.toFixed(1)}
-              </span>
-              <span className="flex flex-col items-start gap-1">
-                <Stars value={averageRating === null ? 0 : Math.round(averageRating)} size={13} />
-                <span className="text-[0.65rem] font-bold uppercase tracking-[0.14em] text-cream/55">
-                  {items.length} avis · Cotonou
+        {items.length > 0 && (
+          <Reveal delay={0.1}>
+            <div className="mt-8 flex items-center justify-center gap-4">
+              <div className="glass flex items-center gap-3 rounded-full px-5 py-3">
+                <span className="font-display text-3xl text-gold">
+                  {averageRating?.toFixed(1)}
                 </span>
-              </span>
+                <span className="flex flex-col items-start gap-1">
+                  <Stars value={Math.round(averageRating ?? 0)} size={13} />
+                  <span className="text-[0.65rem] font-bold uppercase tracking-[0.14em] text-cream/55">
+                    {items.length} avis · Cotonou
+                  </span>
+                </span>
+              </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        )}
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-start">
           <div className="grid gap-5 sm:grid-cols-2">
@@ -144,6 +146,11 @@ export function Testimonials() {
                   <div className="mt-4 h-4 w-32 rounded-full bg-cream/10" />
                 </div>
               ))}
+            {!loading && items.length === 0 && (
+              <p className="col-span-full rounded-2xl border border-cream/10 bg-cream/5 p-8 text-center text-sm leading-7 text-cream/60">
+                Soyez le premier à partager votre expérience WA FÀ-KÒ.
+              </p>
+            )}
             {!loading &&
               items.slice(0, 4).map((item, index) => (
                 <Reveal key={item.id} delay={index * 0.07} className="h-full">

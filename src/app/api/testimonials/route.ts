@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray, notInArray } from "drizzle-orm";
 import { db } from "@/db";
 import { ensureRequestTables } from "@/db/ensure";
 import { testimonials } from "@/db/schema";
@@ -6,48 +6,29 @@ import { clean, positiveInt } from "@/lib/validation";
 
 export const runtime = "nodejs";
 
-const seedTestimonials = [
-  {
-    name: "Grâce M.",
-    neighborhood: "Fidjrossè, Cotonou",
-    eventType: "Anniversaire",
-    rating: 5,
-    message:
-      "Le Coffret Héritage a fait sensation à l’anniversaire de ma mère. Les calebasses, la présentation, les saveurs… tout le monde voulait savoir d’où ça venait.",
-  },
-  {
-    name: "Rodrigue A.",
-    neighborhood: "Akpakpa, Cotonou",
-    eventType: "Baptême",
-    rating: 5,
-    message:
-      "WA FÀ-KÒ a géré le coin dégustation pour le baptême de notre fils. Service sérieux, boissons servies fraîches, invités conquis du début à la fin.",
-  },
-  {
-    name: "Aïcha B.",
-    neighborhood: "Haie Vive, Cotonou",
-    eventType: "Buffet familial",
-    rating: 4,
-    message:
-      "Commande sur WhatsApp très simple et livraison rapide. Le Tchakpalo vivi est devenu la boisson préférée de toute la famille.",
-  },
+// Avis de démonstration insérés lors des versions précédentes : ils ne correspondent à aucune commande réelle.
+const legacySeedMessages = [
+  "Le Coffret Héritage a fait sensation à l’anniversaire de ma mère. Les calebasses, la présentation, les saveurs… tout le monde voulait savoir d’où ça venait.",
+  "WA FÀ-KÒ a géré le coin dégustation pour le baptême de notre fils. Service sérieux, boissons servies fraîches, invités conquis du début à la fin.",
+  "Commande sur WhatsApp très simple et livraison rapide. Le Tchakpalo vivi est devenu la boisson préférée de toute la famille.",
 ];
 
-async function seedIfEmpty() {
-  const existing = await db.select({ id: testimonials.id }).from(testimonials).limit(1);
-  if (existing.length === 0) {
-    await db.insert(testimonials).values(seedTestimonials.map((item) => ({ ...item, approved: true })));
-  }
+async function purgeLegacySeedTestimonials() {
+  await db.delete(testimonials).where(inArray(testimonials.message, legacySeedMessages));
 }
 
 export async function GET() {
   try {
     await ensureRequestTables();
-    await seedIfEmpty();
+    try {
+      await purgeLegacySeedTestimonials();
+    } catch (error) {
+      console.warn("legacy testimonial cleanup skipped", error);
+    }
     const rows = await db
       .select()
       .from(testimonials)
-      .where(eq(testimonials.approved, true))
+      .where(and(eq(testimonials.approved, true), notInArray(testimonials.message, legacySeedMessages)))
       .orderBy(desc(testimonials.createdAt))
       .limit(24);
     return Response.json({ ok: true, testimonials: rows });

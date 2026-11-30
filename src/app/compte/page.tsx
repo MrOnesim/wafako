@@ -100,7 +100,7 @@ export default async function ComptePage() {
         <div className="shell">
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row md:items-center px-6 py-10">
             <div className="text-center">
-              <span className="eyebrow">Besoin d’aide ?</span>
+              <span className="eyebrow">Nous contacter</span>
               <h3 className="font-display text-xl font-semibold text-cream">WA FÀ-KÒ vous accompagne</h3>
             </div>
             <a

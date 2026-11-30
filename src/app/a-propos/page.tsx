@@ -53,7 +53,7 @@ export default function AProposPage() {
   return (
     <>
       <PageHero
-        eyebrow="Notre histoire · Cotonou"
+        eyebrow="Notre histoire"
         title={
           <>
             La tradition dans <span className="gold-text display-italic">chaque dégustation</span>
@@ -90,7 +90,7 @@ export default function AProposPage() {
                 WEFA est une invitation à redécouvrir la beauté de nos traditions et le plaisir de les faire vivre au quotidien.
               </p>
               <p>
-                Inspirée de la richesse de notre patrimoine, cette collection célèbre les saveurs, les rencontres et les moments de partage.
+                Nos boissons, nos coffrets et nos prestations sont pensés pour les moments que l’on partage.
               </p>
             </div>
           </Reveal>
@@ -153,7 +153,7 @@ export default function AProposPage() {
           <SectionHeading
             eyebrow="Nos prestations"
             title={<>Vos événements, <span className="text-amber">notre savoir-faire</span></>}
-            description="Nous donnons vie à vos événements à travers des prestations de buffets traditionnels, des boissons authentiques et des assortiments d'amuse-bouches. Nous mettons notre savoir-faire au service de vos réceptions pour faire de chaque rencontre un véritable moment de plaisir et de partage."
+            description="Anniversaires, baptêmes, cérémonies : nos buffets et nos boissons accompagnent vos réceptions à Cotonou."
           />
           <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service, index) => {
