@@ -40,7 +40,7 @@ Le présent cahier des charges a pour but de servir de **référentiel complet**
 | Présenter l'offre de manière claire et premium | 16 pages publiées, catalogue et tarifs consultables sans demande préalable |
 | Générer des prises de contact qualifiées | Boutons WhatsApp sur chaque page, messages pré-remplis selon le produit/formule, formulaire de contact |
 | Servir de support commercial pour les prestations | 3 formules buffet détaillées (contenu, tarif, conditions) avec réservation WhatsApp directe |
-| Refléter l'identité culturelle de la marque | Accueil noir/or premium et animé (parallaxe, révélations mot à mot, rail horizontal, récit collant) ; coffrets réunis sur XWÉ FÀ seul ; inserts « Le Dossier » limités aux pages Tarifs et Prestations |
+| Refléter l'identité culturelle de la marque | Accueil noir/or premium et animé (parallaxe, révélations mot à mot, catalogue épinglé piloté au scroll, récit collant) ; coffrets réunis sur XWÉ FÀ seul ; inserts « Le Dossier » limités aux pages Tarifs et Prestations |
 | Être accessible et rapide sur mobile | Responsive 320 px → 1920 px, accessibilité Lighthouse ≥ 95, vidéos compressées à prévoir |
 
 ### 2.3 Cibles
@@ -305,7 +305,7 @@ Règle : ne jamais descendre sous **60 % d'opacité** pour un texte crème sur f
 1. Hero plein écran — diaporama d'images, titre révélé mot à mot, carte flottante en 3D et compteurs animés
 2. Bandeau défilant — noms des boissons et des services
 3. Bande de signature — tradition, XWÉ FÀ, événements, livraison
-4. **Rail horizontal épinglé** — cinq cartes (3 boissons + 2 coffrets XWÉ FÀ) défilant au scroll, avec indication de progression
+4. **Catalogue en scène épinglée** — sept créations (3 boissons + 4 coffrets XWÉ FÀ) en fondu croisé piloté au scroll, avec grand numéro, index cliquable et barre de progression ; repli en cartes empilées sous 1024 px ou en `prefers-reduced-motion`
 5. Ligne marquee inversée — signature « La tradition dans chaque dégustation »
 6. **Récit collant** — trois chapitres (le geste, la matière, le partage) avec images en fondu au scroll ; cartes empilées sur mobile
 7. **XWÉ FÀ en parallaxe** — grand visuel en mouvement, titre animé et accès à la collection
@@ -344,7 +344,8 @@ Règle : l'or n'est jamais utilisé dans ces inserts papier ; il reste réservé
 | Novembre 2026 | Design « Le Dossier » appliqué à l'accueil (commit `3a26a99`) | Essai non retenu |
 | 24 novembre 2026 | Accueil restauré à son design noir/or d'origine (commit `ccf2f46`) | **Version retenue** |
 | 24 novembre 2026 | « Le Dossier » conservé sur les seules pages Tarifs et Prestations | **Version retenue** |
-| 30 novembre 2026 | Refonte complète de l'accueil : noir/or conservé, motions fortes (parallaxe, rail horizontal, récit collant, titres mot à mot, TiltCard), commande directe et Fedapay | **Version retenue** |
+| 30 novembre 2026 | Refonte complète de l'accueil : noir/or conservé, motions fortes (parallaxe, catalogue piloté au scroll, récit collant, titres mot à mot, TiltCard), commande directe et Fedapay | Version validée |
+| 30 novembre 2026 | Refonte du catalogue de l'accueil : scène éditoriale épinglée à sept créations, index cliquable, repli mobile et `prefers-reduced-motion` en cartes empilées | **Version retenue** |
 
 Toute évolution future de l'accueil doit partir du design noir/or animé, sauf validation écrite contraire du commanditaire. Le style « Le Dossier » reste interdit sur l'accueil.
 
@@ -373,7 +374,7 @@ Règle pour toute évolution : ajouter d'abord la teinte à la charte (section 7
 |---|---|
 | Framework | Next.js 16.2.6 (App Router, Turbopack), React 19.2.6, TypeScript 5.9 |
 | Styles | Tailwind CSS 4.1 + CSS custom (`globals.css`), polices `next/font` (Fraunces, Manrope) |
-| Animations | Framer Motion 14 (révélations mot à mot, crossfade hero, parallaxe `useScroll`, rail horizontal épinglé, récit collant, compteurs, TiltCard) avec respect de `prefers-reduced-motion` et repli mobile |
+| Animations | Framer Motion 14 (révélations mot à mot, crossfade hero, parallaxe `useScroll`, scène catalogue épinglée en fondu croisé, récit collant, compteurs, TiltCard) avec respect de `prefers-reduced-motion` et repli mobile |
 | Icônes | Lucide React + SVG officiels des marques |
 | Base de données | PostgreSQL Neon (Drizzle ORM), schéma pushé |
 | Authentification | NextAuth v5 bêta, bcrypt |
@@ -406,7 +407,7 @@ Le site est considéré conforme lorsque :
 10. Les données structurées ne contiennent que des types valides (pas de `Product` incomplet).
 11. Les boutons WhatsApp ouvrent une conversation pré-remplie avec le bon message (produit, formule, demande générale).
 12. Le panier affiche un sous-total exact pour les boissons, garde les coffrets XWÉ FÀ « sur devis », et le tunnel `/commande` propose Fedapay ou la confirmation WhatsApp sans prix caché.
-13. Les animations fortes restent lisibles et performantes : `prefers-reduced-motion` désactive les mouvements, le rail et le récit collant deviennent des cartes empilées sous 768 px, aucune vidéo ne démarre seule.
+13. Les animations fortes restent lisibles et performantes : `prefers-reduced-motion` désactive les mouvements, la scène catalogue et le récit collant deviennent des cartes empilées sous 1024 px, aucune vidéo ne démarre seule.
 14. Les anciennes URLs `/coffrets` ne génèrent plus de contenu dupliqué : navigation, pied de page, fiches produits et sitemap ne contiennent aucun lien interne vers ces routes.
 
 ---
@@ -416,7 +417,7 @@ Le site est considéré conforme lorsque :
 | Phase | Livrable |
 |---|---|
 | 1. Cadrage | Validation de ce cahier, de l'orthographe du nom, de l'adresse et des visuels |
-| 2. Design | Accueil noir/or refondu et animé (parallaxe, rail horizontal, récit collant, commande directe) + inserts « Le Dossier » sur Tarifs/Prestations, maquettes desktop/mobile, composants |
+| 2. Design | Accueil noir/or refondu et animé (parallaxe, catalogue épinglé, récit collant, commande directe) + inserts « Le Dossier » sur Tarifs/Prestations, maquettes desktop/mobile, composants |
 | 3. Intégration | Pages vitrine, catalogue, tarifs, XWÉ FÀ, prestations, galerie, location |
 | 4. Contenus | Textes définitifs, photos, vidéos, traduction des sous-titres si besoin |
 | 5. SEO & technique | Métadonnées, JSON-LD, sitemap, GSC, sécurité, performance |
@@ -529,4 +530,5 @@ Pour le prestataire : nom, date et signature ...................................
 | 2.1 | 24 novembre 2026 | Correction après décision du commanditaire : accueil noir/or restauré, « Le Dossier » limité à `/boissons` et `/prestations`, ajout des responsabilités, garantie, maintenance, validation et signature |
 | 2.2 | 24 novembre 2026 | Audit couleur : palette complète (tokens, rôles, usages), contrastes WCAG mesurés, règle d'opacité, plan d'assainissement des 38 valeurs hexadécimales constatées |
 | 2.3 | 24 novembre 2026 | Application de l'assainissement : tokens fonctionnels, suppression des couleurs en dur, contraste ambre corrigé, `color-scheme` adapté aux sections claires, `themeColor` aligné |
-| 3.0 | 30 novembre 2026 | Refonte complète de l'accueil noir/or (parallaxe, rail horizontal, récit collant, titres animés, TiltCard), commande directe et paiement Fedapay, suppression de l'espace `/coffrets` au profit de XWÉ FÀ seul avec redirections 308, documentation mise à jour |
+| 3.0 | 30 novembre 2026 | Refonte complète de l'accueil noir/or (parallaxe, catalogue piloté au scroll, récit collant, titres animés, TiltCard), commande directe et paiement Fedapay, suppression de l'espace `/coffrets` au profit de XWÉ FÀ seul avec redirections 308, documentation mise à jour |
+| 3.1 | 30 novembre 2026 | Refonte de la section catalogue : scène éditoriale épinglée (7 créations), index cliquable, copie corrigée, repli mobile et reduced-motion |

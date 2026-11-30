@@ -25,7 +25,7 @@ import {
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const numberFormatter = new Intl.NumberFormat("fr-FR");
 
-function useMediaQuery(query: string) {
+export function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(false);
 
   useEffect(() => {
@@ -316,140 +316,6 @@ export function StickyStory({ chapters, className }: StickyStoryProps) {
                   }`}
                 />
               ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className={`relative md:hidden ${className ?? ""}`}>
-        {stacked}
-      </section>
-    </>
-  );
-}
-
-type RailItem = {
-  id: string;
-  eyebrow: string;
-  title: string;
-  text: string;
-  image: string;
-  imageAlt: string;
-  content?: ReactNode;
-};
-
-type HorizontalRailProps = {
-  items: RailItem[];
-  className?: string;
-};
-
-function RailCard({ item, stacked = false }: { item: RailItem; stacked?: boolean }) {
-  return (
-    <article
-      className={`glass flex h-full shrink-0 flex-col overflow-hidden rounded-[1.75rem] ${
-        stacked ? "w-full" : "w-[min(78vw,28rem)]"
-      }`}
-    >
-      <div className="relative aspect-[4/3] overflow-hidden bg-ink/60">
-        <Image
-          src={item.image}
-          alt={item.imageAlt}
-          fill
-          sizes={stacked ? "100vw" : "28rem"}
-          className="object-cover object-center"
-        />
-      </div>
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <span className="eyebrow">{item.eyebrow}</span>
-        <h3 className="display-title mt-4 text-2xl leading-tight text-cream">
-          {item.title}
-        </h3>
-        <p className="lede mt-3 text-sm">{item.text}</p>
-        {item.content ? <div className="mt-5">{item.content}</div> : null}
-      </div>
-    </article>
-  );
-}
-
-export function HorizontalRail({ items, className }: HorizontalRailProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion() === true;
-  const isDesktop = useMediaQuery("(min-width: 768px)");
-  const [maxShift, setMaxShift] = useState(0);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end end"],
-  });
-
-  const x = useTransform(scrollYProgress, (progress) => -maxShift * progress);
-
-  useEffect(() => {
-    if (reduced || !isDesktop || items.length === 0) return;
-
-    const measure = () => {
-      const track = trackRef.current;
-      const viewport = viewportRef.current;
-      if (!track || !viewport) return;
-      setMaxShift(Math.max(0, track.scrollWidth - viewport.clientWidth));
-    };
-
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [isDesktop, items.length, reduced]);
-
-  if (items.length === 0) return null;
-
-  const stacked = (
-    <div className="shell grid gap-6 py-16 sm:grid-cols-2">
-      {items.map((item) => (
-        <RailCard key={item.id} item={item} stacked />
-      ))}
-    </div>
-  );
-
-  if (reduced) {
-    return (
-      <section className={`relative ${className ?? ""}`}>
-        {stacked}
-      </section>
-    );
-  }
-
-  return (
-    <>
-      <section
-        ref={sectionRef}
-        className={`relative hidden w-full overflow-x-hidden md:block ${className ?? ""}`}
-        style={{ height: `calc(100vh + ${items.length * 70}vh)` }}
-      >
-        <div ref={viewportRef} className="sticky top-0 h-screen overflow-hidden bg-ink">
-          <div
-            aria-hidden="true"
-            className="pattern-diamonds pointer-events-none absolute inset-0 opacity-20"
-          />
-          <motion.div
-            ref={trackRef}
-            style={{ x }}
-            className="relative flex h-full w-max items-center gap-6 px-6 md:gap-8 md:px-10"
-          >
-            {items.map((item) => (
-              <RailCard key={item.id} item={item} />
-            ))}
-          </motion.div>
-
-          <div className="pointer-events-none absolute bottom-8 left-10 right-10 z-10">
-            <div className="h-[2px] w-full overflow-hidden rounded-full bg-cream/15">
-              <motion.div
-                className="h-full origin-left bg-gold"
-                style={{ scaleX: scrollYProgress }}
-              />
-            </div>
-            <div className="mt-3 flex items-center justify-between text-[0.65rem] font-bold uppercase tracking-[0.2em] text-cream/55">
-              <span>01</span>
-              <span>{String(items.length).padStart(2, "0")}</span>
             </div>
           </div>
         </div>

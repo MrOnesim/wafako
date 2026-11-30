@@ -18,11 +18,11 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { CatalogStage, type CatalogStageItem } from "@/components/catalog-stage";
 import { HeroSlideshow } from "@/components/hero-slideshow";
 import { MarqueeBand } from "@/components/marquee-band";
 import {
   CountUp,
-  HorizontalRail,
   MarqueeLine,
   ParallaxImage,
   ScrollRevealText,
@@ -73,10 +73,11 @@ const marqueeItems = [
   "Location d’accessoires",
 ];
 
-const railItems = [
+const catalogItems: CatalogStageItem[] = [
   {
     id: "atan",
-    eyebrow: "01 · Douceur",
+    category: "Boissons",
+    eyebrow: "Douceur",
     title: "Atan tchéké",
     text: "Une douceur végétale servie dans la tradition, pour les moments qui appellent la conversation.",
     image: "/images/Atan.jpeg",
@@ -86,7 +87,8 @@ const railItems = [
   },
   {
     id: "tchakpalo",
-    eyebrow: "02 · Fraîcheur",
+    category: "Boissons",
+    eyebrow: "Fraîcheur",
     title: "Tchakpalo vivi",
     text: "Le caractère du grain, une fraîcheur assumée et le goût franc des recettes transmises.",
     image: "/images/Tchakpalo.jpeg",
@@ -96,7 +98,8 @@ const railItems = [
   },
   {
     id: "tchoukoutou",
-    eyebrow: "03 · Caractère",
+    category: "Boissons",
+    eyebrow: "Caractère",
     title: "Tchoukoutou boss",
     text: "La boisson des grandes tablées : authentique, généreuse, faite pour être partagée.",
     image: "/images/Tchoukoutou.jpeg",
@@ -106,7 +109,8 @@ const railItems = [
   },
   {
     id: "xwe-fa-solo",
-    eyebrow: "04 · XWÉ FÀ",
+    category: "XWÉ FÀ",
+    eyebrow: "Pour soi",
     title: "Coffret Solo",
     text: "Un geste pour soi ou pour un proche : la dégustation traditionnelle réunie dans un écrin.",
     image: "/images/coffret-decouverte.jpg",
@@ -116,12 +120,35 @@ const railItems = [
   },
   {
     id: "xwe-fa-couple",
-    eyebrow: "05 · XWÉ FÀ",
+    category: "XWÉ FÀ",
+    eyebrow: "À deux",
     title: "Coffret Couple",
     text: "Deux personnes, une même expérience : le cadeau qui transforme un partage en souvenir.",
-    image: "/images/coffret-celebration.jpg",
+    image: "/images/coffret-heritage.jpg",
     imageAlt: "Coffret Couple XWÉ FÀ WA FÀ-KÒ",
     href: "/xwe-fa/coffret-couple",
+    price: "Sur devis",
+  },
+  {
+    id: "xwe-fa-groupe",
+    category: "XWÉ FÀ",
+    eyebrow: "Entre amis",
+    title: "Coffret Groupe",
+    text: "Retrouvailles, sorties et moments de détente : la convivialité traditionnelle à partager.",
+    image: "/images/coffret-celebration.jpg",
+    imageAlt: "Coffret Groupe XWÉ FÀ WA FÀ-KÒ",
+    href: "/xwe-fa/coffret-groupe",
+    price: "Sur devis",
+  },
+  {
+    id: "xwe-fa-prestige",
+    category: "XWÉ FÀ",
+    eyebrow: "Pour recevoir",
+    title: "Coffret Groupe Prestige",
+    text: "Pour les réceptions où chaque détail compte : jusqu’à dix convives, une mise en scène d’exception.",
+    image: "/images/gallery-coffret-1.jpg",
+    imageAlt: "Coffret Groupe Prestige XWÉ FÀ WA FÀ-KÒ",
+    href: "/xwe-fa/coffret-groupe-prestige",
     price: "Sur devis",
   },
 ];
@@ -337,36 +364,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ═══════════ RAIL HORIZONTAL — PRODUITS ═══════════ */}
-      <section className="relative border-y border-cream/10 bg-night/60">
-        <div className="shell relative z-10 pt-20 text-center lg:pt-28">
-          <span className="eyebrow eyebrow-center">Le catalogue en mouvement</span>
-          <h2 className="display-title mt-6 text-[clamp(2.4rem,5.5vw,4.6rem)] text-cream text-balance">
-            Cinq façons d’entrer dans <span className="gold-text shimmer-text display-italic">l’univers WA FÀ-KÒ</span>
-          </h2>
-          <p className="lede mx-auto mt-5 max-w-2xl">
-            Faites défiler pour parcourir nos boissons et les coffrets XWÉ FÀ, pensés pour chaque occasion.
-          </p>
-        </div>
-        <HorizontalRail
-          items={railItems.map((item) => ({
-            id: item.id,
-            eyebrow: item.eyebrow,
-            title: item.title,
-            text: item.text,
-            image: item.image,
-            imageAlt: item.imageAlt,
-            content: (
-              <div className="flex flex-wrap items-center gap-4">
-                <span className="text-sm font-bold text-gold">{item.price}</span>
-                <Link href={item.href} className="link-line">
-                  Découvrir <ArrowRight size={15} />
-                </Link>
-              </div>
-            ),
-          }))}
-        />
-      </section>
+      {/* ═══════════ CATALOGUE — SCÈNE ÉDITORIALE PILOTÉE AU SCROLL ═══════════ */}
+      <CatalogStage items={catalogItems} />
 
       <MarqueeLine text="La tradition dans chaque dégustation" reverse />
 
