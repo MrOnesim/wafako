@@ -29,8 +29,8 @@
   --color-kumasi: #a24936;
   --color-ink-soft: #1f1a14;
 
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: "Segoe UI", Arial, ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
