@@ -56,16 +56,16 @@ export const drinks: Drink[] = [
   {
     slug: "atan-tcheke",
     name: "Atan tchéké",
-    subtitle: "La douceur à partager",
-    shortDescription: "Une boisson traditionnelle à la rondeur délicate, pensée pour les instants de convivialité.",
+    subtitle: "Vin de palme",
+    shortDescription: "Le vin de palme est une boisson traditionnelle obtenue à partir de la sève du palmier.",
     description:
-      "Atan tchéké séduit par sa texture douce et son équilibre. Une découverte idéale pour s’initier à l’univers des boissons traditionnelles béninoises, à déguster frais, en famille ou au cours d’un événement.",
+      "Le vin de palme est une boisson traditionnelle obtenue à partir de la sève du palmier. Naturellement rafraîchissant, il se distingue par son goût authentique, ses notes douces et légèrement acidulées, qui évoluent selon son degré de fermentation.",
     story:
-      "Atan tchéké figure au catalogue de WA FÀ-KÒ parmi les boissons traditionnelles béninoises. Sa douceur se découvre fraîche, en famille ou lors d’un événement.",
+      "Apprécié pour sa saveur unique et son caractère traditionnel, l’Atan Tchéké est une invitation à découvrir et à savourer une richesse de notre patrimoine culturel.",
     composition:
-      "Pour connaître les ingrédients et les informations d’étiquetage, contactez WA FÀ-KÒ avant de confirmer votre commande.",
+      "Ingrédient de base : sève du palmier.",
     characteristics: [
-      "Profil : doux et céréalier",
+      "Profil : notes douces et légèrement acidulées",
       "Dégustation : de préférence frais",
       "Service : à l’unité ou en prestation événementielle",
       "Conservation : demandez conseil à l’équipe avant la commande",
@@ -82,16 +82,16 @@ export const drinks: Drink[] = [
   {
     slug: "tchakpalo-vivi",
     name: "Tchakpalo vivi",
-    subtitle: "La fraîcheur du savoir-faire",
-    shortDescription: "Une expression vive et désaltérante de la tradition, servie dans un esprit de partage.",
+    subtitle: "Boisson traditionnelle sucrée",
+    shortDescription: "Le Tchakpalo Vîvî est une boisson traditionnelle sucrée, préparée à base de maïs et de sucre.",
     description:
-      "Tchakpalo vivi offre une lecture plus vive du patrimoine des boissons de céréales. Sa personnalité rafraîchissante en fait un choix naturel pour les buffets, les retrouvailles et les célébrations.",
+      "Le Tchakpalo Vîvî est une boisson traditionnelle sucrée, préparée à base de maïs et de sucre. Appréciée pour sa douceur et sa saveur caractéristique, elle offre une expérience gustative authentique qui met à l'honneur le savoir-faire et les traditions de notre terroir.",
     story:
-      "Tchakpalo vivi fait partie des boissons traditionnelles proposées par WA FÀ-KÒ. Son profil rafraîchissant accompagne les buffets, les retrouvailles et les célébrations.",
+      "Une boisson idéale pour savourer la richesse de nos traditions.",
     composition:
-      "Pour connaître les ingrédients et les informations d’étiquetage, contactez WA FÀ-KÒ avant de confirmer votre commande.",
+      "Ingrédients de base : maïs et sucre.",
     characteristics: [
-      "Profil : vif et rafraîchissant",
+      "Profil : douceur et saveur caractéristique",
       "Dégustation : de préférence frais",
       "Service : à l’unité, en coffret ou en buffet",
       "Conservation : demandez conseil à l’équipe avant la commande",
@@ -108,16 +108,16 @@ export const drinks: Drink[] = [
   {
     slug: "tchoukoutou-boss",
     name: "Tchoukoutou boss",
-    subtitle: "La profondeur des origines",
-    shortDescription: "Une boisson de caractère, aux accents plus profonds, pour une dégustation mémorable.",
+    subtitle: "Bière de mil",
+    shortDescription: "Le Tchoukoutou Boss est une bière traditionnelle fermentée, élaborée à partir de mil.",
     description:
-      "Tchoukoutou boss incarne la dimension la plus intense du catalogue WA FÀ-KÒ. Sa robe ambrée et sa présence en bouche accompagnent les grandes tablées et les cérémonies où la tradition est à l’honneur.",
+      "Le Tchoukoutou Boss est une bière traditionnelle fermentée, élaborée à partir de mil. Il se distingue par son goût authentique et son caractère unique.",
     story:
-      "Tchoukoutou boss figure parmi les boissons traditionnelles béninoises proposées par WA FÀ-KÒ. Son caractère accompagne les grandes tablées et les cérémonies.",
+      "Cette boisson emblématique de nos traditions invite à découvrir les saveurs et le savoir-faire de notre patrimoine culturel.",
     composition:
-      "Pour connaître les ingrédients et les informations d’étiquetage, contactez WA FÀ-KÒ avant de confirmer votre commande.",
+      "Ingrédient de base : mil.",
     characteristics: [
-      "Profil : profond et céréalier",
+      "Profil : goût authentique et caractère unique",
       "Dégustation : selon les recommandations de la maison",
       "Service : à l’unité, en coffret ou en prestation",
       "Conservation : demandez conseil à l’équipe avant la commande",

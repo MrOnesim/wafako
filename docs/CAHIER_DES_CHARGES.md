@@ -5,9 +5,9 @@
 | Projet | Site vitrine et catalogue en ligne de WA FÀ-KÒ |
 | Commanditaire | WA FÀ-KÒ, entreprise béninoise de boissons traditionnelles (Cotonou, Bénin) |
 | Objet | Définir les objectifs, contenus, fonctionnalités, contraintes et critères de recette du site |
-| Version | 3.4 — 30 novembre 2026 |
+| Version | 3.5 — 3 décembre 2026 |
 | Statut | Document de référence (site déjà déployé en production) |
-| Dernière révision | Suppression des signes visuels et rédactionnels évoquant une génération automatique : traits décoratifs devant les titres, séparateurs `·`, bloc CTA dupliqué, libellés génériques, avis fictifs et état « 0 avis » |
+| Dernière révision | Descriptions officielles des trois boissons transmises par le commanditaire : vin de palme (Atan Tchéké), boisson sucrée au maïs (Tchakpalo Vîvî) et bière de mil (Tchoukoutou Boss), avec composition réelle et profils de dégustation alignés |
 | Lieu de diffusion | https://wa-fa-ko-website.vercel.app |
 
 ---
@@ -535,3 +535,4 @@ Pour le prestataire : nom, date et signature ...................................
 | 3.2 | 30 novembre 2026 | Remplacement de la copie marketing visible par les phrases exactes transmises : collection WEFA sur `/xwe-fa` et fiches, citation buffets sur `/prestations`, tarifs de location complets sur `/location`, harmonisation des pages accueil, boissons, galerie et à propos ; slugs, redirections et prix boissons inchangés |
 | 3.3 | 30 novembre 2026 | Rendu plus imposant : hero fixe en parallaxe (fin du diaporama), titres surdimensionnés, bande manifeste inversée or/encre sur `/xwe-fa`, chiffres architecturaux derrière les titres (`04`, `03`, `01 à 10`), tarifs de location en tableau typographique, respiration accrue entre les sections, animation unique par écran et CTA final isolé |
 | 3.4 | 30 novembre 2026 | Retrait de tous les signes perçus comme générés automatiquement : traits dorés `::before`/`::after` devant les sur-titres et variantes associées, séparateurs `·` dans les libellés, doublon de CTA sur `/galerie`, phrases marketing répétées, libellés modèles (« Formule 01 », « Comment ça marche », etc.), symbole `₣` remplacé par `03`, avis de démonstration supprimés de l'API et de la base, état vide explicite à la place de « 0 avis · Cotonou » et de la note « — ». Les phrases source validées, les slugs, les redirections 308 et les prix boissons restent inchangés |
+| 3.5 | 3 décembre 2026 | Remplacement des descriptions marketing des boissons par les textes officiels du commanditaire : Atan Tchéké présenté comme vin de palme issu de la sève du palmier, Tchakpalo Vîvî comme boisson sucrée à base de maïs et de sucre, Tchoukoutou Boss comme bière traditionnelle fermentée à base de mil. Champs `subtitle`, `shortDescription`, `description`, `story` et `composition` réécrits mot pour mot, profils de dégustation corrigés (fin du « céréalier » appliqué au vin de palme). Slugs, noms affichés, formats, prix et notes de commande inchangés |
