@@ -227,7 +227,11 @@ export default function HomePage() {
             </Reveal>
 
             <h1 className="display-title mt-7 text-[clamp(3.6rem,9vw,8.5rem)] leading-[0.9] text-cream">
-              <ScrollRevealText as="span" text="Goûtez nos racines." className="block" />
+              <ScrollRevealText
+                as="span"
+                text="Avec WA FÀ-KÔ, un instant de plaisir, une tradition préservée."
+                className="block"
+              />
               <ScrollRevealText
                 as="span"
                 text="Partagez nos saveurs."
