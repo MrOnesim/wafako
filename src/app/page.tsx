@@ -4,8 +4,6 @@ import {
   ArrowUpRight,
   CalendarDays,
   CreditCard,
-  Gift,
-  Leaf,
   MapPin,
   MessageCircle,
   PackageOpen,
@@ -16,9 +14,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { CatalogStage, type CatalogStageItem } from "@/components/catalog-stage";
 import { HeroSlideshow } from "@/components/hero-slideshow";
-import { MarqueeBand } from "@/components/marquee-band";
 import { ParallaxImage, ScrollRevealText, StickyStory } from "@/components/motion-kit";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
@@ -54,95 +50,6 @@ export const metadata: Metadata = {
     images: ["/images/hero-image.jpg"],
   },
 };
-
-const marqueeItems = [
-  "Atan tchéké",
-  "Tchakpalo vivi",
-  "Tchoukoutou boss",
-  "Coffrets XWÉ FÀ",
-  "Prestations événementielles",
-  "Location d’accessoires",
-];
-
-const catalogItems: CatalogStageItem[] = [
-  {
-    id: "atan",
-    category: "Boissons",
-    eyebrow: "Douceur",
-    title: "Atan tchéké",
-    text: "Une douceur végétale servie dans la tradition, pour les moments qui appellent la conversation.",
-    image: "/images/Atan.jpeg",
-    imageAlt: "Boisson traditionnelle Atan tchéké WA FÀ-KÒ",
-    href: "/boissons/atan-tcheke",
-    price: "Dès 2 000 F / litre",
-  },
-  {
-    id: "tchakpalo",
-    category: "Boissons",
-    eyebrow: "Fraîcheur",
-    title: "Tchakpalo vivi",
-    text: "Le caractère du grain, une fraîcheur assumée et le goût franc des recettes transmises.",
-    image: "/images/Tchakpalo.jpeg",
-    imageAlt: "Boisson traditionnelle Tchakpalo vivi WA FÀ-KÒ",
-    href: "/boissons/tchakpalo-vivi",
-    price: "Dès 2 000 F / litre",
-  },
-  {
-    id: "tchoukoutou",
-    category: "Boissons",
-    eyebrow: "Caractère",
-    title: "Tchoukoutou boss",
-    text: "La boisson des grandes tablées : authentique, généreuse, faite pour être partagée.",
-    image: "/images/Tchoukoutou.jpeg",
-    imageAlt: "Boisson traditionnelle Tchoukoutou boss WA FÀ-KÒ",
-    href: "/boissons/tchoukoutou-boss",
-    price: "Dès 2 000 F / litre",
-  },
-  {
-    id: "xwe-fa-solo",
-    category: "XWÉ FÀ",
-    eyebrow: "Pour soi",
-    title: "Dǒ ayi do — Solo",
-    text: "L'instant rien qu'à soi",
-    image: "/images/coffret-decouverte.jpg",
-    imageAlt: "Dǒ ayi do — Solo XWÉ FÀ WA FÀ-KÒ",
-    href: "/xwe-fa/coffret-solo",
-    price: "Sur devis",
-  },
-  {
-    id: "xwe-fa-couple",
-    category: "XWÉ FÀ",
-    eyebrow: "À deux",
-    title: "Webɔ webɔ — Duo",
-    text: "Le plaisir d'être à deux",
-    image: "/images/coffret-heritage.jpg",
-    imageAlt: "Webɔ webɔ — Duo XWÉ FÀ WA FÀ-KÒ",
-    href: "/xwe-fa/coffret-couple",
-    price: "Sur devis",
-  },
-  {
-    id: "xwe-fa-groupe",
-    category: "XWÉ FÀ",
-    eyebrow: "Entre amis",
-    title: "Vivo tín sá — Groupe",
-    text: "Le bonheur d'être ensemble",
-    image: "/images/coffret-celebration.jpg",
-    imageAlt: "Vivo tín sá — Groupe XWÉ FÀ WA FÀ-KÒ",
-    href: "/xwe-fa/coffret-groupe",
-    price: "Sur devis",
-  },
-  {
-    id: "xwe-fa-prestige",
-    category: "XWÉ FÀ",
-    eyebrow: "Pour recevoir",
-    title: "Jǒnɔyítɛn — Prestige",
-    text: "L'art de recevoir avec distinction",
-    image: "/images/gallery-coffret-1.jpg",
-    imageAlt: "Jǒnɔyítɛn — Prestige XWÉ FÀ WA FÀ-KÒ",
-    href: "/xwe-fa/coffret-groupe-prestige",
-    price: "Sur devis",
-  },
-];
 
 const storyChapters = [
   {
@@ -267,47 +174,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      <MarqueeBand items={marqueeItems} />
-
-      {/* ═══════════ BANDE DE SIGNATURE ═══════════ */}
-      <section className="relative overflow-hidden border-b border-cream/10 bg-ink">
-        <div className="shell relative py-10">
-          <div className="feature-strip">
-            <div className="feature-card">
-              <span className="feature-icon"><Leaf size={18} /></span>
-              <div>
-                <p className="feature-label">Tradition</p>
-                <h2>Des recettes ancestrales</h2>
-              </div>
-            </div>
-            <div className="feature-card">
-              <span className="feature-icon"><Gift size={18} /></span>
-              <div>
-                <p className="feature-label">XWÉ FÀ</p>
-                <h2>Des coffrets à vivre</h2>
-              </div>
-            </div>
-            <div className="feature-card">
-              <span className="feature-icon"><CalendarDays size={18} /></span>
-              <div>
-                <p className="feature-label">Événements</p>
-                <h2>Buffets et cérémonies</h2>
-              </div>
-            </div>
-            <div className="feature-card">
-              <span className="feature-icon"><Truck size={18} /></span>
-              <div>
-                <p className="feature-label">Commande</p>
-                <h2>Livraison ou retrait</h2>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════ CATALOGUE — SCÈNE ÉDITORIALE PILOTÉE AU SCROLL ═══════════ */}
-      <CatalogStage items={catalogItems} />
 
       {/* ═══════════ RÉCIT EN SCROLL COLLANT ═══════════ */}
       <div className="bg-ink">

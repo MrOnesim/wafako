@@ -58,11 +58,3 @@ export async function PATCH(
     return Response.json({ ok: false, error: "Erreur lors de la mise à jour." }, { status: 500 });
   }
 }
-
-export function getOrderById(orderId: number) {
-  return db
-    .select()
-    .from(orderRequests)
-    .where(eq(orderRequests.id, orderId))
-    .limit(1);
-}
