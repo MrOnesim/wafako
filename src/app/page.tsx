@@ -111,7 +111,7 @@ export default function HomePage() {
       />
 
       {/* ═══════════ HERO — DIAPORAMA PLEINE PAGE ═══════════ */}
-      <section className="hero-slideshow-section relative isolate flex min-h-[calc(100svh-4.75rem)] items-center overflow-hidden">
+      <section className="hero-slideshow-section relative isolate flex min-h-[calc(100svh-7rem)] items-center overflow-hidden">
         <HeroSlideshow
           images={[
             "/images/hero-image.jpg",
@@ -121,11 +121,11 @@ export default function HomePage() {
             "/images/xwe-fa.jpeg",
           ]}
           interval={5500}
-          overlayClassName="bg-gradient-to-b from-ink/55 via-ink/62 to-ink/90"
+          overlayClassName="bg-gradient-to-b from-ink/60 via-ink/55 to-ink/85 md:bg-gradient-to-r md:from-ink/90 md:via-ink/65 md:to-ink/25"
         />
 
-        <div className="shell relative z-10 flex min-h-[calc(100svh-4.75rem)] items-center justify-center py-20 text-center">
-          <div className="mx-auto max-w-5xl">
+        <div className="shell relative z-10 flex min-h-[calc(100svh-7rem)] items-center justify-center py-12 text-center sm:py-14 md:justify-start md:py-16 md:text-left">
+          <div className="mx-auto w-full max-w-[54rem] md:mx-0">
             <Reveal>
               <div className="inline-flex items-center gap-3 rounded-full border border-cream/25 bg-ink/35 px-4 py-2 text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-cream/90 backdrop-blur-md">
                 <MapPin size={15} className="text-gold" />
@@ -133,7 +133,7 @@ export default function HomePage() {
               </div>
             </Reveal>
 
-            <h1 className="display-title mt-7 text-[clamp(3.6rem,9vw,8.5rem)] leading-[0.9] text-cream">
+            <h1 className="display-title mt-6 text-[clamp(2.3rem,5.2vw,4.75rem)] leading-[0.98] text-cream text-balance">
               <ScrollRevealText
                 as="span"
                 text="Avec WA FÀ-KÔ, un instant de plaisir, une tradition préservée."
@@ -148,14 +148,14 @@ export default function HomePage() {
             </h1>
 
             <Reveal delay={0.28}>
-              <p className="lede mx-auto mt-7 max-w-2xl text-lg">
+              <p className="lede mx-auto mt-5 max-w-[38rem] text-base sm:text-lg md:mx-0 md:mt-6">
                 Des boissons traditionnelles béninoises, préparées avec soin et pensées pour vos tablées,
                 vos cadeaux et vos moments de fête.
               </p>
             </Reveal>
 
             <Reveal delay={0.36}>
-              <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <div className="mt-7 flex flex-col items-center justify-center gap-3 md:flex-row md:justify-start">
                 <Link href="/boissons" className="btn btn-gold inline-flex items-center gap-2">
                   <ShoppingBag size={18} /> Découvrir les boissons
                 </Link>
@@ -166,7 +166,7 @@ export default function HomePage() {
             </Reveal>
 
             <Reveal delay={0.44}>
-              <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs font-bold text-cream/70">
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs font-bold text-cream/70 md:justify-start">
                 <span className="inline-flex items-center gap-2"><ShieldCheck size={16} className="text-gold" /> Paiement sécurisé</span>
                 <span className="inline-flex items-center gap-2"><Truck size={16} className="text-gold" /> Livraison à Cotonou</span>
               </div>
