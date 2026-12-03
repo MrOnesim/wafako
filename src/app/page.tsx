@@ -202,117 +202,78 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
       />
 
-      {/* ═══════════ HERO IMMERSIF ═══════════ */}
-      <section className="relative isolate flex min-h-[calc(100svh-4.75rem)] items-center overflow-hidden">
-        <div className="absolute inset-0">
-          <ParallaxImage
-            src="/images/hero-image.jpg"
-            alt="Univers WA FÀ-KÒ — boissons traditionnelles à Cotonou"
-            className="h-full w-full"
-            sizes="100vw"
-            speed={0.12}
-            priority
-            overlayClassName="hero-overlay"
-          />
-        </div>
-        <div className="hero-vignette pointer-events-none absolute inset-0 z-[1]" />
-        <div className="pointer-events-none absolute bottom-0 left-0 z-[1] h-40 w-full bg-gradient-to-t from-ink to-transparent" />
-
-        <div className="shell relative z-10 grid items-center gap-14 py-24 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="max-w-3xl">
+      {/* ═══════════ HERO ÉDITORIAL ═══════════ */}
+      <section className="hero-renew relative isolate overflow-hidden">
+        <div className="pattern-diamonds-dark pointer-events-none absolute inset-0 opacity-45" />
+        <div className="shell relative grid min-h-[calc(100svh-4.75rem)] items-center gap-10 py-10 lg:grid-cols-[0.92fr_1.08fr] lg:py-16">
+          <div className="relative z-10 max-w-2xl py-8 lg:py-16">
             <Reveal>
-              <div className="glass inline-flex items-center gap-3 rounded-full py-2 pl-3 pr-5 backdrop-blur-md">
-                <span className="h-2.5 w-2.5 rounded-full bg-gold" />
-                <span className="text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-cream/85">
-                  Cotonou · Bénin
-                </span>
+              <div className="inline-flex items-center gap-3 border-b border-cocoa/15 pb-3 text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-amber-deep">
+                <MapPin size={15} />
+                Cotonou · Bénin
               </div>
             </Reveal>
 
-            <h1 className="display-title mt-8 text-[clamp(3.5rem,10vw,9rem)] leading-[0.95] text-cream">
-              <ScrollRevealText as="span" text="WEFA est une invitation" className="block" />
+            <h1 className="display-title mt-8 text-[clamp(3.7rem,7.2vw,7.5rem)] leading-[0.88] text-heading">
+              <ScrollRevealText as="span" text="Goûtez nos racines." className="block" />
               <ScrollRevealText
                 as="span"
-                text="à redécouvrir la beauté de nos traditions"
-                className="gold-text display-italic block"
+                text="Partagez nos saveurs."
+                className="display-italic mt-3 block text-olive"
                 delay={0.12}
-              />
-              <ScrollRevealText
-                as="span"
-                text="et le plaisir de les faire vivre au quotidien."
-                className="mt-2 block text-[0.58em] leading-[1.1]"
-                delay={0.24}
               />
             </h1>
 
             <Reveal delay={0.28}>
-              <p className="lede mt-8 max-w-xl leading-relaxed">
-                Atan tchéké, Tchakpalo vivi et Tchoukoutou boss : trois boissons traditionnelles à découvrir et à offrir.
+              <p className="lede-dark mt-8 max-w-xl text-lg">
+                Des boissons traditionnelles béninoises, préparées avec soin et pensées pour vos tablées,
+                vos cadeaux et vos moments de fête.
               </p>
             </Reveal>
 
             <Reveal delay={0.36}>
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link href="/commande" className="btn btn-gold inline-flex items-center gap-2">
-                  <ShoppingBag size={18} /> Commander en ligne
+                  <ShoppingBag size={18} /> Commander
                 </Link>
-                <Link href="/boissons" className="btn btn-outline inline-flex items-center gap-2">
-                  Découvrir nos boissons <ArrowRight size={18} />
+                <Link href="/boissons" className="btn btn-dark-outline inline-flex items-center gap-2">
+                  Découvrir les boissons <ArrowRight size={18} />
                 </Link>
               </div>
             </Reveal>
 
             <Reveal delay={0.44}>
-              <p className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-cream/60">
-                <span className="inline-flex items-center gap-2"><ShieldCheck size={15} className="text-gold" /> Paiement Fedapay sécurisé</span>
-                <span className="inline-flex items-center gap-2"><Truck size={15} className="text-gold" /> Livraison Cotonou</span>
-              </p>
+              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-bold text-cocoa/65">
+                <span className="inline-flex items-center gap-2"><ShieldCheck size={16} className="text-olive" /> Paiement sécurisé</span>
+                <span className="inline-flex items-center gap-2"><Truck size={16} className="text-olive" /> Livraison à Cotonou</span>
+              </div>
             </Reveal>
           </div>
 
-          {/* Carte d’identité — statique, sans effet de survol */}
-          <div className="hidden lg:block">
-            <div className="glass relative mx-auto max-w-sm overflow-hidden rounded-[2.25rem] border border-cream/12 p-7 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
-              <div className="mb-6 flex items-center gap-4">
-                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-[1.5rem] border border-gold/30 shadow-[0_0_40px_rgba(223,160,75,0.3)]">
-                  <Image
-                    src="/images/logo-compact.jpg"
-                    alt="Logo officiel WA FÀ-KÒ"
-                    fill
-                    sizes="80px"
-                    className="object-cover"
-                  />
-                </div>
+          <Reveal delay={0.16} className="relative min-h-[470px] lg:min-h-[670px]">
+            <div className="hero-photo relative h-full min-h-[470px] overflow-hidden rounded-[2rem] lg:min-h-[670px]">
+              <ParallaxImage
+                src="/images/hero-image.jpg"
+                alt="Univers WA FÀ-KÒ — boissons traditionnelles à Cotonou"
+                className="h-full min-h-[470px] w-full lg:min-h-[670px]"
+                sizes="(max-width: 1024px) 100vw, 54vw"
+                speed={0.12}
+                priority
+              />
+              <div className="absolute bottom-5 left-5 right-5 z-20 flex items-end justify-between rounded-[1.35rem] border border-cream/30 bg-ink/78 p-5 text-cream backdrop-blur-md md:bottom-7 md:left-7 md:right-7">
                 <div>
-                  <p className="font-display text-2xl font-bold tracking-tight text-cream">{brand.name}</p>
-                  <p className="mt-1 text-[0.65rem] font-bold uppercase tracking-[0.15em] text-gold">
-                    La référence en boissons traditionnelles
-                  </p>
+                  <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.18em] text-goldlight">Notre collection</p>
+                  <p className="mt-2 font-display text-xl md:text-2xl">Trois boissons, une identité</p>
                 </div>
-              </div>
-              <div className="tribal-rule my-6" />
-              <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="rounded-2xl border border-cream/10 bg-night/60 p-4">
-                  <p className="font-display text-2xl font-bold text-gold">3</p>
-                  <p className="mt-1 text-[0.6rem] font-bold uppercase tracking-wider text-cream/60">Saveurs</p>
-                </div>
-                <div className="rounded-2xl border border-cream/10 bg-night/60 p-4">
-                  <p className="font-display text-2xl font-bold text-gold">4</p>
-                  <p className="mt-1 text-[0.6rem] font-bold uppercase tracking-wider text-cream/60">Coffrets XWÉ FÀ</p>
-                </div>
-                <div className="rounded-2xl border border-cream/10 bg-night/60 p-4">
-                  <p className="font-display text-2xl font-bold text-gold">1</p>
-                  <p className="mt-1 text-[0.6rem] font-bold uppercase tracking-wider text-cream/60">Maison</p>
-                </div>
-              </div>
-              <div className="mt-5 flex items-center gap-3 rounded-2xl border border-gold/25 bg-gold/8 px-4 py-3">
-                <CreditCard size={18} className="shrink-0 text-gold" />
-                <span className="text-xs leading-5 text-cream/75">
-                  Carte & mobile money sur la page Fedapay
-                </span>
+                <Link href="/boissons" aria-label="Voir la collection des boissons" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gold text-ink transition-transform hover:scale-105">
+                  <ArrowUpRight size={20} />
+                </Link>
               </div>
             </div>
-          </div>
+            <div className="hero-stamp absolute -left-5 bottom-14 hidden h-28 w-28 -rotate-12 place-items-center rounded-full border border-amber-deep/30 bg-linen text-center text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-amber-deep shadow-xl lg:grid">
+              Fait pour<br />partager
+            </div>
+          </Reveal>
         </div>
       </section>
 
