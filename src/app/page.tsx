@@ -17,6 +17,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { CatalogStage, type CatalogStageItem } from "@/components/catalog-stage";
+import { HeroSlideshow } from "@/components/hero-slideshow";
 import { MarqueeBand } from "@/components/marquee-band";
 import { ParallaxImage, ScrollRevealText, StickyStory } from "@/components/motion-kit";
 import { Reveal } from "@/components/reveal";
@@ -202,78 +203,64 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
       />
 
-      {/* ═══════════ HERO ÉDITORIAL ═══════════ */}
-      <section className="hero-renew relative isolate overflow-hidden">
-        <div className="pattern-diamonds-dark pointer-events-none absolute inset-0 opacity-45" />
-        <div className="shell relative grid min-h-[calc(100svh-4.75rem)] items-center gap-10 py-10 lg:grid-cols-[0.92fr_1.08fr] lg:py-16">
-          <div className="relative z-10 max-w-2xl py-8 lg:py-16">
+      {/* ═══════════ HERO — DIAPORAMA PLEINE PAGE ═══════════ */}
+      <section className="hero-slideshow-section relative isolate flex min-h-[calc(100svh-4.75rem)] items-center overflow-hidden">
+        <HeroSlideshow
+          images={[
+            "/images/hero-image.jpg",
+            "/images/Atan.jpeg",
+            "/images/Tchakpalo.jpeg",
+            "/images/Tchoukoutou.jpeg",
+            "/images/xwe-fa.jpeg",
+          ]}
+          interval={5500}
+          overlayClassName="bg-gradient-to-b from-ink/55 via-ink/62 to-ink/90"
+        />
+
+        <div className="shell relative z-10 flex min-h-[calc(100svh-4.75rem)] items-center justify-center py-20 text-center">
+          <div className="mx-auto max-w-5xl">
             <Reveal>
-              <div className="inline-flex items-center gap-3 border-b border-cocoa/15 pb-3 text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-amber-deep">
-                <MapPin size={15} />
+              <div className="inline-flex items-center gap-3 rounded-full border border-cream/25 bg-ink/35 px-4 py-2 text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-cream/90 backdrop-blur-md">
+                <MapPin size={15} className="text-gold" />
                 Cotonou · Bénin
               </div>
             </Reveal>
 
-            <h1 className="display-title mt-8 text-[clamp(3.7rem,7.2vw,7.5rem)] leading-[0.88] text-heading">
+            <h1 className="display-title mt-7 text-[clamp(3.6rem,9vw,8.5rem)] leading-[0.9] text-cream">
               <ScrollRevealText as="span" text="Goûtez nos racines." className="block" />
               <ScrollRevealText
                 as="span"
                 text="Partagez nos saveurs."
-                className="display-italic mt-3 block text-olive"
+                className="gold-text display-italic mt-3 block"
                 delay={0.12}
               />
             </h1>
 
             <Reveal delay={0.28}>
-              <p className="lede-dark mt-8 max-w-xl text-lg">
+              <p className="lede mx-auto mt-7 max-w-2xl text-lg">
                 Des boissons traditionnelles béninoises, préparées avec soin et pensées pour vos tablées,
                 vos cadeaux et vos moments de fête.
               </p>
             </Reveal>
 
             <Reveal delay={0.36}>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Link href="/commande" className="btn btn-gold inline-flex items-center gap-2">
-                  <ShoppingBag size={18} /> Commander
+              <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <Link href="/boissons" className="btn btn-gold inline-flex items-center gap-2">
+                  <ShoppingBag size={18} /> Découvrir les boissons
                 </Link>
-                <Link href="/boissons" className="btn btn-dark-outline inline-flex items-center gap-2">
-                  Découvrir les boissons <ArrowRight size={18} />
+                <Link href="/xwe-fa" className="btn btn-outline inline-flex items-center gap-2">
+                  XWÉ FÀ <ArrowRight size={18} />
                 </Link>
               </div>
             </Reveal>
 
             <Reveal delay={0.44}>
-              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-bold text-cocoa/65">
-                <span className="inline-flex items-center gap-2"><ShieldCheck size={16} className="text-olive" /> Paiement sécurisé</span>
-                <span className="inline-flex items-center gap-2"><Truck size={16} className="text-olive" /> Livraison à Cotonou</span>
+              <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs font-bold text-cream/70">
+                <span className="inline-flex items-center gap-2"><ShieldCheck size={16} className="text-gold" /> Paiement sécurisé</span>
+                <span className="inline-flex items-center gap-2"><Truck size={16} className="text-gold" /> Livraison à Cotonou</span>
               </div>
             </Reveal>
           </div>
-
-          <Reveal delay={0.16} className="relative min-h-[470px] lg:min-h-[670px]">
-            <div className="hero-photo relative h-full min-h-[470px] overflow-hidden rounded-[2rem] lg:min-h-[670px]">
-              <ParallaxImage
-                src="/images/hero-image.jpg"
-                alt="Univers WA FÀ-KÒ — boissons traditionnelles à Cotonou"
-                className="h-full min-h-[470px] w-full lg:min-h-[670px]"
-                sizes="(max-width: 1024px) 100vw, 54vw"
-                speed={0.12}
-                priority
-              />
-              <div className="absolute bottom-5 left-5 right-5 z-20 flex items-end justify-between rounded-[1.35rem] border border-cream/30 bg-ink/78 p-5 text-cream backdrop-blur-md md:bottom-7 md:left-7 md:right-7">
-                <div>
-                  <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.18em] text-goldlight">Notre collection</p>
-                  <p className="mt-2 font-display text-xl md:text-2xl">Trois boissons, une identité</p>
-                </div>
-                <Link href="/boissons" aria-label="Voir la collection des boissons" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gold text-ink transition-transform hover:scale-105">
-                  <ArrowUpRight size={20} />
-                </Link>
-              </div>
-            </div>
-            <div className="hero-stamp absolute -left-5 bottom-14 hidden h-28 w-28 -rotate-12 place-items-center rounded-full border border-amber-deep/30 bg-linen text-center text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-amber-deep shadow-xl lg:grid">
-              Fait pour<br />partager
-            </div>
-          </Reveal>
         </div>
       </section>
 
