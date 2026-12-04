@@ -73,9 +73,9 @@ export const drinks: Drink[] = [
     formats: ["1 litre — 2 000 F", "3 litres — 5 000 F", "5 litres, bidon recyclé — 7 500 F", "5 litres, bidon neuf — 8 500 F"],
     priceLabel: "Dès 2 000 F le litre",
     image: "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg",
-    imageAlt: "Bol en terre cuite contenant la boisson traditionnelle Atan tchéké",
+    imageAlt: "Une personne déguste l’Atan tchéké dans une calebasse",
     accent: "Douceur",
-    gallery: ["/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg", "/images/Hero/gallery-accessoire-2.jpg", "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.53 (1).jpeg"],
+    gallery: ["/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg"],
     orderingNote:
       "Avant de commander, demandez à WA FÀ-KÒ les informations sur le caractère alcoolisé, les ingrédients, le volume et la conservation.",
   },
@@ -99,8 +99,8 @@ export const drinks: Drink[] = [
     formats: ["1 litre — 2 000 F", "3 litres — 5 000 F", "5 litres, bidon recyclé — 7 500 F", "5 litres, bidon neuf — 8 500 F"],
     priceLabel: "Dès 2 000 F le litre",
     image: "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.53 (1).jpeg",
-    imageAlt: "Tasse en terre cuite de Tchakpalo vivi sur une table sombre",
-    gallery: ["/images/Hero/WhatsApp Image 2026-11-08 at 09.43.53 (1).jpeg", "/images/Hero/gallery-accessoire-2.jpg", "/images/Hero/hero-image.jpg"],
+    imageAlt: "Le Tchakpalo vivi est servi dans un verre pendant une dégustation",
+    gallery: ["/images/Hero/WhatsApp Image 2026-11-08 at 09.43.53 (1).jpeg"],
     accent: "Fraîcheur",
     orderingNote:
       "Avant de commander, demandez à WA FÀ-KÒ les informations sur le caractère alcoolisé, les ingrédients, le volume et la conservation.",
@@ -125,8 +125,8 @@ export const drinks: Drink[] = [
     formats: ["1 litre — 2 000 F", "3 litres — 5 000 F", "5 litres, bidon recyclé — 7 500 F", "5 litres, bidon neuf — 8 500 F"],
     priceLabel: "Dès 2 000 F le litre",
     image: "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.54.jpeg",
-    imageAlt: "Pot en terre cuite et tasse de Tchoukoutou boss",
-    gallery: ["/images/Hero/WhatsApp Image 2026-11-08 at 09.43.54.jpeg", "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.53 (1).jpeg", "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg"],
+    imageAlt: "Le Tchoukoutou boss est servi à la calebasse pendant une dégustation",
+    gallery: ["/images/Hero/WhatsApp Image 2026-11-08 at 09.43.54.jpeg"],
     accent: "Caractère",
     orderingNote:
       "Avant de commander, demandez à WA FÀ-KÒ les informations sur le caractère alcoolisé, les ingrédients, le volume et la conservation.",

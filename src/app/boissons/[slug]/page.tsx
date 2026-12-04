@@ -56,7 +56,7 @@ export default async function DrinkDetailPage({ params }: PageProps) {
         <div className="shell grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <Reveal>
             <Gallery
-              images={[drink.image, "/images/Hero/hero-image.jpg", "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg"]}
+              images={drink.gallery}
               alt={drink.name}
             />
           </Reveal>
