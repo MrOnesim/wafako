@@ -124,7 +124,7 @@ export default function HomePage() {
           overlayClassName="bg-gradient-to-b from-ink/60 via-ink/55 to-ink/85 md:bg-gradient-to-r md:from-ink/90 md:via-ink/65 md:to-ink/25"
         />
 
-        <div className="shell relative z-10 flex min-h-[calc(100svh-7rem)] items-center justify-center py-12 text-center sm:py-14 md:justify-start md:py-16 md:text-left">
+        <div className="shell relative z-10 grid min-h-[calc(100svh-7rem)] grid-cols-1 items-center justify-center py-12 text-center sm:py-14 md:grid-cols-[minmax(0,1.35fr)_minmax(15rem,0.65fr)] md:gap-8 md:py-14 md:text-left lg:grid-cols-[minmax(0,1.4fr)_minmax(20rem,0.6fr)] lg:gap-14 lg:py-16">
           <div className="mx-auto w-full max-w-[54rem] md:mx-0">
             <Reveal>
               <div className="inline-flex items-center gap-3 rounded-full border border-cream/25 bg-ink/35 px-4 py-2 text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-cream/90 backdrop-blur-md">
@@ -171,6 +171,35 @@ export default function HomePage() {
                 <span className="inline-flex items-center gap-2"><Truck size={16} className="text-gold" /> Livraison à Cotonou</span>
               </div>
             </Reveal>
+          </div>
+
+          <div className="mx-auto mt-10 hidden w-full max-w-[22rem] md:mt-0 md:block lg:max-w-[26rem]">
+            <Link
+              href="/xwe-fa"
+              className="group relative isolate flex aspect-[4/5] w-full flex-col justify-end overflow-hidden rounded-[1.75rem] border border-gold/35 bg-ink text-left shadow-[0_24px_70px_rgba(0,0,0,0.4)] transition-transform duration-500 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+            >
+              <Image
+                src="/images/xwe-fa.jpeg"
+                alt=""
+                fill
+                sizes="(max-width: 1023px) 36vw, 26rem"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/65 to-ink/5" />
+              <div className="relative z-10 p-6 lg:p-8">
+                <span className="eyebrow">La collection</span>
+                <h2 className="display-title mt-3 text-4xl text-cream lg:text-5xl">
+                  XWÉ FÀ
+                </h2>
+                <p className="mt-3 max-w-xs text-sm leading-6 text-cream/75 lg:text-base">
+                  Des coffrets pensés pour soi, à deux ou à partager.
+                </p>
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-gold">
+                  Explorer les coffrets
+                  <ArrowUpRight size={17} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                </span>
+              </div>
+            </Link>
           </div>
         </div>
       </section>
