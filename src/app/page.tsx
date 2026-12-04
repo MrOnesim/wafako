@@ -2,27 +2,21 @@ import type { Metadata } from "next";
 import {
   ArrowRight,
   ArrowUpRight,
-  CalendarDays,
-  CreditCard,
   MapPin,
-  MessageCircle,
-  PackageOpen,
   ShieldCheck,
   ShoppingBag,
-  Smartphone,
   Truck,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { HeroSlideshow } from "@/components/hero-slideshow";
-import { ParallaxImage, ScrollRevealText, StickyStory } from "@/components/motion-kit";
+import { ParallaxImage, ScrollRevealText } from "@/components/motion-kit";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { Testimonials } from "@/components/testimonials";
-import { VideoPlayer } from "@/components/video-player";
 import { WhatsAppLink } from "@/components/whatsapp-link";
-import { brand } from "@/data/catalog";
-import { videoSources } from "@/data/gallery";
+import { brand, drinks } from "@/data/catalog";
+import { galleryItems } from "@/data/gallery";
 import { buildGeneralMessage } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
@@ -51,39 +45,12 @@ export const metadata: Metadata = {
   },
 };
 
-const storyChapters = [
-  {
-    id: "geste",
-    eyebrow: "Le geste",
-    title: "Des recettes qui se transmettent",
-    text: "Derrière chaque dégustation, il y a un geste appris, répété et transmis. WA FÀ-KÒ le porte avec fierté, à Cotonou et au-delà.",
-    image: "/images/Hero/gallery-accessoire-2.jpg",
-    imageAlt: "Préparation d’une boisson traditionnelle WA FÀ-KÒ",
-  },
-  {
-    id: "matiere",
-    eyebrow: "La matière",
-    title: "L’artisanat au service du partage",
-    text: "Calebasses, terre cuite et présentations soignées : les accessoires font partie intégrante de l’expérience, pas un simple décor.",
-    image: "/images/Hero/gallery-accessoire-2.jpg",
-    imageAlt: "Accessoires en terre cuite WA FÀ-KÒ",
-  },
-  {
-    id: "partage",
-    eyebrow: "Le partage",
-    title: "Une table, une histoire, un souvenir",
-    text: "Anniversaires, cérémonies, dîners entre amis : nos boissons et nos coffrets donnent une place à la tradition dans vos grands moments.",
-    image: "/images/Hero/hero-image.jpg",
-    imageAlt: "Table de fête avec les boissons WA FÀ-KÒ",
-  },
-];
-
-const moments = [
-  { image: "/images/Boissons/Atan.jpeg", label: "Douceur", title: "Atan tchéké" },
-  { image: "/images/Boissons/Tchakpalo.jpeg", label: "Fraîcheur", title: "Tchakpalo vivi" },
-  { image: "/images/Boissons/Tchoukoutou.jpeg", label: "Caractère", title: "Tchoukoutou boss" },
-  { image: "/images/Hero/gallery-coffret-1.jpg", label: "À offrir", title: "Coffrets XWÉ FÀ" },
-];
+const eventHighlights = galleryItems
+  .filter(
+    (item, index, items) =>
+      items.findIndex((candidate) => candidate.category === item.category) === index,
+  )
+  .slice(0, 3);
 
 export default function HomePage() {
   const localBusinessJsonLd = {
@@ -222,248 +189,84 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ═══════════ RÉCIT EN SCROLL COLLANT ═══════════ */}
-      <div className="bg-ink">
-        <div className="shell pt-20 text-center lg:pt-28">
-          <span className="eyebrow eyebrow-center">Notre histoire</span>
-          <h2 className="display-title mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,5.5vw,4.6rem)] text-cream text-balance">
-            Un patrimoine vivant, <span className="display-italic text-gold">à transmettre</span>
-          </h2>
-        </div>
-        <StickyStory chapters={storyChapters} className="mt-10" />
-      </div>
-
-      {/* ═══════════ XWÉ FÀ — IMAGE EN PARALLAXE ═══════════ */}
-      <section className="relative isolate flex min-h-[85vh] items-center overflow-hidden border-y border-gold/20">
-        <div className="big-number-architecture pointer-events-none absolute right-[6%] top-8 hidden lg:block" aria-hidden="true">04</div>
-        <div className="absolute inset-0">
-          <ParallaxImage
-            src="/images/Hero/gallery-coffret-1.jpg"
-            alt="Univers XWÉ FÀ — coffrets WA FÀ-KÒ"
-            className="h-full w-full"
-            sizes="100vw"
-            speed={0.24}
-            overlayClassName="bg-gradient-to-r from-ink via-ink/85 to-ink/25"
-          />
-        </div>
-        <div className="shell relative z-10 py-28">
-          <div className="max-w-2xl">
-            <Reveal>
-              <span className="eyebrow">La collection XWÉ FÀ</span>
-            </Reveal>
-            <h2 className="display-title mt-6 text-[clamp(3rem,8vw,7rem)] leading-[0.92] text-cream">
-              <ScrollRevealText as="span" text="Une autre façon de" className="block" />
-              <ScrollRevealText
-                as="span"
-                text="célébrer ce qui fait notre richesse."
-                className="gold-text display-italic block"
-                delay={0.15}
-              />
-            </h2>
-            <Reveal delay={0.2}>
-              <p className="lede mt-7 max-w-xl">
-                Parce que chaque moment mérite une expérience particulière, WEFA se décline en quatre formules :
-              </p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <Link href="/xwe-fa" className="btn btn-gold inline-flex items-center gap-2">
-                  Entrer dans XWÉ FÀ <ArrowUpRight size={18} />
-                </Link>
-                <Link href="/xwe-fa/coffret-couple" className="btn btn-outline">
-                  Voir le Coffret Couple
-                </Link>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════ GALERIE ═══════════ */}
+      {/* ═══════════ BOISSONS À DÉCOUVRIR ═══════════ */}
       <section className="section-space relative overflow-hidden bg-ink">
-        <div className="pattern-diamonds pattern-fade pointer-events-none absolute inset-0 opacity-25" />
-        <div className="shell relative">
+        <div className="shell">
           <SectionHeading
-            eyebrow="Nos calebasses"
-            title={<>Des moments qui <span className="gold-text display-italic">se partagent</span></>}
-            description="Calebasses, terre cuite, coffrets et tables de fête : un aperçu de l’univers WA FÀ-KÒ."
+            eyebrow="Nos boissons"
+            title={<>Les saveurs à <span className="gold-text display-italic">découvrir</span></>}
+            description="Trois boissons traditionnelles béninoises à savourer."
             action={
-              <Link href="/galerie" className="btn btn-outline">
-                Nos réalisations <ArrowRight size={16} />
+              <Link href="/boissons" className="btn btn-outline">
+                Toutes les boissons <ArrowRight size={16} />
               </Link>
             }
           />
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {moments.map((moment, index) => (
-              <Reveal key={moment.title} delay={index * 0.08}>
-                <figure className="image-frame image-shade card-hover group relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-cream/10">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {drinks.slice(0, 3).map((drink, index) => (
+              <Reveal key={drink.slug} delay={index * 0.08}>
+                <Link
+                  href={`/boissons/${drink.slug}`}
+                  className="image-frame image-shade card-hover group relative block aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-cream/10"
+                >
                   <Image
-                    src={moment.image}
-                    alt={moment.title}
+                    src={drink.image}
+                    alt={drink.imageAlt}
                     fill
-                    sizes="(max-width: 768px) 50vw, 25vw"
-                    className="object-cover object-center"
+                    sizes="(max-width: 768px) 90vw, 33vw"
+                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   />
-                  <figcaption className="absolute inset-0 z-20 flex flex-col justify-end bg-gradient-to-t from-ink/92 via-ink/25 to-transparent p-6">
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/20 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-6">
                     <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.2em] text-gold">
-                      {moment.label}
+                      {drink.subtitle}
                     </p>
-                    <p className="font-display mt-1.5 text-xl text-cream">{moment.title}</p>
-                  </figcaption>
-                </figure>
+                    <h3 className="font-display mt-1.5 text-2xl text-cream">{drink.name}</h3>
+                    <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-gold">
+                      Découvrir <ArrowRight size={15} />
+                    </span>
+                  </div>
+                </Link>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ═══════════ VIDÉO — LECTURE À LA DEMANDE ═══════════ */}
-      <section className="relative overflow-hidden border-y border-cream/10 bg-night/70">
-        <div className="shell relative z-10 py-24 lg:py-28">
-          <Reveal>
-            <div className="mx-auto max-w-4xl text-center">
-              <span className="eyebrow eyebrow-center">Présentation WA FÀ-KÒ</span>
-              <h2 className="display-title mt-6 text-[clamp(2.4rem,5vw,4rem)] text-cream text-balance">
-                Découvrez <span className="gold-text display-italic">WA FÀ-KÒ en mouvement</span>
-              </h2>
-              <p className="lede mx-auto mt-6 max-w-xl">
-                Une vidéo de présentation, à lancer quand vous le souhaitez : notre maison, nos boissons, nos
-                coffrets et l’art du partage à Cotonou.
-              </p>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <div className="hero-frame relative mx-auto mt-14 max-w-4xl overflow-hidden rounded-[2rem] border border-gold/25 shadow-[0_35px_90px_rgba(0,0,0,0.55)]">
-              <VideoPlayer
-                sources={videoSources as Array<{ src: string; type: string }>}
-                overlayClassName="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"
-                muted={false}
-              />
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ═══════════ COMMANDE DIRECTE + MOYENS DE PAIEMENT ═══════════ */}
-      <section className="section-space relative overflow-hidden bg-ink">
+      {/* ═══════════ NOS RÉALISATIONS ═══════════ */}
+      <section className="section-space relative overflow-hidden bg-night/60">
         <div className="shell">
           <SectionHeading
-            eyebrow="Commande directe"
-            title={<>Votre commande, <span className="gold-text display-italic">en quelques gestes</span></>}
-            description="Choisissez vos boissons et vos coffrets, remplissez vos coordonnées, puis réglez en ligne ou confirmez sur WhatsApp."
-            align="center"
+            eyebrow="Nos calebasses"
+            title={<>Nos réalisations <span className="gold-text display-italic">en images</span></>}
+            description="Quelques souvenirs de vos événements et moments partagés."
+            action={
+              <Link href="/galerie" className="btn btn-outline">
+                Voir toutes les réalisations <ArrowRight size={16} />
+              </Link>
+            }
           />
-          <div className="mt-14 grid gap-5 md:grid-cols-3">
-            {[
-              {
-                icon: ShoppingBag,
-                step: "01",
-                title: "Composez votre panier",
-                text: "Ajoutez des boissons au litre ou un coffret XWÉ FÀ depuis sa fiche. Les quantités se gèrent en un clic.",
-              },
-              {
-                icon: CreditCard,
-                step: "02",
-                title: "Choisissez votre paiement",
-                text: "Réglez par carte bancaire ou mobile money avec Fedapay, ou demandez une confirmation WhatsApp.",
-              },
-              {
-                icon: Truck,
-                step: "03",
-                title: "Recevez ou retirez",
-                text: "Livraison à Cotonou et dans les environs, ou retrait sur rendez-vous. L’équipe confirme les modalités.",
-              },
-            ].map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <Reveal key={item.step} delay={index * 0.1}>
-                  <article className="card-dark card-hover card-shine flex h-full flex-col p-8">
-                    <div className="flex items-start justify-between">
-                      <span className="grid h-14 w-14 place-items-center rounded-[1.4rem] border border-gold/25 bg-gold/10 text-gold">
-                        <Icon size={24} />
-                      </span>
-                      <span className="big-number text-5xl">{item.step}</span>
-                    </div>
-                    <h3 className="font-display mt-7 text-2xl font-semibold text-cream">{item.title}</h3>
-                    <p className="mt-4 flex-1 text-sm leading-7 text-cream/65">{item.text}</p>
-                  </article>
-                </Reveal>
-              );
-            })}
-          </div>
-
-          <Reveal delay={0.12}>
-            <div className="glass mt-8 flex flex-col gap-6 rounded-[1.75rem] border border-gold/20 p-7 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
-                <span className="inline-flex items-center gap-2.5 text-sm text-cream/85">
-                  <CreditCard size={20} className="text-gold" /> Carte bancaire · Fedapay
-                </span>
-                <span className="inline-flex items-center gap-2.5 text-sm text-cream/85">
-                  <Smartphone size={20} className="text-gold" /> MTN Moov · Celtiis
-                </span>
-                <span className="inline-flex items-center gap-2.5 text-sm text-cream/85">
-                  <MessageCircle size={20} className="text-gold" /> Confirmation WhatsApp
-                </span>
-              </div>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <Link href="/panier" className="btn btn-gold inline-flex items-center gap-2">
-                  Voir mon panier <ArrowRight size={17} />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {eventHighlights.map((item, index) => (
+              <Reveal key={item.category} delay={index * 0.08}>
+                <Link
+                  href="/galerie"
+                  className="image-frame image-shade card-hover group relative block aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-cream/10"
+                >
+                  <Image
+                    src={item.src}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 768px) 90vw, 33vw"
+                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-transparent to-transparent" />
+                  <h3 className="font-display absolute inset-x-0 bottom-0 p-6 text-2xl text-cream">
+                    {item.categoryLabel}
+                  </h3>
                 </Link>
-                <WhatsAppLink message={buildGeneralMessage("une commande directe")} label="Écrire sur WhatsApp" />
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ═══════════ PRESTATIONS ═══════════ */}
-      <section className="relative overflow-hidden border-y border-cream/10 bg-night/60">
-        <div className="pattern-diamonds pointer-events-none absolute inset-0 opacity-30" />
-        <div className="shell relative py-24 lg:py-28">
-          <SectionHeading
-            eyebrow="Au-delà de la dégustation"
-            title={<>Des prestations qui <span className="gold-text display-italic">rassemblent</span></>}
-            description="Buffets traditionnels, boissons et accessoires pour vos anniversaires, baptêmes et cérémonies à Cotonou."
-            align="center"
-          />
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
-            {[
-              {
-                icon: CalendarDays,
-                title: "Prestations événementielles",
-                text: "Un accompagnement adapté à la nature de votre manifestation et au nombre de convives.",
-                href: "/prestations",
-                label: "Voir les prestations",
-              },
-              {
-                icon: PackageOpen,
-                title: "Location d’accessoires",
-                text: "Calebasses, verres en terre cuite et éléments de présentation pour un service mémorable.",
-                href: "/location",
-                label: "Demander une location",
-              },
-              {
-                icon: MapPin,
-                title: "Livraison & retrait",
-                text: "Recevez vos boissons et coffrets à Cotonou ou récupérez votre commande sur rendez-vous.",
-                href: "/commande",
-                label: "Composer ma commande",
-              },
-            ].map((service, index) => {
-              const Icon = service.icon;
-              return (
-                <Reveal key={service.title} delay={index * 0.08} className="h-full">
-                  <article className="card-dark card-hover card-shine flex h-full flex-col p-8">
-                    <span className="grid h-14 w-14 place-items-center rounded-[1.5rem] border border-gold/25 bg-gold/10 text-gold">
-                      <Icon size={24} />
-                    </span>
-                    <h3 className="font-display mt-7 text-2xl font-semibold text-cream">{service.title}</h3>
-                    <p className="mt-4 flex-1 text-sm leading-7 text-cream/65">{service.text}</p>
-                    <Link href={service.href} className="link-line mt-7">
-                      {service.label} <ArrowRight size={15} />
-                    </Link>
-                  </article>
-                </Reveal>
-              );
-            })}
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>

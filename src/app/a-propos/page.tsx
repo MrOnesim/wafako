@@ -23,8 +23,10 @@ import { MarqueeBand } from "@/components/marquee-band";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
+import { VideoPlayer } from "@/components/video-player";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { brand, services, socialLinks } from "@/data/catalog";
+import { videoSources } from "@/data/gallery";
 import { buildGeneralMessage } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
@@ -145,6 +147,26 @@ export default function AProposPage() {
             ))}
           </div>
         </Reveal>
+      </section>
+
+      <section className="relative overflow-hidden border-y border-cream/10 bg-night/70">
+        <div className="shell relative z-10 py-20 lg:py-24">
+          <SectionHeading
+            eyebrow="Présentation"
+            title={<>WA FÀ-KÒ en <span className="gold-text display-italic">images</span></>}
+            description="Découvrez notre maison, nos boissons et l’art du partage à Cotonou."
+            align="center"
+          />
+          <Reveal delay={0.1}>
+            <div className="hero-frame relative mx-auto mt-10 max-w-4xl overflow-hidden rounded-[2rem] border border-gold/25 shadow-[0_35px_90px_rgba(0,0,0,0.55)]">
+              <VideoPlayer
+                sources={videoSources}
+                overlayClassName="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"
+                muted={false}
+              />
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       <section id="prestations" className="section-light scroll-mt-24 border-y border-cocoa/10 pb-28">
