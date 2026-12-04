@@ -265,12 +265,12 @@ export default function HomePage() {
         <div className="pattern-diamonds pattern-fade pointer-events-none absolute inset-0 opacity-25" />
         <div className="shell relative">
           <SectionHeading
-            eyebrow="Galerie photo"
+            eyebrow="Nos calebasses"
             title={<>Des moments qui <span className="gold-text display-italic">se partagent</span></>}
             description="Calebasses, terre cuite, coffrets et tables de fête : un aperçu de l’univers WA FÀ-KÒ."
             action={
               <Link href="/galerie" className="btn btn-outline">
-                Toute la galerie <ArrowRight size={16} />
+                Nos réalisations <ArrowRight size={16} />
               </Link>
             }
           />

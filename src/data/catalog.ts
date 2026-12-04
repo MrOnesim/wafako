@@ -25,6 +25,7 @@ export const navigation = [
       { href: "/location", label: "Location" },
     ],
   },
+  { href: "/galerie", label: "Nos calebasses" },
   { href: "/a-propos", label: "À propos" },
 ] as const;
 

@@ -135,7 +135,7 @@ export function SiteFooter() {
               <li><Link className="footer-link" href="/mentions-legales">Mentions légales</Link></li>
               <li><Link className="footer-link" href="/confidentialite">Confidentialité</Link></li>
               <li><Link className="footer-link" href="/prestations">Prestations événementielles</Link></li>
-              <li><Link className="footer-link" href="/galerie">Galerie photos</Link></li>
+              <li><Link className="footer-link" href="/galerie">Nos calebasses</Link></li>
               <li><Link className="footer-link" href="/compte">Mon compte</Link></li>
             </ul>
           </div>

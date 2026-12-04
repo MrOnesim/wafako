@@ -1,4 +1,9 @@
-export type GalleryCategory = "boissons" | "coffrets" | "evenements" | "accessoires";
+export type GalleryCategory =
+  | "nonvitcha"
+  | "elle-merite-tout"
+  | "gala-benediction"
+  | "brunch-culturel"
+  | "autres";
 
 export type GalleryItem = {
   src: string;
@@ -11,123 +16,53 @@ export type GalleryItem = {
 
 export const galleryCategories: { value: GalleryCategory | "tous"; label: string }[] = [
   { value: "tous", label: "Tout" },
-  { value: "boissons", label: "Boissons" },
-  { value: "coffrets", label: "Coffrets" },
-  { value: "evenements", label: "Événements" },
-  { value: "accessoires", label: "Accessoires" },
+  { value: "nonvitcha", label: "NONVITCHA" },
+  { value: "elle-merite-tout", label: "Elle mérite tout" },
+  { value: "gala-benediction", label: "Gala de bénédiction" },
+  { value: "brunch-culturel", label: "Brunch culturel" },
+  { value: "autres", label: "Autres" },
+];
+
+function numberedItems(
+  folder: string,
+  filenamePrefix: string,
+  count: number,
+  category: GalleryCategory,
+  categoryLabel: string,
+): GalleryItem[] {
+  return Array.from({ length: count }, (_, index) => {
+    const number = index + 1;
+    return {
+      src: `/images/${folder}/${filenamePrefix} (${number}).jpg`,
+      title: `${categoryLabel} — ${number}`,
+      category,
+      categoryLabel,
+      wide: index === 0,
+    };
+  });
+}
+
+const otherImages = [
+  "1795686414957.jpg",
+  "1795686538202.jpg",
+  "1795686553827.jpg",
+  "1795686648435.jpg",
+  "1795686672192.jpg",
+  "1795686675457.jpg",
+  "1795686687006.jpg",
 ];
 
 export const galleryItems: GalleryItem[] = [
-  {
-    src: "/images/Hero/hero-image.jpg",
-    title: "La calebasse signature",
-    category: "boissons",
-    categoryLabel: "Boissons",
-    wide: true,
-  },
-  {
-    src: "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg",
-    title: "Atan tchéké",
-    category: "boissons",
-    categoryLabel: "Boissons",
-  },
-  {
-    src: "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.53 (1).jpeg",
-    title: "Tchakpalo vivi",
-    category: "boissons",
-    categoryLabel: "Boissons",
-  },
-  {
-    src: "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.54.jpeg",
-    title: "Tchoukoutou boss",
-    category: "boissons",
-    categoryLabel: "Boissons",
-  },
-  {
-    src: "/images/Hero/gallery-accessoire-2.jpg",
-    title: "Le geste du service",
-    category: "boissons",
-    categoryLabel: "Boissons",
-  },
-  {
-    src: "/images/Hero/gallery-coffret-1.jpg",
-    title: "Coffret Héritage",
-    category: "coffrets",
-    categoryLabel: "Coffrets",
-    wide: true,
-  },
-  {
-    src: "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg",
-    title: "Coffret Découverte",
-    category: "coffrets",
-    categoryLabel: "Coffrets",
-  },
-  {
-    src: "/images/Hero/hero-image.jpg",
-    title: "Coffret Célébration",
-    category: "coffrets",
-    categoryLabel: "Coffrets",
-  },
-  {
-    src: "/images/Hero/hero-image.jpg",
-    title: "Toast en plein air",
-    category: "evenements",
-    categoryLabel: "Événements",
-  },
-  {
-    src: "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg",
-    title: "Tenues et traditions",
-    category: "evenements",
-    categoryLabel: "Événements",
-  },
-  {
-    src: "/images/Hero/hero-image.jpg",
-    title: "Dîner de fête",
-    category: "evenements",
-    categoryLabel: "Événements",
-  },
-  {
-    src: "/images/Hero/gallery-coffret-1.jpg",
-    title: "Célébration entre proches",
-    category: "evenements",
-    categoryLabel: "Événements",
-  },
-  {
-    src: "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.54.jpeg",
-    title: "Le plaisir de trinquer",
-    category: "evenements",
-    categoryLabel: "Événements",
-  },
-  {
-    src: "/images/Hero/gallery-coffret-1.jpg",
-    title: "Réception conviviale",
-    category: "evenements",
-    categoryLabel: "Événements",
-  },
-  {
-    src: "/images/Hero/gallery-accessoire-2.jpg",
-    title: "Calebasses artisanales",
-    category: "accessoires",
-    categoryLabel: "Accessoires",
-  },
-  {
-    src: "/images/Hero/gallery-accessoire-2.jpg",
-    title: "Verres en terre cuite",
-    category: "accessoires",
-    categoryLabel: "Accessoires",
-  },
-  {
-    src: "/images/Hero/gallery-accessoire-2.jpg",
-    title: "Ensemble de présentation",
-    category: "accessoires",
-    categoryLabel: "Accessoires",
-  },
-  {
-    src: "/images/Hero/gallery-accessoire-2.jpg",
-    title: "Détails de service",
-    category: "accessoires",
-    categoryLabel: "Accessoires",
-  },
+  ...numberedItems("NONVITCHA", "nonvitcha", 5, "nonvitcha", "NONVITCHA"),
+  ...numberedItems("Elle Merite Tout", "elle-merite-tout", 13, "elle-merite-tout", "Elle mérite tout"),
+  ...numberedItems("Gala de Benediction", "gala-de-benediction", 13, "gala-benediction", "Gala de bénédiction"),
+  ...numberedItems("Brunch Culturel", "brunch-culturel", 6, "brunch-culturel", "Brunch culturel"),
+  ...otherImages.map((filename, index) => ({
+    src: `/images/Autres/${filename}`,
+    title: `Autres souvenirs — ${index + 1}`,
+    category: "autres" as const,
+    categoryLabel: "Autres",
+  })),
 ];
 
 export const heroVideo = {
