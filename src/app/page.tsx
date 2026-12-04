@@ -79,9 +79,9 @@ const storyChapters = [
 ];
 
 const moments = [
-  { image: "/images/Atan.jpeg", label: "Douceur", title: "Atan tchéké" },
-  { image: "/images/Tchakpalo.jpeg", label: "Fraîcheur", title: "Tchakpalo vivi" },
-  { image: "/images/Tchoukoutou.jpeg", label: "Caractère", title: "Tchoukoutou boss" },
+  { image: "/images/Boissons/Atan.jpeg", label: "Douceur", title: "Atan tchéké" },
+  { image: "/images/Boissons/Tchakpalo.jpeg", label: "Fraîcheur", title: "Tchakpalo vivi" },
+  { image: "/images/Boissons/Tchoukoutou.jpeg", label: "Caractère", title: "Tchoukoutou boss" },
   { image: "/images/Hero/gallery-coffret-1.jpg", label: "À offrir", title: "Coffrets XWÉ FÀ" },
 ];
 
