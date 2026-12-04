@@ -180,7 +180,7 @@ export default function HomePage() {
               className="group relative isolate flex aspect-[4/5] w-full flex-col justify-end overflow-hidden rounded-[1.75rem] border border-gold/35 bg-ink text-left shadow-[0_24px_70px_rgba(0,0,0,0.4)] transition-transform duration-500 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
               <Image
-                src="/images/Hero/gallery-coffret-1.jpg"
+                src="/images/Hero/xwe-fa.jpeg"
                 alt=""
                 fill
                 sizes="(max-width: 1023px) 36vw, 26rem"

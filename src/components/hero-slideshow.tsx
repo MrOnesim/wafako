@@ -13,6 +13,36 @@ const DEFAULT_IMAGES = [
   "/images/Hero/gallery-coffret-1.jpg",
 ];
 
+function SlideImage({
+  src,
+  priority,
+  imageClassName,
+}: {
+  src: string;
+  priority: boolean;
+  imageClassName: string;
+}) {
+  return (
+    <>
+      <Image
+        src={src}
+        alt=""
+        fill
+        sizes="100vw"
+        className="pointer-events-none scale-110 object-cover opacity-65 blur-2xl"
+      />
+      <Image
+        src={src}
+        alt=""
+        fill
+        priority={priority}
+        sizes="100vw"
+        className={`object-contain object-center ${imageClassName}`}
+      />
+    </>
+  );
+}
+
 export function HeroSlideshow({
   images = DEFAULT_IMAGES,
   interval = 5000,
@@ -61,26 +91,12 @@ export function HeroSlideshow({
             transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-0"
           >
-            <Image
-              src={images[index]}
-              alt=""
-              fill
-              priority={index === 0}
-              sizes="100vw"
-              className={`object-cover object-center ${imageClassName}`}
-            />
+            <SlideImage src={images[index]} priority={index === 0} imageClassName={imageClassName} />
           </motion.div>
         )}
       </AnimatePresence>
       {reduceMotion && (
-        <Image
-          src={images[0]}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className={`object-cover object-center ${imageClassName}`}
-        />
+        <SlideImage src={images[0]} priority imageClassName={imageClassName} />
       )}
       <div className={`absolute inset-0 ${overlayClassName}`} />
     </div>
