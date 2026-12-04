@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "Galerie | WA FÀ-KÒ",
     description: "Boissons, coffrets, accessoires et événements : l’univers WA FÀ-KÒ en images.",
     url: "/galerie",
-    images: ["/images/hero-image.jpg"],
+    images: ["/images/Hero/hero-image.jpg"],
   },
 };
 
@@ -33,7 +33,7 @@ export default function GaleriePage() {
           </>
         }
         description="Boissons, coffrets et accessoires traditionnels photographiés à Cotonou."
-        image="/images/coffret-celebration.jpg"
+        image="/images/Hero/hero-image.jpg"
         imageAlt="Coffret Célébration WA FÀ-KÒ entouré de calebasses"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "Galerie" }]}
         stats={[

@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     url: "/",
     images: [
       {
-        url: "/images/hero-image.jpg",
+        url: "/images/Hero/hero-image.jpg",
         width: 1200,
         height: 630,
         alt: "Univers des boissons traditionnelles WA FÀ-KÒ",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "WA FÀ-KÒ — La tradition dans chaque dégustation",
     description: "Boissons traditionnelles, coffrets XWÉ FÀ et prestations événementielles à Cotonou, Bénin.",
-    images: ["/images/hero-image.jpg"],
+    images: ["/images/Hero/hero-image.jpg"],
   },
 };
 
@@ -57,7 +57,7 @@ const storyChapters = [
     eyebrow: "Le geste",
     title: "Des recettes qui se transmettent",
     text: "Derrière chaque dégustation, il y a un geste appris, répété et transmis. WA FÀ-KÒ le porte avec fierté, à Cotonou et au-delà.",
-    image: "/images/gallery-boisson-1.jpg",
+    image: "/images/Hero/gallery-accessoire-2.jpg",
     imageAlt: "Préparation d’une boisson traditionnelle WA FÀ-KÒ",
   },
   {
@@ -65,7 +65,7 @@ const storyChapters = [
     eyebrow: "La matière",
     title: "L’artisanat au service du partage",
     text: "Calebasses, terre cuite et présentations soignées : les accessoires font partie intégrante de l’expérience, pas un simple décor.",
-    image: "/images/accessoires-terre-cuite.jpg",
+    image: "/images/Hero/gallery-accessoire-2.jpg",
     imageAlt: "Accessoires en terre cuite WA FÀ-KÒ",
   },
   {
@@ -73,16 +73,16 @@ const storyChapters = [
     eyebrow: "Le partage",
     title: "Une table, une histoire, un souvenir",
     text: "Anniversaires, cérémonies, dîners entre amis : nos boissons et nos coffrets donnent une place à la tradition dans vos grands moments.",
-    image: "/images/gallery-evenement-1.jpg",
+    image: "/images/Hero/hero-image.jpg",
     imageAlt: "Table de fête avec les boissons WA FÀ-KÒ",
   },
 ];
 
 const moments = [
-  { image: "/images/Atan.jpeg", label: "Douceur", title: "Atan tchéké" },
-  { image: "/images/Tchakpalo.jpeg", label: "Fraîcheur", title: "Tchakpalo vivi" },
-  { image: "/images/Tchoukoutou.jpeg", label: "Caractère", title: "Tchoukoutou boss" },
-  { image: "/images/gallery-coffret-1.jpg", label: "À offrir", title: "Coffrets XWÉ FÀ" },
+  { image: "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg", label: "Douceur", title: "Atan tchéké" },
+  { image: "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.53 (1).jpeg", label: "Fraîcheur", title: "Tchakpalo vivi" },
+  { image: "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.54.jpeg", label: "Caractère", title: "Tchoukoutou boss" },
+  { image: "/images/Hero/gallery-coffret-1.jpg", label: "À offrir", title: "Coffrets XWÉ FÀ" },
 ];
 
 export default function HomePage() {
@@ -114,11 +114,12 @@ export default function HomePage() {
       <section className="hero-slideshow-section relative isolate flex min-h-[calc(100svh-7rem)] items-center overflow-hidden">
         <HeroSlideshow
           images={[
-            "/images/hero-image.jpg",
-            "/images/Atan.jpeg",
-            "/images/Tchakpalo.jpeg",
-            "/images/Tchoukoutou.jpeg",
-            "/images/xwe-fa.jpeg",
+            "/images/Hero/hero-image.jpg",
+            "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg",
+            "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.53 (1).jpeg",
+            "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.54.jpeg",
+            "/images/Hero/gallery-accessoire-2.jpg",
+            "/images/Hero/gallery-coffret-1.jpg",
           ]}
           interval={5500}
           overlayClassName="bg-gradient-to-b from-ink/60 via-ink/55 to-ink/85 md:bg-gradient-to-r md:from-ink/90 md:via-ink/65 md:to-ink/25"
@@ -179,7 +180,7 @@ export default function HomePage() {
               className="group relative isolate flex aspect-[4/5] w-full flex-col justify-end overflow-hidden rounded-[1.75rem] border border-gold/35 bg-ink text-left shadow-[0_24px_70px_rgba(0,0,0,0.4)] transition-transform duration-500 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
               <Image
-                src="/images/xwe-fa.jpeg"
+                src="/images/Hero/gallery-coffret-1.jpg"
                 alt=""
                 fill
                 sizes="(max-width: 1023px) 36vw, 26rem"
@@ -220,7 +221,7 @@ export default function HomePage() {
         <div className="big-number-architecture pointer-events-none absolute right-[6%] top-8 hidden lg:block" aria-hidden="true">04</div>
         <div className="absolute inset-0">
           <ParallaxImage
-            src="/images/xwe-fa.jpeg"
+            src="/images/Hero/gallery-coffret-1.jpg"
             alt="Univers XWÉ FÀ — coffrets WA FÀ-KÒ"
             className="h-full w-full"
             sizes="100vw"
@@ -458,7 +459,7 @@ export default function HomePage() {
           <div className="hero-frame relative overflow-hidden rounded-[2.25rem] border border-gold/30 shadow-[0_35px_90px_rgba(0,0,0,0.55)]">
             <div className="absolute inset-0">
               <ParallaxImage
-                src="/images/coffret-celebration.jpg"
+                src="/images/Hero/hero-image.jpg"
                 alt="Coffret Célébration WA FÀ-KÒ pour vos événements"
                 className="h-full w-full"
                 sizes="100vw"

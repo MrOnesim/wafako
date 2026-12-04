@@ -5,14 +5,12 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 
 const DEFAULT_IMAGES = [
-  "/images/hero-image.jpg",
-  "/images/Atan.jpeg",
-  "/images/Tchakpalo.jpeg",
-  "/images/Tchoukoutou.jpeg",
-  "/images/coffret-heritage.jpg",
-  "/images/accessoires-calebasses.jpg",
-  "/images/gallery-evenement-1.jpg",
-  "/images/gallery-boisson-1.jpg",
+  "/images/Hero/hero-image.jpg",
+  "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg",
+  "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.53 (1).jpeg",
+  "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.54.jpeg",
+  "/images/Hero/gallery-accessoire-2.jpg",
+  "/images/Hero/gallery-coffret-1.jpg",
 ];
 
 export function HeroSlideshow({

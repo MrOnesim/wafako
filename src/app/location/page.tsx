@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     title: "Location d’accessoires | WA FÀ-KÒ",
     description: "Calebasses, terre cuite et éléments de présentation pour vos buffets et cérémonies.",
     url: "/location",
-    images: ["/images/accessoires-calebasses.jpg"],
+    images: ["/images/Hero/gallery-accessoire-2.jpg"],
   },
 };
 
@@ -41,7 +41,7 @@ export default function LocationPage() {
           </>
         }
         description="Les tarifs indiqués sont les prix de location par pièce, sauf pour les ensembles précisés."
-        image="/images/accessoires-calebasses.jpg"
+        image="/images/Hero/gallery-accessoire-2.jpg"
         imageAlt="Calebasses traditionnelles proposées à la location par WA FÀ-KÒ"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "Location" }]}
         stats={[

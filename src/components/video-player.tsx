@@ -14,7 +14,7 @@ interface VideoPlayerProps {
 
 export function VideoPlayer({
   sources,
-  poster = "/images/hero-image.jpg",
+  poster = "/images/Hero/hero-image.jpg",
   className = "",
   overlayClassName = "",
   muted: initialMuted = true,

@@ -51,13 +51,13 @@ export const metadata: Metadata = {
     description:
       "Boissons traditionnelles, coffrets et prestations événementielles à Cotonou. L’authenticité de nos traditions, le plaisir de les partager.",
     url: siteUrl,
-    images: [{ url: "/images/hero-image.jpg", width: 1200, height: 630, alt: "Univers des boissons traditionnelles WA FÀ-KÒ" }],
+    images: [{ url: "/images/Hero/hero-image.jpg", width: 1200, height: 630, alt: "Univers des boissons traditionnelles WA FÀ-KÒ" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "WA FÀ-KÒ — La tradition dans chaque dégustation",
     description: "Boissons traditionnelles, coffrets et prestations événementielles à Cotonou, Bénin.",
-    images: ["/images/hero-image.jpg"],
+    images: ["/images/Hero/hero-image.jpg"],
   },
   robots: { index: true, follow: true },
   verification: { google: "11gI3nTjwYDuxPCQ6pVSWCmCPrJijAS7FrPpPvFPY0s" },

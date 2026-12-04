@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     title: "À propos & contact | WA FÀ-KÒ",
     description: "La référence en boissons traditionnelles à Cotonou : notre histoire, nos prestations et nos coordonnées.",
     url: "/a-propos",
-    images: ["/images/hero-image.jpg"],
+    images: ["/images/Hero/hero-image.jpg"],
   },
 };
 
@@ -60,7 +60,7 @@ export default function AProposPage() {
           </>
         }
         description="WEFA porte une vision : celle de traditions vivantes, qui continuent de nous rassembler et de nous ressembler."
-        image="/images/hero-image.jpg"
+        image="/images/Hero/hero-image.jpg"
         imageAlt="Univers traditionnel et chaleureux des boissons WA FÀ-KÒ"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "À propos & contact" }]}
         stats={[

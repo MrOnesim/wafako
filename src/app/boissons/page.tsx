@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: "Nos boissons traditionnelles | WA FÀ-KÒ",
     description: "Atan tchéké, Tchakpalo vivi et Tchoukoutou boss : trois expressions du patrimoine béninois.",
     url: "/boissons",
-    images: ["/images/Tchoukoutou.jpeg"],
+    images: ["/images/Hero/WhatsApp Image 2026-11-08 at 09.43.54.jpeg"],
   },
 };
 
@@ -34,7 +34,7 @@ export default function BoissonsPage() {
           </>
         }
         description="Atan tchéké, Tchakpalo vivi et Tchoukoutou boss : trois recettes traditionnelles du Bénin."
-        image="/images/Tchakpalo.jpeg"
+        image="/images/Hero/WhatsApp Image 2026-11-08 at 09.43.53 (1).jpeg"
         imageAlt="Boisson traditionnelle Tchakpalo vivi dans un récipient en terre cuite"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "Nos boissons" }]}
         stats={[

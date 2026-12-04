@@ -5,7 +5,7 @@ import { useState } from "react";
 
 export function Gallery({ images, alt }: { images: string[]; alt: string }) {
   const [active, setActive] = useState(0);
-  const gallery = images.length > 0 ? images : ["/images/hero-image.jpg"];
+  const gallery = images.length > 0 ? images : ["/images/Hero/hero-image.jpg"];
 
   return (
     <div className="space-y-3">

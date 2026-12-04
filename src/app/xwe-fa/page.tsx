@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "XWÉ FÀ — Collection d'expériences | WA FÀ-KÒ",
     description: "Une autre façon de célébrer ce qui fait notre richesse.",
     url: "/xwe-fa",
-    images: ["/images/coffret-heritage.jpg"],
+    images: ["/images/Hero/gallery-coffret-1.jpg"],
   },
 };
 
@@ -35,7 +35,7 @@ export default function XweFaPage() {
           </>
         }
         description="WEFA est une invitation à redécouvrir la beauté de nos traditions et le plaisir de les faire vivre au quotidien."
-        image="/images/xwe-fa.jpeg"
+        image="/images/Hero/gallery-coffret-1.jpg"
         imageAlt="Collection XWÉ FÀ — coffrets d'expériences WA FÀ-KÒ"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "XWÉ FÀ" }]}
         stats={[
@@ -176,7 +176,7 @@ export default function XweFaPage() {
           <Reveal>
             <div className="hero-frame relative overflow-hidden rounded-[2.25rem] border border-gold/30 shadow-[0_30px_80px_rgba(0,0,0,0.5)]">
               <Image
-                src="/images/xwe-fa.jpeg"
+                src="/images/Hero/gallery-coffret-1.jpg"
                 alt="Collection XWÉ FÀ"
                 fill
                 sizes="100vw"

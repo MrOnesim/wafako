@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     description:
       "Anniversaires, baptêmes, communions, buffets et cérémonies : confiez votre événement à WA FÀ-KÒ à Cotonou, Bénin.",
     url: "/prestations",
-    images: ["/images/coffret-celebration.jpg"],
+    images: ["/images/Hero/hero-image.jpg"],
   },
 };
 
@@ -49,7 +49,7 @@ const serviceIcons = {
 const univers = [
   {
     title: "Baptêmes & communions",
-    image: "/images/gallery-evenement-1.jpg",
+    image: "/images/Hero/hero-image.jpg",
     imageAlt: "Cérémonie traditionnelle WA FÀ-KÒ",
     description:
       "Un service respectueux des traditions, adapté à l’accueil de la famille et des invités, avec boissons et accessoires en terre cuite.",
@@ -57,7 +57,7 @@ const univers = [
   },
   {
     title: "Anniversaires",
-    image: "/images/gallery-evenement-2.jpg",
+    image: "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg",
     imageAlt: "Fête d’anniversaire avec calebasses",
     description:
       "Un coin dégustation qui donne à la fête une signature chaleureuse et mémorable, pour petits et grands.",
@@ -65,7 +65,7 @@ const univers = [
   },
   {
     title: "Buffets & réceptions",
-    image: "/images/gallery-detail-1.jpg",
+    image: "/images/Hero/hero-image.jpg",
     imageAlt: "Buffet traditionnel avec boissons",
     description:
       "Une sélection de boissons traditionnelles intégrée harmonieusement à votre buffet, avec présentation soignée.",
@@ -73,7 +73,7 @@ const univers = [
   },
   {
     title: "Cérémonies & événements pro",
-    image: "/images/gallery-detail-2.jpg",
+    image: "/images/Hero/gallery-coffret-1.jpg",
     imageAlt: "Cérémonie culturelle avec boissons traditionnelles",
     description:
       "Un accompagnement sur mesure pour les moments qui portent une valeur culturelle forte.",
@@ -115,7 +115,7 @@ export default function PrestationsPage() {
           </>
         }
         description="Nous donnons vie à vos événements à travers des prestations de buffets traditionnels, des boissons authentiques et des assortiments d'amuse-bouches. Nous mettons notre savoir-faire au service de vos réceptions pour faire de chaque rencontre un véritable moment de plaisir et de partage."
-        image="/images/coffret-celebration.jpg"
+        image="/images/Hero/hero-image.jpg"
         imageAlt="Prestation événementielle WA FÀ-KÒ avec boissons et calebasses"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "Prestations" }]}
         stats={[
@@ -378,7 +378,7 @@ export default function PrestationsPage() {
           <Reveal>
             <div className="hero-frame relative overflow-hidden rounded-[2.25rem] border border-gold/30 shadow-[0_30px_80px_rgba(0,0,0,0.5)]">
               <Image
-                src="/images/hero-image.jpg"
+                src="/images/Hero/hero-image.jpg"
                 alt="Univers WA FÀ-KÒ pour vos événements"
                 fill
                 sizes="100vw"

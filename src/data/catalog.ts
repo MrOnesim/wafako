@@ -72,10 +72,10 @@ export const drinks: Drink[] = [
     ],
     formats: ["1 litre — 2 000 F", "3 litres — 5 000 F", "5 litres, bidon recyclé — 7 500 F", "5 litres, bidon neuf — 8 500 F"],
     priceLabel: "Dès 2 000 F le litre",
-    image: "/images/Atan.jpeg",
+    image: "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg",
     imageAlt: "Bol en terre cuite contenant la boisson traditionnelle Atan tchéké",
     accent: "Douceur",
-    gallery: ["/images/Atan.jpeg", "/images/gallery-boisson-1.jpg", "/images/gallery-boisson-2.jpg"],
+    gallery: ["/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg", "/images/Hero/gallery-accessoire-2.jpg", "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.53 (1).jpeg"],
     orderingNote:
       "Avant de commander, demandez à WA FÀ-KÒ les informations sur le caractère alcoolisé, les ingrédients, le volume et la conservation.",
   },
@@ -98,9 +98,9 @@ export const drinks: Drink[] = [
     ],
     formats: ["1 litre — 2 000 F", "3 litres — 5 000 F", "5 litres, bidon recyclé — 7 500 F", "5 litres, bidon neuf — 8 500 F"],
     priceLabel: "Dès 2 000 F le litre",
-    image: "/images/Tchakpalo.jpeg",
+    image: "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.53 (1).jpeg",
     imageAlt: "Tasse en terre cuite de Tchakpalo vivi sur une table sombre",
-    gallery: ["/images/Tchakpalo.jpeg", "/images/gallery-boisson-1.jpg", "/images/gallery-evenement-1.jpg"],
+    gallery: ["/images/Hero/WhatsApp Image 2026-11-08 at 09.43.53 (1).jpeg", "/images/Hero/gallery-accessoire-2.jpg", "/images/Hero/hero-image.jpg"],
     accent: "Fraîcheur",
     orderingNote:
       "Avant de commander, demandez à WA FÀ-KÒ les informations sur le caractère alcoolisé, les ingrédients, le volume et la conservation.",
@@ -124,9 +124,9 @@ export const drinks: Drink[] = [
     ],
     formats: ["1 litre — 2 000 F", "3 litres — 5 000 F", "5 litres, bidon recyclé — 7 500 F", "5 litres, bidon neuf — 8 500 F"],
     priceLabel: "Dès 2 000 F le litre",
-    image: "/images/Tchoukoutou.jpeg",
+    image: "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.54.jpeg",
     imageAlt: "Pot en terre cuite et tasse de Tchoukoutou boss",
-    gallery: ["/images/Tchoukoutou.jpeg", "/images/gallery-boisson-2.jpg", "/images/gallery-evenement-2.jpg"],
+    gallery: ["/images/Hero/WhatsApp Image 2026-11-08 at 09.43.54.jpeg", "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.53 (1).jpeg", "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg"],
     accent: "Caractère",
     orderingNote:
       "Avant de commander, demandez à WA FÀ-KÒ les informations sur le caractère alcoolisé, les ingrédients, le volume et la conservation.",
@@ -160,7 +160,7 @@ export const accessories: Accessory[] = [
     description:
       "Calebasses polies, coupelles et grands bols sélectionnés pour les buffets, dégustations et mises en scène traditionnelles. Chaque pièce apporte une matière vivante et authentique à votre événement.",
     tariff: "3500 F : Une calebasse + petit support + couvercle + cuillère.",
-    image: "/images/accessoires-calebasses.jpg",
+    image: "/images/Hero/gallery-accessoire-2.jpg",
     imageAlt: "Collection de calebasses artisanales sur une table sombre",
     conditions: [
       "Disponibilité et quantités confirmées par WA FÀ-KÒ.",
@@ -175,7 +175,7 @@ export const accessories: Accessory[] = [
     description:
       "Petits verres, gobelets et pichets en terre cuite pour servir les boissons traditionnelles avec élégance. Un ensemble idéal pour une table d’honneur ou un coin dégustation.",
     tariff: "200 F : Gobelet en terre cuite, assiette en terre cuite, petite calebasse à boire, éventail.",
-    image: "/images/accessoires-terre-cuite.jpg",
+    image: "/images/Hero/gallery-accessoire-2.jpg",
     imageAlt: "Verres et pichets en terre cuite disposés sur une étoffe ocre",
     conditions: [
       "Disponibilité et quantités confirmées par WA FÀ-KÒ.",
@@ -190,7 +190,7 @@ export const accessories: Accessory[] = [
     description:
       "Un ensemble coordonné de plateaux, nappages et accessoires pour composer un espace de dégustation à l’identité WA FÀ-KÒ, en cohérence avec vos boissons et votre événement.",
     tariff: "500 F : Panier pour amuse-bouche, petit bol pour amuse-bouche, petite marmite en terre cuite, grande assiette en terre cuite, petit cropote.",
-    image: "/images/coffret-celebration.jpg",
+    image: "/images/Hero/hero-image.jpg",
     imageAlt: "Composition de présentation traditionnelle avec calebasses et boissons",
     conditions: [
       "Composition proposée sur mesure selon le type d’événement.",
@@ -298,8 +298,8 @@ export const xweFaCoffrets: XweFaCoffret[] = [
       "Parce qu'il est important de s'accorder du temps, Dǒ ayi do invite à ralentir, à se retrouver et à savourer un moment de plaisir en toute simplicité. Une expérience pensée pour une personne, pour profiter pleinement de l'instant présent.",
     story: "Une autre façon de célébrer ce qui fait notre richesse.",
     priceLabel: "Prix sur confirmation",
-    image: "/images/coffret-decouverte.jpg",
-    gallery: ["/images/coffret-decouverte.jpg", "/images/Atan.jpeg", "/images/accessoires-calebasses.jpg"],
+    image: "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg",
+    gallery: ["/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg", "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg", "/images/Hero/gallery-accessoire-2.jpg"],
     imageAlt: "Dǒ ayi do — Solo XWÉ FÀ — dégustation personnelle",
     accent: "Solo",
     contents: [
@@ -323,8 +323,8 @@ export const xweFaCoffrets: XweFaCoffret[] = [
     story:
       "WEFA porte une vision : celle de traditions vivantes, qui continuent de nous rassembler et de nous ressembler.",
     priceLabel: "Prix sur confirmation",
-    image: "/images/coffret-heritage.jpg",
-    gallery: ["/images/coffret-heritage.jpg", "/images/Tchakpalo.jpeg", "/images/accessoires-terre-cuite.jpg"],
+    image: "/images/Hero/gallery-coffret-1.jpg",
+    gallery: ["/images/Hero/gallery-coffret-1.jpg", "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.53 (1).jpeg", "/images/Hero/gallery-accessoire-2.jpg"],
     imageAlt: "Webɔ webɔ — Duo XWÉ FÀ — moment à deux",
     accent: "Duo",
     contents: [
@@ -348,8 +348,8 @@ export const xweFaCoffrets: XweFaCoffret[] = [
     story:
       "Vivo tín sá rassemble les amis autour des saveurs traditionnelles et du plaisir d’être ensemble.",
     priceLabel: "Prix sur confirmation",
-    image: "/images/coffret-celebration.jpg",
-    gallery: ["/images/coffret-celebration.jpg", "/images/gallery-evenement-1.jpg", "/images/accessoires-calebasses.jpg"],
+    image: "/images/Hero/hero-image.jpg",
+    gallery: ["/images/Hero/hero-image.jpg", "/images/Hero/hero-image.jpg", "/images/Hero/gallery-accessoire-2.jpg"],
     imageAlt: "Vivo tín sá — Groupe XWÉ FÀ — partage entre amis",
     accent: "Groupe",
     contents: [
@@ -372,8 +372,8 @@ export const xweFaCoffrets: XweFaCoffret[] = [
     story:
       "Elle fait dialoguer authenticité et modernité dans un univers où chaque détail a son importance.",
     priceLabel: "Prix sur confirmation",
-    image: "/images/coffret-heritage.jpg",
-    gallery: ["/images/coffret-heritage.jpg", "/images/gallery-detail-2.jpg", "/images/accessoires-terre-cuite.jpg"],
+    image: "/images/Hero/gallery-coffret-1.jpg",
+    gallery: ["/images/Hero/gallery-coffret-1.jpg", "/images/Hero/gallery-coffret-1.jpg", "/images/Hero/gallery-accessoire-2.jpg"],
     imageAlt: "Jǒnɔyítɛn — Prestige XWÉ FÀ — réception élégante",
     accent: "Prestige",
     contents: [
