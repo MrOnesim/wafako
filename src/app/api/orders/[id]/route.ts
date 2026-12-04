@@ -1,3 +1,4 @@
+import { auth } from "@/auth";
 import { db } from "@/db";
 import { orderRequests } from "@/db/schema";
 import { eq } from "drizzle-orm";
@@ -9,6 +10,13 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
+    const session = await auth();
+    if (!session?.user) {
+      return Response.json({ ok: false, error: "Authentification requise." }, { status: 401 });
+    }
+    if (session.user.role !== "admin") {
+      return Response.json({ ok: false, error: "Accès réservé à l’administration." }, { status: 403 });
+    }
     const { id } = await params;
     const orderId = Number(id);
 
@@ -34,19 +42,65 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
+    const session = await auth();
+    if (!session?.user) {
+      return Response.json({ ok: false, error: "Authentification requise." }, { status: 401 });
+    }
+    if (session.user.role !== "admin") {
+      return Response.json({ ok: false, error: "Accès réservé à l’administration." }, { status: 403 });
+    }
     const { id } = await params;
     const orderId = Number(id);
     const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
 
     const updateData: Record<string, unknown> = {};
-    if (body.status) updateData.status = String(body.status);
+    const allowedStatuses = ["pending", "confirmed", "preparing", "delivered", "cancelled"];
+    const allowedPaymentStatuses = [
+      "awaiting_verification",
+      "verified",
+      "rejected",
+      "awaiting",
+      "approved",
+      "cancelled",
+    ];
+    if (body.status !== undefined) {
+      if (typeof body.status !== "string" || !allowedStatuses.includes(body.status)) {
+        return Response.json({ ok: false, error: "Statut de commande invalide." }, { status: 400 });
+      }
+      updateData.status = body.status;
+    }
+    if (body.paymentStatus !== undefined) {
+      if (typeof body.paymentStatus !== "string" || !allowedPaymentStatuses.includes(body.paymentStatus)) {
+        return Response.json({ ok: false, error: "Statut de paiement invalide." }, { status: 400 });
+      }
+      updateData.paymentStatus = body.paymentStatus;
+    }
     if (body.totalAmount !== undefined) updateData.totalAmount = String(body.totalAmount);
 
-    const updated = await db
-      .update(orderRequests)
-      .set(updateData)
+    if (Object.keys(updateData).length === 0) {
+      return Response.json({ ok: false, error: "Aucune modification valide." }, { status: 400 });
+    }
+
+    const [existingOrder] = await db
+      .select({ paymentRef: orderRequests.paymentRef })
+      .from(orderRequests)
       .where(eq(orderRequests.id, orderId))
-      .returning();
+      .limit(1);
+    if (!existingOrder) {
+      return Response.json({ ok: false, error: "Commande introuvable." }, { status: 404 });
+    }
+
+    const updated = body.paymentStatus && existingOrder.paymentRef
+      ? await db
+        .update(orderRequests)
+        .set(updateData)
+        .where(eq(orderRequests.paymentRef, existingOrder.paymentRef))
+        .returning()
+      : await db
+        .update(orderRequests)
+        .set(updateData)
+        .where(eq(orderRequests.id, orderId))
+        .returning();
 
     if (!updated[0]) {
       return Response.json({ ok: false, error: "Commande introuvable." }, { status: 404 });

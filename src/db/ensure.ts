@@ -78,6 +78,7 @@ export function ensureRequestTables() {
           status text NOT NULL DEFAULT 'pending',
           total_amount text,
           payment_ref text,
+          payment_method text,
           payment_status text,
           created_at timestamptz NOT NULL DEFAULT now()
         )
@@ -87,7 +88,17 @@ export function ensureRequestTables() {
       await db.execute(sql`ALTER TABLE order_requests ADD COLUMN IF NOT EXISTS status text NOT NULL DEFAULT 'pending'`);
       await db.execute(sql`ALTER TABLE order_requests ADD COLUMN IF NOT EXISTS total_amount text`);
       await db.execute(sql`ALTER TABLE order_requests ADD COLUMN IF NOT EXISTS payment_ref text`);
+      await db.execute(sql`ALTER TABLE order_requests ADD COLUMN IF NOT EXISTS payment_method text`);
       await db.execute(sql`ALTER TABLE order_requests ADD COLUMN IF NOT EXISTS payment_status text`);
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS order_payment_proofs (
+          payment_ref text PRIMARY KEY,
+          file_name text NOT NULL,
+          content_type text NOT NULL,
+          data text NOT NULL,
+          created_at timestamptz NOT NULL DEFAULT now()
+        )
+      `);
       await db.execute(sql`ALTER TABLE rental_requests ADD COLUMN IF NOT EXISTS user_id integer`);
     })().catch((error) => {
       setupPromise = null;

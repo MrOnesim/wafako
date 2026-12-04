@@ -62,6 +62,15 @@ export const orderRequests = pgTable("order_requests", {
   status: text("status").notNull().default("pending"),
   totalAmount: text("total_amount"),
   paymentRef: text("payment_ref"),
+  paymentMethod: text("payment_method"),
   paymentStatus: text("payment_status"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const orderPaymentProofs = pgTable("order_payment_proofs", {
+  paymentRef: text("payment_ref").primaryKey(),
+  fileName: text("file_name").notNull(),
+  contentType: text("content_type").notNull(),
+  data: text("data").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });

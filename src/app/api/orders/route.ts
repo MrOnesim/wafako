@@ -1,3 +1,4 @@
+import { auth } from "@/auth";
 import { db } from "@/db";
 import { ensureRequestTables } from "@/db/ensure";
 import { orderRequests } from "@/db/schema";
@@ -11,6 +12,13 @@ export const runtime = "nodejs";
 
 export async function GET() {
   try {
+    const session = await auth();
+    if (!session?.user) {
+      return Response.json({ ok: false, error: "Authentification requise." }, { status: 401 });
+    }
+    if (session.user.role !== "admin") {
+      return Response.json({ ok: false, error: "Accès réservé à l’administration." }, { status: 403 });
+    }
     await ensureRequestTables();
     const orders = await db
       .select()

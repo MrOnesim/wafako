@@ -21,7 +21,17 @@ type Order = {
   userId: number | null;
   status: string;
   totalAmount: string | null;
+  paymentRef: string | null;
+  paymentMethod: string | null;
+  paymentStatus: string | null;
   createdAt: string;
+};
+
+const formatXof = (amount: string | null) => {
+  const value = Number(amount);
+  return Number.isSafeInteger(value) && value > 0
+    ? `${new Intl.NumberFormat("fr-FR").format(value)} FCFA`
+    : "—";
 };
 
 export default function AdminOrdersPage() {
@@ -55,6 +65,26 @@ export default function AdminOrdersPage() {
     });
     if (res.ok) {
       setOrders((prev) => prev.map((o) => (o.id === orderId ? { ...o, status: newStatus } : o)));
+    }
+  };
+
+  const updatePaymentStatus = async (orderId: number, paymentStatus: string) => {
+    const res = await fetch(`/api/orders/${orderId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ paymentStatus }),
+    });
+    if (res.ok) {
+      setOrders((prev) => {
+        const selectedOrder = prev.find((order) => order.id === orderId);
+        return prev.map((order) => (
+          selectedOrder?.paymentRef && order.paymentRef === selectedOrder.paymentRef
+            ? { ...order, paymentStatus }
+            : order.id === orderId ? { ...order, paymentStatus } : order
+        ));
+      });
+    } else {
+      alert("Impossible de mettre à jour le statut du paiement.");
     }
   };
 
@@ -101,6 +131,14 @@ export default function AdminOrdersPage() {
     delivered: "Livrée",
     cancelled: "Annulée",
   };
+  const paymentStatusLabels: Record<string, string> = {
+    awaiting_verification: "À vérifier",
+    verified: "Vérifié",
+    rejected: "Refusé",
+    awaiting: "En attente",
+    approved: "Approuvé",
+    cancelled: "Annulé",
+  };
 
   return (
     <div className="space-y-6">
@@ -125,6 +163,7 @@ export default function AdminOrdersPage() {
               <th className="pb-3 text-cream/50 font-semibold uppercase tracking-wider text-xs">Article</th>
               <th className="pb-3 text-cream/50 font-semibold uppercase tracking-wider text-xs text-right">Qté × Prix</th>
               <th className="pb-3 text-cream/50 font-semibold uppercase tracking-wider text-xs">Mode</th>
+              <th className="pb-3 text-cream/50 font-semibold uppercase tracking-wider text-xs">Paiement</th>
               <th className="pb-3 text-cream/50 font-semibold uppercase tracking-wider text-xs">Statut</th>
               <th className="pb-3 text-cream/50 font-semibold uppercase tracking-wider text-xs">Actions</th>
             </tr>
@@ -136,6 +175,35 @@ export default function AdminOrdersPage() {
                 <td className="py-4 text-cream/70">{order.itemName}</td>
                 <td className="py-4 text-right text-cream/70">{order.quantity} × {order.priceLabel}</td>
                 <td className="py-4 text-cream/70">{order.receptionMode}</td>
+                <td className="py-4 text-cream/70">
+                  {order.paymentMethod ? (
+                    <div className="space-y-2">
+                      <p>{order.paymentMethod}</p>
+                      <p className="text-xs text-cream/45">{order.paymentRef}</p>
+                      <p className="text-xs text-cream/65">Montant attendu : {formatXof(order.totalAmount)}</p>
+                      <select
+                        value={order.paymentStatus ?? "awaiting_verification"}
+                        onChange={(event) => updatePaymentStatus(order.id, event.target.value)}
+                        aria-label={`Statut du paiement de ${order.customerName}`}
+                        className="bg-night border border-cream/10 text-cream text-xs rounded px-2 py-1 focus:ring-2 focus:ring-gold outline-none"
+                      >
+                        {["awaiting_verification", "verified", "rejected"].map((paymentStatus) => (
+                          <option key={paymentStatus} value={paymentStatus}>
+                            {paymentStatusLabels[paymentStatus]}
+                          </option>
+                        ))}
+                      </select>
+                      <a
+                        href={`/api/orders/${order.id}/proof`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block text-xs font-bold text-gold underline underline-offset-2"
+                      >
+                        Voir la preuve
+                      </a>
+                    </div>
+                  ) : order.paymentStatus ? paymentStatusLabels[order.paymentStatus] ?? order.paymentStatus : "—"}
+                </td>
                 <td className="py-4">
                   <select
                     value={order.status}
