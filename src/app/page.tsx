@@ -10,13 +10,14 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { HeroSlideshow } from "@/components/hero-slideshow";
-import { ParallaxImage, ScrollRevealText } from "@/components/motion-kit";
+import { ParallaxImage, ScrollRevealText, StickyStory } from "@/components/motion-kit";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { Testimonials } from "@/components/testimonials";
+import { VideoPlayer } from "@/components/video-player";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { brand, drinks } from "@/data/catalog";
-import { galleryItems } from "@/data/gallery";
+import { galleryItems, videoSources } from "@/data/gallery";
 import { buildGeneralMessage } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
@@ -44,6 +45,33 @@ export const metadata: Metadata = {
     images: ["/images/Hero/hero-image.jpg"],
   },
 };
+
+const storyChapters = [
+  {
+    id: "geste",
+    eyebrow: "Le geste",
+    title: "Des recettes qui se transmettent",
+    text: "Derrière chaque dégustation, il y a un geste appris, répété et transmis. WA FÀ-KÒ le porte avec fierté, à Cotonou et au-delà.",
+    image: "/images/Hero/gallery-accessoire-2.jpg",
+    imageAlt: "Préparation d’une boisson traditionnelle WA FÀ-KÒ",
+  },
+  {
+    id: "matiere",
+    eyebrow: "La matière",
+    title: "L’artisanat au service du partage",
+    text: "Calebasses, terre cuite et présentations soignées : les accessoires font partie intégrante de l’expérience, pas un simple décor.",
+    image: "/images/Hero/gallery-accessoire-2.jpg",
+    imageAlt: "Accessoires en terre cuite WA FÀ-KÒ",
+  },
+  {
+    id: "partage",
+    eyebrow: "Le partage",
+    title: "Une table, une histoire, un souvenir",
+    text: "Anniversaires, cérémonies, dîners entre amis : nos boissons et nos coffrets donnent une place à la tradition dans vos grands moments.",
+    image: "/images/Hero/hero-image.jpg",
+    imageAlt: "Table de fête avec les boissons WA FÀ-KÒ",
+  },
+];
 
 const eventHighlights = galleryItems
   .filter(
@@ -186,6 +214,37 @@ export default function HomePage() {
               </div>
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* ═══════════ NOTRE HISTOIRE ═══════════ */}
+      <section className="bg-ink">
+        <div className="shell pt-16 text-center lg:pt-20">
+          <span className="eyebrow eyebrow-center">Notre histoire</span>
+          <h2 className="display-title mx-auto mt-5 max-w-4xl text-[clamp(2rem,4.5vw,3.8rem)] text-cream text-balance">
+            Un patrimoine vivant, <span className="display-italic text-gold">à transmettre</span>
+          </h2>
+        </div>
+        <StickyStory chapters={storyChapters} className="mt-8" />
+      </section>
+
+      {/* ═══════════ VIDÉO DE PRÉSENTATION ═══════════ */}
+      <section className="relative overflow-hidden border-y border-cream/10 bg-night/70">
+        <div className="shell relative z-10 py-16 lg:py-20">
+          <SectionHeading
+            eyebrow="Présentation WA FÀ-KÒ"
+            title={<>Découvrez WA FÀ-KÒ <span className="gold-text display-italic">en images</span></>}
+            align="center"
+          />
+          <Reveal delay={0.1}>
+            <div className="hero-frame relative mx-auto mt-9 max-w-4xl overflow-hidden rounded-[2rem] border border-gold/25 shadow-[0_35px_90px_rgba(0,0,0,0.55)]">
+              <VideoPlayer
+                sources={videoSources}
+                overlayClassName="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"
+                muted={false}
+              />
+            </div>
+          </Reveal>
         </div>
       </section>
 
