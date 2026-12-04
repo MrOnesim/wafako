@@ -111,7 +111,7 @@ export default function HomePage() {
       />
 
       {/* ═══════════ HERO — DIAPORAMA PLEINE PAGE ═══════════ */}
-      <section className="hero-slideshow-section relative isolate flex min-h-[calc(100svh-7rem)] items-center overflow-hidden">
+      <section className="hero-slideshow-section relative isolate flex min-h-[calc(100svh-4.75rem)] items-center overflow-hidden md:min-h-[calc(100svh-7rem)]">
         <HeroSlideshow
           images={[
             "/images/Hero/hero-image.jpg",
@@ -122,55 +122,72 @@ export default function HomePage() {
             "/images/Hero/gallery-coffret-1.jpg",
           ]}
           interval={5500}
-          overlayClassName="bg-gradient-to-b from-ink/60 via-ink/55 to-ink/85 md:bg-gradient-to-r md:from-ink/90 md:via-ink/65 md:to-ink/25"
+          overlayClassName="home-hero-overlay"
+          imageClassName="home-hero-image"
         />
 
-        <div className="shell relative z-10 grid min-h-[calc(100svh-7rem)] grid-cols-1 items-center justify-center py-12 text-center sm:py-14 md:grid-cols-[minmax(0,1.35fr)_minmax(15rem,0.65fr)] md:gap-8 md:py-14 md:text-left lg:grid-cols-[minmax(0,1.4fr)_minmax(20rem,0.6fr)] lg:gap-14 lg:py-16">
-          <div className="mx-auto w-full max-w-[54rem] md:mx-0">
+        <div className="shell relative z-10 grid min-h-[calc(100svh-4.75rem)] grid-cols-1 items-start justify-start py-9 text-left sm:py-12 md:min-h-[calc(100svh-7rem)] md:grid-cols-[minmax(0,1.35fr)_minmax(15rem,0.65fr)] md:items-center md:justify-center md:gap-8 md:py-14 md:text-left lg:grid-cols-[minmax(0,1.4fr)_minmax(20rem,0.6fr)] lg:gap-14 lg:py-16">
+          <div className="mx-0 w-full max-w-[25rem] md:max-w-[54rem]">
             <Reveal>
-              <div className="inline-flex items-center gap-3 rounded-full border border-cream/25 bg-ink/35 px-4 py-2 text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-cream/90 backdrop-blur-md">
+              <div className="inline-flex items-center gap-3 rounded-full border border-cream/25 bg-ink/35 px-4 py-2 text-[0.62rem] font-extrabold uppercase tracking-[0.2em] text-cream/90 backdrop-blur-md sm:text-[0.68rem]">
                 <MapPin size={15} className="text-gold" />
                 Cotonou · Bénin
               </div>
             </Reveal>
 
-            <h1 className="display-title mt-6 text-[clamp(2.3rem,5.2vw,4.75rem)] leading-[0.98] text-cream text-balance">
-              <ScrollRevealText
-                as="span"
-                text="Avec WA FÀ-KÔ, un instant de plaisir, une tradition préservée."
-                className="block"
-              />
+            <h1 className="display-title mt-5 text-[clamp(2rem,8vw,3.8rem)] leading-[0.98] text-cream text-balance md:mt-6 md:text-[clamp(2.3rem,5.2vw,4.75rem)]">
+              <span className="block text-[0.9em]">
+                <ScrollRevealText as="span" text="Avec" />{" "}
+                <ScrollRevealText
+                  as="span"
+                  text="WA FÀ-KÔ"
+                  className="text-gold"
+                  wordClassName="text-gold"
+                />
+                ,{" "}
+                <ScrollRevealText
+                  as="span"
+                  text="un instant de plaisir, une tradition préservée."
+                />
+              </span>
               <ScrollRevealText
                 as="span"
                 text="Partagez nos saveurs."
-                className="gold-text display-italic mt-3 block"
+                className="display-italic mt-3 block text-[0.78em] md:text-[1em]"
+                wordClassName="text-gold"
                 delay={0.12}
               />
             </h1>
 
             <Reveal delay={0.28}>
-              <p className="lede mx-auto mt-5 max-w-[38rem] text-base sm:text-lg md:mx-0 md:mt-6">
+              <p className="lede mt-4 max-w-[38rem] text-[0.98rem] sm:text-lg md:mt-6">
                 Des boissons traditionnelles béninoises, préparées avec soin et pensées pour vos tablées,
                 vos cadeaux et vos moments de fête.
               </p>
             </Reveal>
 
             <Reveal delay={0.36}>
-              <div className="mt-7 flex flex-col items-center justify-center gap-3 md:flex-row md:justify-start">
-                <Link href="/boissons" className="btn btn-gold inline-flex items-center gap-2">
+              <div className="mt-6 flex flex-col items-start justify-start gap-3 md:mt-7 md:flex-row md:justify-start">
+                <Link href="/boissons" className="btn btn-gold inline-flex w-full max-w-[20rem] items-center justify-center gap-2">
                   <ShoppingBag size={18} /> Découvrir les boissons
                 </Link>
-                <Link href="/xwe-fa" className="btn btn-outline inline-flex items-center gap-2">
+                <Link href="/xwe-fa" className="btn btn-outline home-hero-desktop-link items-center gap-2">
                   XWÉ FÀ <ArrowRight size={18} />
                 </Link>
               </div>
             </Reveal>
 
             <Reveal delay={0.44}>
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs font-bold text-cream/70 md:justify-start">
-                <span className="inline-flex items-center gap-2"><ShieldCheck size={16} className="text-gold" /> Paiement sécurisé</span>
-                <span className="inline-flex items-center gap-2"><Truck size={16} className="text-gold" /> Livraison à Cotonou</span>
+              <div className="mt-6 grid max-w-[22rem] grid-cols-2 items-center gap-3 border-t border-cream/20 pt-4 text-[0.68rem] font-bold text-cream/75 md:mt-7 md:flex md:max-w-none md:flex-wrap md:gap-x-6 md:gap-y-3 md:border-0 md:pt-0 md:text-xs">
+                <span className="inline-flex items-center gap-2"><ShieldCheck size={19} className="shrink-0 text-gold" /> Paiement sécurisé</span>
+                <span className="inline-flex items-center gap-2 border-l border-cream/20 pl-3 md:border-0 md:pl-0"><Truck size={19} className="shrink-0 text-gold" /> Livraison à Cotonou</span>
               </div>
+            </Reveal>
+
+            <Reveal delay={0.5}>
+              <Link href="/xwe-fa" className="btn btn-outline home-hero-mobile-link mt-5 w-full max-w-[13rem] items-center justify-center gap-2">
+                XWÉ FÀ <ArrowRight size={18} />
+              </Link>
             </Reveal>
           </div>
 

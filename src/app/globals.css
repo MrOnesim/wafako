@@ -375,6 +375,44 @@ textarea {
   background: linear-gradient(180deg, transparent 58%, rgba(14, 10, 7, 0.18) 100%);
 }
 
+.home-hero-overlay {
+  background-image:
+    linear-gradient(90deg, rgba(14, 10, 7, 0.94) 0%, rgba(14, 10, 7, 0.72) 54%, rgba(14, 10, 7, 0.25) 100%),
+    linear-gradient(0deg, rgba(14, 10, 7, 0.55) 0%, transparent 36%);
+}
+
+.home-hero-image {
+  object-fit: cover;
+  object-position: 64% center;
+}
+
+.home-hero-desktop-link {
+  display: none;
+}
+
+.home-hero-mobile-link {
+  display: inline-flex;
+}
+
+@media (min-width: 768px) {
+  .home-hero-overlay {
+    background-image: linear-gradient(90deg, rgba(14, 10, 7, 0.9) 0%, rgba(14, 10, 7, 0.65) 58%, rgba(14, 10, 7, 0.25) 100%);
+  }
+
+  .home-hero-image {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .home-hero-desktop-link {
+    display: inline-flex;
+  }
+
+  .home-hero-mobile-link {
+    display: none;
+  }
+}
+
 .feature-strip {
   display: grid;
   gap: 1rem;
