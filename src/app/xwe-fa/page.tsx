@@ -8,6 +8,7 @@ import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { WhatsAppLink } from "@/components/whatsapp-link";
+import { VideoPlayer } from "@/components/video-player";
 import { xweFaCoffrets } from "@/data/catalog";
 import { buildGeneralMessage } from "@/lib/whatsapp";
 
@@ -116,6 +117,24 @@ export default function XweFaPage() {
               <BoxCard key={coffret.slug} giftBox={coffret as any} index={index} featured={index === 3} />
             ))}
           </div>
+          <Reveal delay={0.12}>
+            <div className="mt-16">
+              <SectionHeading
+                eyebrow="Les quatre expériences"
+                title={<>Découvrez les <span className="gold-text display-italic">coffrets XWÉ FÀ</span></>}
+                description="Une présentation vidéo des quatre formules de la collection."
+                align="center"
+              />
+              <div className="hero-frame relative mx-auto mt-9 max-w-4xl overflow-hidden rounded-[2rem] border border-gold/25 shadow-[0_35px_90px_rgba(0,0,0,0.55)]">
+                <VideoPlayer
+                  sources={[{ src: "/images/les-collection-XWÉ-FÀ/Presentation-des-04-cofrets.mp4", type: "video/mp4" }]}
+                  poster="/images/Hero/gallery-coffret-1.jpg"
+                  overlayClassName="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"
+                  muted={false}
+                />
+              </div>
+            </div>
+          </Reveal>
           <Reveal delay={0.15}>
             <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
               <span className="glass inline-flex items-center gap-2.5 rounded-full border border-cream/15 px-5 py-2.5 backdrop-blur-md">
@@ -209,18 +228,22 @@ export default function XweFaPage() {
                     <li className="flex items-start gap-3">
                       <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-gold" />
                       <span><strong className="text-cream">Dǒ ayi do — Solo</strong>, L&apos;instant rien qu&apos;à soi</span>
+                      <span className="ml-1 text-gold">10 500 FCFA</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-gold" />
                       <span><strong className="text-cream">Webɔ webɔ — Duo</strong>, Le plaisir d&apos;être à deux</span>
+                      <span className="ml-1 text-gold">18 000 FCFA</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-gold" />
                       <span><strong className="text-cream">Vivo tín sá — Groupe</strong>, Le bonheur d&apos;être ensemble</span>
+                      <span className="ml-1 text-gold">30 000 FCFA</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-gold" />
                       <span><strong className="text-cream">Jǒnɔyítɛn — Prestige</strong>, L&apos;art de recevoir avec distinction</span>
+                      <span className="ml-1 text-gold">50 000 FCFA</span>
                     </li>
                   </ul>
                 </div>

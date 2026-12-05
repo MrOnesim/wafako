@@ -13,9 +13,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/add-to-cart";
 import { BoxCard } from "@/components/box-card";
-import { Gallery } from "@/components/gallery";
 import { OrderForm } from "@/components/order-form";
 import { Reveal } from "@/components/reveal";
+import { VideoPlayer } from "@/components/video-player";
 import { findXweFaCoffret, xweFaCoffrets } from "@/data/catalog";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -72,7 +72,14 @@ export default async function XweFaDetailPage({ params }: PageProps) {
         )}
         <div className="shell relative grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <Reveal>
-            <Gallery images={coffret.gallery} alt={coffret.name} />
+            <div className="hero-frame overflow-hidden rounded-[1.6rem] border border-gold/25 shadow-[0_30px_70px_rgba(0,0,0,0.45)]">
+              <VideoPlayer
+                sources={[{ src: coffret.video, type: "video/mp4" }]}
+                poster={coffret.image}
+                overlayClassName="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent"
+                muted={false}
+              />
+            </div>
           </Reveal>
 
           <Reveal delay={0.1}>
@@ -115,8 +122,8 @@ export default async function XweFaDetailPage({ params }: PageProps) {
               <AddToCart itemType="coffret" item={coffret} label="Ajouter au panier" />
             </div>
             <p className="mt-3 text-xs leading-6 text-cream/55">
-              Le prix des coffrets XWÉ FÀ est confirmé par WA FÀ-KÒ avant règlement. Le panier regroupe vos
-              coffrets avec vos boissons pour une commande unique.
+              Le prix affiché est le prix appliqué à votre coffret. Le panier regroupe vos coffrets
+              avec vos boissons pour une commande unique.
             </p>
           </Reveal>
         </div>
@@ -159,7 +166,7 @@ export default async function XweFaDetailPage({ params }: PageProps) {
               <Info size={19} className="mt-0.5 shrink-0 text-gold" />
               <span>
                 Composition indicative transmise à titre de présentation. Les références exactes, les quantités,
-                les volumes, le prix total et les informations produits sont validés par WA FÀ-KÒ avant confirmation.
+                les volumes et les informations produits sont confirmés par WA FÀ-KÒ avant validation de la commande.
               </span>
             </div>
           </Reveal>

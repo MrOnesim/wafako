@@ -279,6 +279,7 @@ export type XweFaCoffret = {
   priceLabel: string;
   /** Montant FCFA quand le prix est confirmé ; absent tant que WA FÀ-KÒ communique un devis. */
   priceXof?: number;
+  video: string;
   image: string;
   gallery: string[];
   imageAlt: string;
@@ -298,7 +299,9 @@ export const xweFaCoffrets: XweFaCoffret[] = [
     description:
       "Parce qu'il est important de s'accorder du temps, Dǒ ayi do invite à ralentir, à se retrouver et à savourer un moment de plaisir en toute simplicité. Une expérience pensée pour une personne, pour profiter pleinement de l'instant présent.",
     story: "Une autre façon de célébrer ce qui fait notre richesse.",
-    priceLabel: "Prix sur confirmation",
+    priceLabel: "10 500 FCFA",
+    priceXof: 10500,
+    video: "/images/les-collection-XWÉ-FÀ/Dǒ ayi do.mp4",
     image: "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg",
     gallery: ["/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg", "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg", "/images/Hero/gallery-accessoire-2.jpg"],
     imageAlt: "Dǒ ayi do — Solo XWÉ FÀ — dégustation personnelle",
@@ -323,7 +326,9 @@ export const xweFaCoffrets: XweFaCoffret[] = [
       "Il y a des moments qui prennent une autre dimension lorsqu'ils sont partagés avec une personne spéciale. Webɔ webɔ célèbre la complicité, les liens et ces instants précieux à vivre à deux, entre amis ou en amoureux.",
     story:
       "WEFA porte une vision : celle de traditions vivantes, qui continuent de nous rassembler et de nous ressembler.",
-    priceLabel: "Prix sur confirmation",
+    priceLabel: "18 000 FCFA",
+    priceXof: 18000,
+    video: "/images/les-collection-XWÉ-FÀ/Webɔ webɔ.mp4",
     image: "/images/Hero/gallery-coffret-1.jpg",
     gallery: ["/images/Hero/gallery-coffret-1.jpg", "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.53 (1).jpeg", "/images/Hero/gallery-accessoire-2.jpg"],
     imageAlt: "Webɔ webɔ — Duo XWÉ FÀ — moment à deux",
@@ -348,7 +353,9 @@ export const xweFaCoffrets: XweFaCoffret[] = [
       "Les meilleurs souvenirs naissent souvent autour des moments partagés. Vivo tín sá est une invitation à se retrouver à cinq, à échanger, à rire et à profiter ensemble de beaux instants de convivialité.",
     story:
       "Vivo tín sá rassemble les amis autour des saveurs traditionnelles et du plaisir d’être ensemble.",
-    priceLabel: "Prix sur confirmation",
+    priceLabel: "30 000 FCFA",
+    priceXof: 30000,
+    video: "/images/les-collection-XWÉ-FÀ/Vivo tín sá.mp4",
     image: "/images/Hero/hero-image.jpg",
     gallery: ["/images/Hero/hero-image.jpg", "/images/Hero/hero-image.jpg", "/images/Hero/gallery-accessoire-2.jpg"],
     imageAlt: "Vivo tín sá — Groupe XWÉ FÀ — partage entre amis",
@@ -372,7 +379,9 @@ export const xweFaCoffrets: XweFaCoffret[] = [
       "Recevoir est tout un art. Jǒnɔyítɛn célèbre l'hospitalité, l'élégance et le plaisir de faire plaisir. Une expérience pensée pour accueillir et partager des moments privilégiés avec jusqu'à dix personnes.",
     story:
       "Elle fait dialoguer authenticité et modernité dans un univers où chaque détail a son importance.",
-    priceLabel: "Prix sur confirmation",
+    priceLabel: "50 000 FCFA",
+    priceXof: 50000,
+    video: "/images/les-collection-XWÉ-FÀ/Jǒnɔyítɛn.mp4",
     image: "/images/Hero/gallery-coffret-1.jpg",
     gallery: ["/images/Hero/gallery-coffret-1.jpg", "/images/Hero/gallery-coffret-1.jpg", "/images/Hero/gallery-accessoire-2.jpg"],
     imageAlt: "Jǒnɔyítɛn — Prestige XWÉ FÀ — réception élégante",
@@ -421,7 +430,7 @@ export const drinkFormatOptions = [
 
 /**
  * Prix unitaire serveur d'un article du catalogue. Retourne null tant que le
- * prix n'est pas confirmé (coffrets XWÉ FÀ) : ces articles restent sur devis.
+ * prix n'est pas configuré : ces articles restent sur devis.
  */
 export function resolveItemPriceXof(
   itemType: "boisson" | "coffret",
