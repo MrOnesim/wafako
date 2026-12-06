@@ -21,7 +21,7 @@ export function BrandLogo({
     <Link href="/" className={`group inline-flex items-center gap-3 ${className}`} aria-label="WA FÀ-KÒ — Accueil">
       <span className="overflow-hidden rounded-2xl border border-gold/25 bg-ink shadow-[0_10px_30px_rgba(0,0,0,0.35)]">
         <Image
-          src="/images/logo-compact.png"
+          src="/logo.jpeg"
           alt="Logo officiel WA FÀ-KÒ"
           width={size}
           height={size}

@@ -13,7 +13,7 @@ import { buildGeneralMessage, whatsappUrl } from "@/lib/whatsapp";
 
 export function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden border-t border-gold/15 bg-ink">
+    <footer className="site-footer relative overflow-hidden border-t border-gold/15 bg-ink">
       <div className="pattern-diamonds absolute inset-0 opacity-35" />
 
       <div className="shell relative">

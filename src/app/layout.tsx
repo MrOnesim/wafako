@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   verification: { google: "11gI3nTjwYDuxPCQ6pVSWCmCPrJijAS7FrPpPvFPY0s" },
-  icons: { icon: "/images/logo-compact.png", shortcut: "/images/logo-compact.png", apple: "/images/logo-compact.png" },
+  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg", apple: "/logo.jpeg" },
 };
 
 export const viewport: Viewport = {
@@ -79,8 +79,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     url: siteUrl,
     email: brand.email,
     telephone: brand.phoneDisplay,
-    image: `${siteUrl}/images/logo-officiel.png`,
-    logo: `${siteUrl}/images/logo-officiel.png`,
+    image: `${siteUrl}/logo.jpeg`,
+    logo: `${siteUrl}/logo.jpeg`,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Cotonou",
@@ -97,7 +97,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <html lang="fr">
+    <html lang="fr" data-scroll-behavior="smooth">
       <body className="bg-ink font-sans text-cream antialiased">
         <a href="#contenu" className="skip-link">Aller au contenu</a>
         <script

@@ -34,7 +34,7 @@ export function SiteHeader() {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 border-b transition-all duration-300 ${
+        className={`site-header sticky top-0 z-50 border-b transition-all duration-300 ${
           scrolled
             ? "border-gold/20 bg-[rgba(14,10,7,0.88)] shadow-[0_18px_50px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
             : "border-cream/10 bg-[rgba(14,10,7,0.78)] backdrop-blur-xl"

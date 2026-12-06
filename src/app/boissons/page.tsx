@@ -114,9 +114,9 @@ export default function BoissonsPage() {
               <div className="flex items-end gap-6">
                 <span className="chapter-number">03</span>
                 <div>
-                  <span className="eyebrow eyebrow-indigo">Tarifs officiels</span>
+                  <span className="eyebrow eyebrow-dark">Tarifs officiels</span>
                   <h2 className="display-title mt-4 text-[clamp(2.4rem,5.5vw,4.2rem)] text-ink-soft text-balance">
-                    Nos tarifs, <span className="display-italic text-vodun">en toute transparence</span>
+                    Nos tarifs, <span className="display-italic text-amber-deep">en toute transparence</span>
                   </h2>
                 </div>
               </div>
@@ -149,7 +149,7 @@ export default function BoissonsPage() {
                       {index > 0 && <div className="dossier-rule" />}
                       <div className="flex items-baseline justify-between gap-4 py-4">
                         <span className="text-sm font-semibold text-ink-soft/80">{row.format}</span>
-                        <span className="font-display text-xl font-bold text-vodun">{row.price}</span>
+                        <span className="font-display text-xl font-bold text-amber-deep">{row.price}</span>
                       </div>
                     </div>
                   ))}
@@ -180,7 +180,7 @@ export default function BoissonsPage() {
                             </span>
                           )}
                         </span>
-                        <span className="font-display text-xl font-bold text-kumasi">{row.price}</span>
+                        <span className="font-display text-xl font-bold text-amber">{row.price}</span>
                       </div>
                     </div>
                   ))}
@@ -197,7 +197,7 @@ export default function BoissonsPage() {
               <WhatsAppLink
                 message={buildGeneralMessage("les tarifs des boissons (détail ou grossiste)")}
                 label="Commander au meilleur tarif"
-                className="btn btn-indigo"
+                className="btn btn-gold"
               />
               <p className="margin-note max-w-md">
                 Livraison à Cotonou et environs, retrait sur rendez-vous. Disponibilités confirmées par l’équipe.

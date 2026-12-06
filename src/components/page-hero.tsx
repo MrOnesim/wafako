@@ -29,19 +29,19 @@ export function PageHero({
   stats,
 }: PageHeroProps) {
   return (
-    <section className="hero-vignette relative isolate overflow-hidden border-b border-cream/10">
+    <section className="page-hero hero-vignette relative isolate overflow-hidden border-b border-cream/10">
       <Image
         src={image}
         alt={imageAlt}
         fill
         priority
         sizes="100vw"
-        className="object-cover object-center opacity-50"
+        className="page-hero__image object-cover object-center opacity-50"
       />
-      <div className="hero-overlay absolute inset-0" />
+      <div className="page-hero__overlay hero-overlay absolute inset-0" />
       <div className="grain absolute inset-0" />
       <div className="pattern-diamonds pattern-fade absolute inset-0 opacity-55" />
-      <div className="shell relative z-10 py-20 lg:py-28">
+      <div className="page-hero__content shell relative z-10 py-20 lg:py-28">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <Reveal>
             <nav aria-label="Fil d’Ariane" className="mb-10 inline-flex flex-wrap items-center gap-2.5 rounded-full border border-cream/15 bg-ink/60 px-5 py-2.5 text-xs text-cream/60 backdrop-blur-md">
@@ -64,7 +64,7 @@ export function PageHero({
         <div className="max-w-4xl">
           <Reveal>
             <span className="eyebrow">{eyebrow}</span>
-            <h1 className="display-title mt-7 text-[clamp(3rem,7vw,6rem)] text-cream text-balance leading-[1.05]">
+            <h1 className="page-hero__title display-title mt-7 text-[clamp(3rem,7vw,6rem)] text-cream text-balance leading-[1.05]">
               {title}
             </h1>
           </Reveal>

@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   },
 };
 
-const storyChapters = [
+const storyChapters: Parameters<typeof StickyStory>[0]["chapters"] = [
   {
     id: "geste",
     eyebrow: "Le geste",
@@ -54,14 +54,16 @@ const storyChapters = [
     text: "Derrière chaque dégustation, il y a un geste appris, répété et transmis. WA FÀ-KÒ le porte avec fierté, à Cotonou et au-delà.",
     image: "/images/Hero/gallery-accessoire-2.jpg",
     imageAlt: "Préparation d’une boisson traditionnelle WA FÀ-KÒ",
+    imageAspect: "portrait",
   },
   {
     id: "matiere",
     eyebrow: "La matière",
     title: "L’artisanat au service du partage",
     text: "Calebasses, terre cuite et présentations soignées : les accessoires font partie intégrante de l’expérience, pas un simple décor.",
-    image: "/images/Hero/gallery-accessoire-2.jpg",
-    imageAlt: "Accessoires en terre cuite WA FÀ-KÒ",
+    image: "/images/1000604774.jpg",
+    imageAlt: "Partage d’une boisson traditionnelle dans des calebasses",
+    imageAspect: "landscape",
   },
   {
     id: "partage",
@@ -70,6 +72,7 @@ const storyChapters = [
     text: "Anniversaires, cérémonies, dîners entre amis : nos boissons et nos coffrets donnent une place à la tradition dans vos grands moments.",
     image: "/images/Hero/hero-image.jpg",
     imageAlt: "Table de fête avec les boissons WA FÀ-KÒ",
+    imageAspect: "landscape",
   },
 ];
 
@@ -85,7 +88,7 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": "Store",
     name: brand.name,
-    image: `${process.env.NEXT_PUBLIC_SITE_URL || "https://wa-fa-ko-website.vercel.app"}/images/logo-officiel.png`,
+    image: `${process.env.NEXT_PUBLIC_SITE_URL || "https://wa-fa-ko-website.vercel.app"}/logo.jpeg`,
     telephone: brand.phoneDisplay,
     email: brand.email,
     slogan: brand.signature,
@@ -131,27 +134,47 @@ export default function HomePage() {
             </Reveal>
 
             <h1 className="display-title mt-5 text-[clamp(2rem,8vw,3.8rem)] leading-[0.98] text-cream text-balance md:mt-6 md:text-[clamp(2.3rem,5.2vw,4.75rem)]">
-              <span className="block text-[0.9em]">
-                <ScrollRevealText as="span" text="Avec" />{" "}
+              <span className="block md:hidden">
+                <ScrollRevealText
+                  as="span"
+                  text="Avec"
+                  className="display-italic block text-[0.78em] leading-none"
+                />
                 <ScrollRevealText
                   as="span"
                   text="WA FÀ-KÔ"
-                  className="text-gold"
+                  className="mt-1 block text-[clamp(2.8rem,12vw,4.2rem)] leading-[0.92] text-gold"
                   wordClassName="text-gold"
                 />
-                ,{" "}
+                <span className="display-italic mt-2 block text-[clamp(1.45rem,6.6vw,2.1rem)] leading-[1.08]">
+                  <ScrollRevealText as="span" text="Un instant de plaisir," />
+                  <br />
+                  <ScrollRevealText as="span" text="une tradition préservée." />
+                </span>
+              </span>
+              <span className="hidden md:block">
+                <span className="block text-[0.9em]">
+                  <ScrollRevealText as="span" text="Avec" />{" "}
+                  <ScrollRevealText
+                    as="span"
+                    text="WA FÀ-KÔ"
+                    className="text-gold"
+                    wordClassName="text-gold"
+                  />
+                  ,{" "}
+                  <ScrollRevealText
+                    as="span"
+                    text="un instant de plaisir, une tradition préservée."
+                  />
+                </span>
                 <ScrollRevealText
                   as="span"
-                  text="un instant de plaisir, une tradition préservée."
+                  text="Partagez nos saveurs."
+                  className="display-italic mt-3 block text-[0.78em] md:text-[1em]"
+                  wordClassName="text-gold"
+                  delay={0.12}
                 />
               </span>
-              <ScrollRevealText
-                as="span"
-                text="Partagez nos saveurs."
-                className="display-italic mt-3 block text-[0.78em] md:text-[1em]"
-                wordClassName="text-gold"
-                delay={0.12}
-              />
             </h1>
 
             <Reveal delay={0.28}>

@@ -95,7 +95,7 @@ function CatalogIntro({
         <span className="gold-text shimmer-text display-italic">dans un univers où chaque détail a son importance.</span>
       </h2>
       <p className="lede mt-6 max-w-xl">
-        Parce que chaque moment mérite une expérience particulière, WEFA se décline en quatre formules :
+        Parce que chaque moment mérite une expérience particulière, XWÉ FÀ se décline en quatre formules :
       </p>
 
       {isInteractive ? (

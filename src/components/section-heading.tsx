@@ -18,7 +18,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <Reveal
-      className={`flex flex-col gap-7 ${align === "center" ? "items-center text-center" : "md:flex md:items-end md:justify-between gap-8"}`}
+      className={`section-heading flex flex-col gap-7 ${align === "center" ? "items-center text-center" : "md:flex md:items-end md:justify-between gap-8"}`}
     >
       <div className={align === "center" ? "max-w-3xl" : "max-w-2xl"}>
         {eyebrow && (

@@ -302,8 +302,8 @@ export const xweFaCoffrets: XweFaCoffret[] = [
     priceLabel: "10 500 FCFA",
     priceXof: 10500,
     video: "/images/les-collection-XWÉ-FÀ/Dǒ ayi do.mp4",
-    image: "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg",
-    gallery: ["/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg", "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.52 (2).jpeg", "/images/Hero/gallery-accessoire-2.jpg"],
+    image: "/images/les-cofrets-wafako/solo.jpg",
+    gallery: ["/images/les-cofrets-wafako/solo.jpg"],
     imageAlt: "Dǒ ayi do — Solo XWÉ FÀ — dégustation personnelle",
     accent: "Solo",
     contents: [
@@ -325,12 +325,12 @@ export const xweFaCoffrets: XweFaCoffret[] = [
     description:
       "Il y a des moments qui prennent une autre dimension lorsqu'ils sont partagés avec une personne spéciale. Webɔ webɔ célèbre la complicité, les liens et ces instants précieux à vivre à deux, entre amis ou en amoureux.",
     story:
-      "WEFA porte une vision : celle de traditions vivantes, qui continuent de nous rassembler et de nous ressembler.",
+      "XWÉ FÀ porte une vision : celle de traditions vivantes, qui continuent de nous rassembler et de nous ressembler.",
     priceLabel: "18 000 FCFA",
     priceXof: 18000,
     video: "/images/les-collection-XWÉ-FÀ/Webɔ webɔ.mp4",
-    image: "/images/Hero/gallery-coffret-1.jpg",
-    gallery: ["/images/Hero/gallery-coffret-1.jpg", "/images/Hero/WhatsApp Image 2026-11-08 at 09.43.53 (1).jpeg", "/images/Hero/gallery-accessoire-2.jpg"],
+    image: "/images/les-cofrets-wafako/couple.jpg",
+    gallery: ["/images/les-cofrets-wafako/couple.jpg"],
     imageAlt: "Webɔ webɔ — Duo XWÉ FÀ — moment à deux",
     accent: "Duo",
     contents: [
@@ -356,8 +356,8 @@ export const xweFaCoffrets: XweFaCoffret[] = [
     priceLabel: "30 000 FCFA",
     priceXof: 30000,
     video: "/images/les-collection-XWÉ-FÀ/Vivo tín sá.mp4",
-    image: "/images/Hero/hero-image.jpg",
-    gallery: ["/images/Hero/hero-image.jpg", "/images/Hero/hero-image.jpg", "/images/Hero/gallery-accessoire-2.jpg"],
+    image: "/images/les-cofrets-wafako/groupe.jpg",
+    gallery: ["/images/les-cofrets-wafako/groupe.jpg"],
     imageAlt: "Vivo tín sá — Groupe XWÉ FÀ — partage entre amis",
     accent: "Groupe",
     contents: [
@@ -382,8 +382,8 @@ export const xweFaCoffrets: XweFaCoffret[] = [
     priceLabel: "50 000 FCFA",
     priceXof: 50000,
     video: "/images/les-collection-XWÉ-FÀ/Jǒnɔyítɛn.mp4",
-    image: "/images/Hero/gallery-coffret-1.jpg",
-    gallery: ["/images/Hero/gallery-coffret-1.jpg", "/images/Hero/gallery-coffret-1.jpg", "/images/Hero/gallery-accessoire-2.jpg"],
+    image: "/images/les-cofrets-wafako/groupe prestige.jpg",
+    gallery: ["/images/les-cofrets-wafako/groupe prestige.jpg"],
     imageAlt: "Jǒnɔyítɛn — Prestige XWÉ FÀ — réception élégante",
     accent: "Prestige",
     contents: [

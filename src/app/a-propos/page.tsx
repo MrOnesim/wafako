@@ -59,7 +59,7 @@ export default function AProposPage() {
             La tradition dans <span className="gold-text display-italic">chaque dégustation</span>
           </>
         }
-        description="WEFA porte une vision : celle de traditions vivantes, qui continuent de nous rassembler et de nous ressembler."
+        description="XWÉ FÀ porte une vision : celle de traditions vivantes, qui continuent de nous rassembler et de nous ressembler."
         image="/images/Hero/hero-image.jpg"
         imageAlt="Univers traditionnel et chaleureux des boissons WA FÀ-KÒ"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "À propos & contact" }]}
@@ -87,7 +87,7 @@ export default function AProposPage() {
             </h2>
             <div className="lede-dark mt-8 max-w-xl space-y-6">
               <p>
-                WEFA est une invitation à redécouvrir la beauté de nos traditions et le plaisir de les faire vivre au quotidien.
+                XWÉ FÀ est une invitation à redécouvrir la beauté de nos traditions et le plaisir de les faire vivre au quotidien.
               </p>
               <p>
                 Nos boissons, nos coffrets et nos prestations sont pensés pour les moments que l’on partage.
@@ -105,7 +105,7 @@ export default function AProposPage() {
               {
                 icon: Users,
                 title: "Notre vision",
-                text: "WEFA porte une vision : celle de traditions vivantes, qui continuent de nous rassembler et de nous ressembler.",
+                text: "XWÉ FÀ porte une vision : celle de traditions vivantes, qui continuent de nous rassembler et de nous ressembler.",
               },
               {
                 icon: HeartHandshake,

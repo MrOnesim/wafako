@@ -185,6 +185,7 @@ type StoryChapter = {
   text: string;
   image: string;
   imageAlt: string;
+  imageAspect: "portrait" | "landscape";
 };
 
 type StickyStoryProps = {
@@ -193,9 +194,12 @@ type StickyStoryProps = {
 };
 
 function ChapterCard({ chapter }: { chapter: StoryChapter }) {
+  const imageAspectClass =
+    chapter.imageAspect === "portrait" ? "aspect-[2/3]" : "aspect-[16/9]";
+
   return (
     <article className="glass overflow-hidden rounded-[1.75rem]">
-      <div className="relative aspect-[4/3] overflow-hidden bg-ink">
+      <div className={`relative ${imageAspectClass} overflow-hidden bg-ink`}>
         <Image
           src={chapter.image}
           alt={chapter.imageAlt}
@@ -277,7 +281,7 @@ export function StickyStory({ chapters, className }: StickyStoryProps) {
                   fill
                   priority={active === 0}
                   sizes="50vw"
-                  className="object-cover object-center"
+                  className="object-contain object-center"
                 />
               </motion.div>
             </AnimatePresence>

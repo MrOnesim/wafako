@@ -207,9 +207,9 @@ export default function PrestationsPage() {
             <Reveal>
               <div className="flex items-end gap-6">
                 <div>
-                  <span className="eyebrow eyebrow-indigo">Buffets traditionnels</span>
+                  <span className="eyebrow eyebrow-dark">Buffets traditionnels</span>
                   <h2 className="display-title mt-4 text-[clamp(2.4rem,5.5vw,4.2rem)] text-ink-soft text-balance">
-                    Trois formules, <span className="display-italic text-vodun">trois voyages</span>
+                    Trois formules, <span className="display-italic text-amber-deep">trois voyages</span>
                   </h2>
                 </div>
               </div>
@@ -240,14 +240,14 @@ export default function PrestationsPage() {
                       <h3 className="font-display mt-6 text-[clamp(1.9rem,3.5vw,2.6rem)] font-semibold leading-tight text-ink-soft">
                         {formula.name}
                       </h3>
-                      <p className="mono mt-3 text-[0.68rem] uppercase tracking-[0.16em] text-kumasi">
+                      <p className="mono mt-3 text-[0.68rem] uppercase tracking-[0.16em] text-amber">
                         {formula.tagline}
                       </p>
                       <p className="mt-5 text-sm leading-7 text-ink-soft/70">{formula.intro}</p>
 
                       <div className="dossier-rule mt-7" />
                       <div className="mt-6 flex items-baseline gap-3">
-                        <span className="font-display text-[2.6rem] font-bold leading-none text-vodun">
+                        <span className="font-display text-[2.6rem] font-bold leading-none text-amber-deep">
                           {formula.pricePerPerson}
                         </span>
                         <span className="mono text-[0.66rem] uppercase tracking-[0.14em] text-ink-soft/55">
@@ -255,7 +255,7 @@ export default function PrestationsPage() {
                         </span>
                       </div>
                       <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-ink-soft/75">
-                        <Users size={15} className="text-kumasi" />
+                        <Users size={15} className="text-amber" />
                         À partir de {formula.minGuests} personnes
                       </p>
                       <ul className="mt-4 space-y-1.5">
@@ -271,36 +271,36 @@ export default function PrestationsPage() {
                       <WhatsAppLink
                         message={buildGeneralMessage(`la formule buffet « ${formula.name} » (${formula.pricePerPerson}/personne)`)}
                         label="Réserver cette formule"
-                        className="btn btn-indigo mt-8"
+                        className="btn btn-gold mt-8"
                       />
                     </div>
 
                     {/* Contenu de la formule */}
                     <div className="grid gap-8 sm:grid-cols-2">
                       <div>
-                        <p className="field-label mb-4 flex items-center gap-2 text-vodun">
+                        <p className="field-label mb-4 flex items-center gap-2 text-amber-deep">
                           <UtensilsCrossed size={14} /> Votre buffet
                         </p>
-                        <p className="mono text-[0.64rem] uppercase tracking-[0.12em] text-kumasi">
+                        <p className="mono text-[0.64rem] uppercase tracking-[0.12em] text-amber">
                           {formula.amuseBouches.count}
                           {formula.amuseBouches.choiceNote ? ` ${formula.amuseBouches.choiceNote}` : ""}
                         </p>
                         <ul className="mt-3 space-y-2">
                           {formula.amuseBouches.items.map((item) => (
                             <li key={item} className="flex items-start gap-2 text-sm leading-6 text-ink-soft/75">
-                              <Check size={13} className="mt-1 shrink-0 text-vodun" />
+                              <Check size={13} className="mt-1 shrink-0 text-amber-deep" />
                               {item}
                             </li>
                           ))}
                         </ul>
 
-                        <p className="field-label mb-3 mt-8 flex items-center gap-2 text-vodun">
+                        <p className="field-label mb-3 mt-8 flex items-center gap-2 text-amber-deep">
                           <GlassWater size={14} /> Boissons incluses
                         </p>
                         <ul className="space-y-2">
                           {formula.drinks.map((drink) => (
                             <li key={drink} className="flex items-start gap-2 text-sm leading-6 text-ink-soft/75">
-                              <Check size={13} className="mt-1 shrink-0 text-vodun" />
+                              <Check size={13} className="mt-1 shrink-0 text-amber-deep" />
                               {drink}
                             </li>
                           ))}
@@ -313,13 +313,13 @@ export default function PrestationsPage() {
                       </div>
 
                       <div>
-                        <p className="field-label mb-4 flex items-center gap-2 text-vodun">
+                        <p className="field-label mb-4 flex items-center gap-2 text-amber-deep">
                           <HeartHandshake size={14} /> L’expérience comprend
                         </p>
                         <ul className="space-y-2">
                           {formula.experience.map((item) => (
                             <li key={item} className="flex items-start gap-2 text-sm leading-6 text-ink-soft/75">
-                              <Check size={13} className="mt-1 shrink-0 text-kumasi" />
+                              <Check size={13} className="mt-1 shrink-0 text-amber" />
                               {item}
                             </li>
                           ))}

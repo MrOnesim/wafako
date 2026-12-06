@@ -15,7 +15,7 @@ import { buildGeneralMessage } from "@/lib/whatsapp";
 export const metadata: Metadata = {
   title: "XWÉ FÀ — Collection d'expériences",
   description:
-    "WEFA est une invitation à redécouvrir la beauté de nos traditions et le plaisir de les faire vivre au quotidien.",
+    "XWÉ FÀ est une invitation à redécouvrir la beauté de nos traditions et le plaisir de les faire vivre au quotidien.",
   alternates: { canonical: "/xwe-fa" },
   openGraph: {
     title: "XWÉ FÀ — Collection d'expériences | WA FÀ-KÒ",
@@ -35,12 +35,12 @@ export default function XweFaPage() {
             Des coffrets inspirés des <span className="gold-text display-italic">traditions béninoises</span>
           </>
         }
-        description="WEFA est une invitation à redécouvrir la beauté de nos traditions et le plaisir de les faire vivre au quotidien."
+        description="XWÉ FÀ est une invitation à redécouvrir la beauté de nos traditions et le plaisir de les faire vivre au quotidien."
         image="/images/Hero/gallery-coffret-1.jpg"
         imageAlt="Collection XWÉ FÀ — coffrets d'expériences WA FÀ-KÒ"
         breadcrumbs={[{ label: "Accueil", href: "/" }, { label: "XWÉ FÀ" }]}
         stats={[
-          { value: "04", label: "Formules WEFA" },
+          { value: "04", label: "Formules XWÉ FÀ" },
           { value: "01 à 10", label: "Personnes" },
           { value: "Cotonou", label: "Bénin" },
         ]}
@@ -53,7 +53,7 @@ export default function XweFaPage() {
           </>
         }
       />
-      <MarqueeBand items={["WEFA", "Dǒ ayi do", "Webɔ webɔ", "Vivo tín sá", "Jǒnɔyítɛn", "Nos traditions en mouvement", "Cotonou · Bénin"]} />
+      <MarqueeBand items={["XWÉ FÀ", "Dǒ ayi do", "Webɔ webɔ", "Vivo tín sá", "Jǒnɔyítɛn", "Nos traditions en mouvement", "Cotonou · Bénin"]} />
 
       {/* ═══════════ MANIFESTE — BANDE INVERSÉE ═══════════ */}
       <section className="manifesto-band relative overflow-hidden py-28 lg:py-36">
@@ -87,7 +87,7 @@ export default function XweFaPage() {
           <Reveal delay={0.15}>
             <div className="mt-16 max-w-3xl">
               <p className="lede-dark leading-relaxed">
-                WEFA porte une vision : celle de traditions vivantes, qui continuent de nous rassembler et de nous ressembler.
+                XWÉ FÀ porte une vision : celle de traditions vivantes, qui continuent de nous rassembler et de nous ressembler.
               </p>
               <p className="lede-dark mt-6 leading-relaxed">
                 Les meilleurs souvenirs naissent souvent autour des moments partagés.
@@ -104,8 +104,8 @@ export default function XweFaPage() {
         <div className="shell relative">
           <SectionHeading
             eyebrow="La collection XWÉ FÀ"
-            title={<>Parce que chaque moment mérite une expérience particulière, <span className="gold-text display-italic">WEFA se décline en quatre formules :</span></>}
-            description="WEFA est une invitation à redécouvrir la beauté de nos traditions et le plaisir de les faire vivre au quotidien."
+            title={<>Parce que chaque moment mérite une expérience particulière, <span className="gold-text display-italic">XWÉ FÀ se décline en quatre formules :</span></>}
+            description="XWÉ FÀ est une invitation à redécouvrir la beauté de nos traditions et le plaisir de les faire vivre au quotidien."
             action={
               <Link href="/xwe-fa/coffret-solo" className="btn btn-gold">
                 <Gift size={18} /> Découvrir la collection
@@ -182,7 +182,7 @@ export default function XweFaPage() {
           <Reveal delay={0.15}>
             <div className="mt-12 max-w-3xl">
               <p className="lede leading-relaxed">
-                WEFA porte une vision : celle de traditions vivantes, qui continuent de nous rassembler et de nous ressembler.
+                XWÉ FÀ porte une vision : celle de traditions vivantes, qui continuent de nous rassembler et de nous ressembler.
               </p>
             </div>
           </Reveal>
@@ -210,7 +210,7 @@ export default function XweFaPage() {
                     Une autre façon de <span className="gold-text display-italic">célébrer ce qui fait notre richesse.</span>
                   </h2>
                   <p className="lede mt-7 max-w-xl leading-relaxed">
-                    Parce que chaque moment mérite une expérience particulière, WEFA se décline en quatre formules :
+                    Parce que chaque moment mérite une expérience particulière, XWÉ FÀ se décline en quatre formules :
                   </p>
                   <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
                     <WhatsAppLink
