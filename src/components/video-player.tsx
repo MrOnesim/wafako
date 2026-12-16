@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useCallback } from "react";
+import { useRef, useState, useCallback, useEffect } from "react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 
 interface VideoPlayerProps {
@@ -25,16 +25,24 @@ export function VideoPlayer({
   const [isMuted, setIsMuted] = useState(initialMuted);
   const [isLoading, setIsLoading] = useState(true);
 
-  const togglePlay = useCallback(() => {
+  const [playbackError, setPlaybackError] = useState(false);
+
+  const togglePlay = useCallback(async () => {
     const video = videoRef.current;
-    if (video) {
-      if (video.paused) {
-        video.play();
-        setIsPaused(false);
-      } else {
-        video.pause();
-        setIsPaused(true);
-      }
+    if (!video) return;
+
+    if (!video.paused) {
+      video.pause();
+      return;
+    }
+
+    setPlaybackError(false);
+    if (video.error) video.load();
+    try {
+      await video.play();
+    } catch {
+      setIsPaused(true);
+      setPlaybackError(true);
     }
   }, []);
 
@@ -60,6 +68,34 @@ export function VideoPlayer({
 
   const handlePlay = useCallback(() => {
     setIsPaused(false);
+    setPlaybackError(false);
+  }, []);
+
+  const handleError = useCallback(() => {
+    setIsLoading(false);
+    setIsPaused(true);
+    setPlaybackError(true);
+  }, []);
+
+  const handleVolumeChange = useCallback(() => {
+    const video = videoRef.current;
+    if (video) setIsMuted(video.muted);
+  }, []);
+
+  // Les événements média peuvent survenir avant l'hydratation React : on
+  // synchronise l'état du lecteur directement sur l'élément natif.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const loadingEvents = ["loadstart", "loadedmetadata", "loadeddata", "canplay", "error"];
+    const syncLoading = () => setIsLoading(video.readyState < 2);
+
+    syncLoading();
+    loadingEvents.forEach((event) => video.addEventListener(event, syncLoading));
+    return () => {
+      loadingEvents.forEach((event) => video.removeEventListener(event, syncLoading));
+    };
   }, []);
 
   return (
@@ -77,9 +113,16 @@ export function VideoPlayer({
         onCanPlay={handleCanPlay}
         onPause={handlePause}
         onPlay={handlePlay}
+        onError={handleError}
+        onVolumeChange={handleVolumeChange}
       >
-        {sources.map((source) => (
-          <source key={source.type} src={source.src} type={source.type} />
+        {sources.map((source, index) => (
+          <source
+            key={source.src}
+            src={source.src}
+            type={source.type}
+            onError={index === sources.length - 1 ? handleError : undefined}
+          />
         ))}
       </video>
 
@@ -92,7 +135,30 @@ export function VideoPlayer({
 
       {overlayClassName && <div className={`${overlayClassName} pointer-events-none`} />}
 
-      {showControls && (
+      {playbackError && (
+        <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-ink/85 p-6 text-center backdrop-blur-sm">
+          <p className="text-sm text-cream">La lecture n’a pas pu démarrer.</p>
+          <button type="button" onClick={togglePlay} className="btn btn-gold">
+            <Play size={16} /> Réessayer
+          </button>
+        </div>
+      )}
+
+      {/* Gros bouton de lecture : rend la lecture évidente au premier regard. */}
+      {showControls && !playbackError && !isLoading && isPaused && (
+        <button
+          type="button"
+          onClick={togglePlay}
+          aria-label="Lire la vidéo"
+          className="absolute inset-0 z-10 flex items-center justify-center transition-colors hover:bg-ink/15"
+        >
+          <span className="grid h-16 w-16 place-items-center rounded-full border border-gold/45 bg-ink/75 text-gold shadow-[0_10px_40px_rgba(0,0,0,0.45)] backdrop-blur-md transition-transform duration-300 hover:scale-105">
+            <Play size={26} className="ml-0.5" fill="currentColor" />
+          </span>
+        </button>
+      )}
+
+      {showControls && !playbackError && (
         <div className="absolute bottom-4 right-4 flex items-center gap-2">
           <button
             type="button"

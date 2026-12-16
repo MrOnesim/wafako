@@ -10,6 +10,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { HeroSlideshow } from "@/components/hero-slideshow";
+import { JoySticker } from "@/components/joy-sticker";
 import { ParallaxImage, ScrollRevealText, StickyStory } from "@/components/motion-kit";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
@@ -149,7 +150,8 @@ export default function HomePage() {
                 <span className="display-italic mt-2 block text-[clamp(1.45rem,6.6vw,2.1rem)] leading-[1.08]">
                   <ScrollRevealText as="span" text="Un instant de plaisir," />
                   <br />
-                  <ScrollRevealText as="span" text="une tradition préservée." />
+                  <ScrollRevealText as="span" text="une tradition préservée." />{" "}
+                  <JoySticker />
                 </span>
               </span>
               <span className="hidden md:block">
@@ -165,7 +167,8 @@ export default function HomePage() {
                   <ScrollRevealText
                     as="span"
                     text="un instant de plaisir, une tradition préservée."
-                  />
+                  />{" "}
+                  <JoySticker />
                 </span>
                 <ScrollRevealText
                   as="span"

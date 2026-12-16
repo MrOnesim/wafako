@@ -8,6 +8,7 @@ import {
 import Link from "next/link";
 import { BrandIcon, WhatsAppIcon } from "@/components/brand-icon";
 import { BrandLogo } from "@/components/brand-logo";
+import { JoySticker } from "@/components/joy-sticker";
 import { brand, navigation, socialLinks } from "@/data/catalog";
 import { buildGeneralMessage, whatsappUrl } from "@/lib/whatsapp";
 
@@ -45,7 +46,7 @@ export function SiteFooter() {
           <div>
             <BrandLogo size={72} />
             <p className="mt-6 max-w-sm font-display text-2xl leading-snug text-cream/90">
-              « {brand.baseline} »
+              « {brand.baseline} » <JoySticker />
             </p>
             <p className="mt-4 max-w-sm text-sm leading-7 muted">
               Boissons traditionnelles, coffrets, prestations événementielles et location d’accessoires

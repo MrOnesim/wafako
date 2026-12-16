@@ -55,9 +55,7 @@ export default function GaleriePage() {
       <section id="explorer" className="section-space scroll-mt-24 relative overflow-hidden">
         <div className="pattern-diamonds pattern-fade absolute inset-0 opacity-35" />
         <div className="shell">
-          <Reveal>
-            <GalleryExplorer />
-          </Reveal>
+          <GalleryExplorer />
           <Reveal delay={0.1}>
             <p className="mt-10 text-center text-xs leading-6 text-cream/45">
               Retrouvez les moments marquants de nos événements et réalisations.
